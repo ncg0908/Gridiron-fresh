@@ -14624,6 +14624,7 @@ function fvBuild(g,i,ko,pp){
     air(S,tF,tF+300,[S.X(u0),S.Y(v0)],[S.X(bu),S.Y(bv)],7,'boot');
     (S.mv=S.mv||[]).push({kind:'down',a:car,t0:tF+60,t1:tF+20000});   /* the man who fumbled has been brought down and stays down */
     const rec=byId(lost?(m.rc!=null?m.rc:m.ff):null)||near(S,pool.filter(a=>a!==car),bu,bv,tF)||pool[0],tP=tF+430;
+    if(lost&&m.rc!=null&&idOf(rec)!==m.rc&&fvPl(m.rc)&&!O.OL.includes(rec)&&!D.DL.includes(rec))rec.pl=fvPl(m.rc);/* the game's recoverer isn't on the depth-chart eleven: the man who gets to it plays him */
     rally(S,rec,Math.max(tF-200,rec.k[rec.k.length-1].t),tP,bu,bv,1,1);
     air(S,tF+300,tP,[S.X(bu),S.Y(bv)],[S.X(bu),S.Y(bv)],0,'g');
     /* everybody sees the ball come loose: both teams go for it, the nearer the harder */
@@ -14958,7 +14959,9 @@ function fvBuild(g,i,ko,pp){
       S.dur=tc+520;return S;
     }
     /* intercepted: a defender is where the ball comes down, then brings it back */
-    const iId=m.int!=null?m.int:dk('dI'),it=cv&&(!iId||iId===m.cv)?cv:near(S,grp(D,iId).filter(a=>!D.DL.includes(a)),a0,vc,0)||cv||D.S[0];
+    const iId=m.int!=null?m.int:dk('dI'),exact=iId?[...D.DL,...D.LB,...D.CB,D.N,...D.S].find(a=>a&&(fvActPl(S,a)||{}).id===iId):null,
+      it=exact||(cv&&(!iId||iId===m.cv)?cv:near(S,grp(D,iId).filter(a=>!D.DL.includes(a)),a0,vc,0)||cv||D.S[0]);
+    if(iId&&!exact&&fvPl(iId)&&!D.DL.includes(it))it.pl=fvPl(iId);/* the sim's interceptor isn't on the depth-chart eleven: the man in his spot plays him */
     go(S,T0,tc,cu(a0-1.3),vc+rr(-1.4,1.4));
     if(cv&&cv!==it)shadow(cv,T0,tc,1.2,150);
     const t0i=Math.max(tT-250,it.k[it.k.length-1].t);rally(S,it,t0i,tc,a0,vc,1);
