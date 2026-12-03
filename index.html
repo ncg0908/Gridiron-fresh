@@ -980,8 +980,8 @@ to{transform:translateY(60%);opacity:0}}
 .wpb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.04em}
 .wpb>span{color:#E7ECF1!important;display:flex;align-items:center;gap:5px}
 .wpb>span i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
-.wp-ch{position:relative;height:30px}
-.wp-ch svg{position:absolute;inset:0 0 6px;width:100%;height:24px;overflow:visible}
+.wp-ch{position:relative;height:24px}
+.wp-ch svg{position:absolute;inset:0;width:100%;height:24px;overflow:visible}
 .wp-mid{stroke:rgba(255,255,255,.2);stroke-width:.6;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
 .wp-ln{fill:none;stroke:#F6D98A;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .wp-bar{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;overflow:hidden;display:flex;gap:2px}
@@ -2450,7 +2450,9 @@ html,button,[data-act]{touch-action:manipulation}
 .pill.t-draft{background:#0F9F8F!important;color:#FFFFFF!important}
 .pill.t-scorigami{background:#2E7D48!important;color:#FFFFFF!important}
 /* ---- players on the field: a taller field, a turf layer that pans with the camera, one canvas for the 22 and the ball ---- */
-.fld{height:170px;background:#2A7342}
+.fld{height:206px;background:#2A7342}
+.fld .lv-sit{position:absolute;left:0;right:0;top:5px;margin:0;z-index:6;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.fld .lv-sit.hot{color:#FFE27A}
 .fl-in{position:absolute;top:0;bottom:0;left:0;width:100%;transform:translate3d(0,0,0);will-change:transform;background:repeating-linear-gradient(90deg,#2E7D48 0 4.1667%,#2A7342 4.1667% 8.3333%)}
 .fl-top{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:5;pointer-events:none;will-change:transform}
 .fl-cv{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
@@ -2482,7 +2484,7 @@ button,.row,.btn{touch-action:manipulation}
 .mu-wx{font:700 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 #lvMo .lv-card .mo-f{width:34px;height:34px;box-shadow:0 0 0 1.5px var(--tc2)}
 /* ---- round 10 ---- */
-.pw{display:flex;flex-direction:column;gap:7px}
+.pw{display:flex;flex-direction:column;gap:7px;border-bottom:0}
 
 .pw-hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:158px;text-align:left;border:0;border-radius:20px;padding:16px 18px 15px;color:var(--ti,#fff);font:inherit;cursor:pointer;overflow:hidden;
   background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 80%,#fff) 0%,var(--tc) 38%,color-mix(in srgb,var(--tc) 50%,#04060A) 100%);box-shadow:0 16px 28px -20px var(--tc),0 0 0 1px rgba(255,255,255,.1) inset}
@@ -3517,7 +3519,9 @@ button,.row,.btn{touch-action:manipulation}
 .bc-card h2{margin:4px 0 0}
 .bc-card p{margin:10px 0 0;font-size:15px;line-height:1.45}
 .bc-card .btns{margin-top:14px}
-.bc-ring{border-color:var(--win,#3FB97C)}
+.bc{--accent:#FFFFFF;--accent-ink:#0B1118;--accent-soft:rgba(255,255,255,.12);--win:#FFFFFF}   /* out of work, the screen's highlight is white, not green */
+.bc-ring{border-color:#FFFFFF}
+.bc .link,.bc-menu{color:#FFFFFF}
 .bc-quiet{margin:0!important;text-align:center;color:var(--muted)}
 .bc-q{font-size:17px!important;font-style:italic;color:var(--ink)}
 .bc-tm{display:flex;align-items:center;gap:12px;margin-top:8px}
@@ -4982,22 +4986,14 @@ function ovrShade(o){/* deeper green for a higher OVR */const k=Math.max(0,Math.
   const mix=(a,b)=>Math.round(a+(b-a)*k);return `rgb(${mix(134,22)},${mix(214,110)},${mix(150,58)})`;}
 /* the All-Star Game's own mark: a split AGC-red / NGC-blue shield with the star, under a GFL ribbon */
 function asgLogo(){return uniqSVG(`<svg class="asg-logo" viewBox="0 0 140 140" aria-label="GFL All-Star Game"><defs>
-  <linearGradient id="asgGd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".45" stop-color="#E7B84E"/><stop offset="1" stop-color="#8E5F14"/></linearGradient>
-  <linearGradient id="asgRd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0444F"/><stop offset="1" stop-color="#7C1219"/></linearGradient>
-  <linearGradient id="asgBl" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D7BE0"/><stop offset="1" stop-color="#0F2B66"/></linearGradient>
-  <linearGradient id="asgNv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2640"/><stop offset="1" stop-color="#070B16"/></linearGradient>
-  <clipPath id="asgIn"><polygon points="70.0,18.0 82.3,48.0 114.7,50.5 90.0,71.5 97.6,103.0 70.0,86.0 42.4,103.0 50.0,71.5 25.3,50.5 57.7,48.0"/></clipPath></defs>
-  <polygon points="70.0,6.0 85.3,43.0 125.2,46.1 94.7,72.0 104.1,110.9 70.0,90.0 35.9,110.9 45.3,72.0 14.8,46.1 54.7,43.0" fill="#05070C" transform="translate(0 3)" opacity=".5"/>
-  <polygon points="70.0,6.0 85.3,43.0 125.2,46.1 94.7,72.0 104.1,110.9 70.0,90.0 35.9,110.9 45.3,72.0 14.8,46.1 54.7,43.0" fill="url(#asgGd)" stroke="#5A3A08" stroke-width="2" stroke-linejoin="round"/>
-  <g clip-path="url(#asgIn)"><rect x="0" y="0" width="70" height="140" fill="url(#asgRd)"/><rect x="70" y="0" width="70" height="140" fill="url(#asgBl)"/>
-    <path d="M0 0 H140 V40 Q70 58 0 40Z" fill="rgba(255,255,255,.14)"/></g>
-  <polygon points="70.0,18.0 82.3,48.0 114.7,50.5 90.0,71.5 97.6,103.0 70.0,86.0 42.4,103.0 50.0,71.5 25.3,50.5 57.7,48.0" fill="none" stroke="#FFF4CF" stroke-width="1.4" stroke-linejoin="round" opacity=".8"/>
-  <g filter="drop-shadow(0 1.5px 1.5px rgba(5,7,12,.6))">${gflLogo().replace('<svg ','<svg x="50" y="41" width="40" height="40" ')}</g>
-  <path d="M10 98 L24 90 L24 112 L10 112 L16 105Z" fill="#7A5310"/><path d="M130 98 L116 90 L116 112 L130 112 L124 105Z" fill="#7A5310"/>
-  <path d="M20 88 Q70 78 120 88 L120 110 Q70 100 20 110Z" fill="url(#asgNv)" stroke="url(#asgGd)" stroke-width="2"/>
-  <text x="70" y="99.5" text-anchor="middle" dominant-baseline="auto" font-size="14" font-weight="900" textLength="70" lengthAdjust="spacingAndGlyphs" fill="url(#asgGd)" style="font-family:var(--display)">ALL-STAR</text>
-  <g fill="#FFF4CF"><circle cx="44" cy="120" r="1.6"/><circle cx="57" cy="122" r="1.6"/><circle cx="70" cy="123" r="1.8"/><circle cx="83" cy="122" r="1.6"/><circle cx="96" cy="120" r="1.6"/></g></svg>`);}
-function asgSheet(s){const sq=asgSquads(),side=UI.asgSide===1?1:0,pm=new Map(G.players.map(p=>[p.id,p])),S=sq[side],tm=T(side?ASG_N:ASG_A),g=asgDone()?G.asg.g:null,mvp=g&&G.asg.mvp!=null?pm.get(G.asg.mvp):null;
+  <clipPath id="asgIn"><polygon points="70.0,38.0 77.2,57.1 97.6,58.0 81.6,70.8 87.0,90.5 70.0,79.2 53.0,90.5 58.4,70.8 42.4,58.0 62.8,57.1"/></clipPath></defs>
+  <circle cx="70" cy="70" r="62" fill="#0D1524" stroke="#C4A055" stroke-width="2.4"/>
+  <circle cx="70" cy="70" r="56.5" fill="none" stroke="#C4A055" stroke-width=".7" opacity=".7"/>
+  <text x="70" y="31" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3.2" fill="#C4A055" style="font-family:var(--display)">GFL</text>
+  <g clip-path="url(#asgIn)"><rect x="0" y="0" width="70" height="140" fill="#C8323C"/><rect x="70" y="0" width="70" height="140" fill="#2B5DB8"/></g>
+  <polygon points="70.0,38.0 77.2,57.1 97.6,58.0 81.6,70.8 87.0,90.5 70.0,79.2 53.0,90.5 58.4,70.8 42.4,58.0 62.8,57.1" fill="none" stroke="#F1E6C4" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="52" y1="106" x2="88" y2="106" stroke="#C4A055" stroke-width=".8" opacity=".8"/>
+  <text x="70" y="119" text-anchor="middle" font-size="11.5" font-weight="800" textLength="62" lengthAdjust="spacing" fill="#F1E6C4" style="font-family:var(--display)">ALL-STAR</text></svg>`);}function asgSheet(s){const sq=asgSquads(),side=UI.asgSide===1?1:0,pm=new Map(G.players.map(p=>[p.id,p])),S=sq[side],tm=T(side?ASG_N:ASG_A),g=asgDone()?G.asg.g:null,mvp=g&&G.asg.mvp!=null?pm.get(G.asg.mvp):null;
   const out=asgOut().map(t=>T(t).abbr).join(' and ');
   if(!G.asgRec&&asgDone()){G.asgRec=[0,0];G.asgRec[G.asg.g.w===ASG_A?0:1]=1;}   /* a save that played this year's game before the series was kept */
   const rec=G.asgRec||[0,0],ov=asgOvr(),
@@ -15635,12 +15631,10 @@ function renderLive(isNew){
   const abs=st.pos===0?st.yl:100-st.yl,fdAbs=st.pos===0?st.yl+st.togo:100-(st.yl+st.togo),X=v=>8.33+clamp(v,0,100)*.8333;
   const drives=liveDrives(g,n);
   
-  const wxl=(()=>{try{const w=wxOf(g);return w.k==='clear'?'':(w.k==='snow'?'Snow':'Rain')+` in ${H.city} · ${w.t}°`;}catch(e){return '';}})();
-  const tagH=g.asg?`<div class="po-tag">${G.year} · GFL All-Star Game</div>`:`${poR>=0?`<div class="po-tag"${g.neutral?'':' style="color:var(--lv-ink)"'}>${G.year} · ${g.neutral?CUP:RNAMES[poR]}${wxl?' · '+wxl:''}</div>`:wxl?`<div class="po-tag lv-wx">${wxl}</div>`:''}`,bugH=`<div class="bug${sc[0]>=10&&sc[1]>=10?' tight':''}">${tm(0)}<div class="bug-c"><b>${st.final?'FINAL':st.q<4?['1ST','2ND','3RD','4TH'][st.q]:'OT'}</b><small>${st.final?'':fmtClk(st.clk)}</small></div>${tm(1)}</div>`,ddH=`<div class="bug-dd"${!st.final&&st.pos!=null&&sides[st.pos]?` style="background:${ddBg(sides[st.pos])}"`:''}>${dd}</div>`,sitH=`${(()=>{if(done)return '<div class="lv-sit"></div>';
+  const tagH=g.asg?`<div class="po-tag">${G.year} · GFL All-Star Game</div>`:`${poR>=0?`<div class="po-tag"${g.neutral?'':' style="color:var(--lv-ink)"'}>${G.year} · ${g.neutral?CUP:RNAMES[poR]}</div>`:''}`,bugH=`<div class="bug${sc[0]>=10&&sc[1]>=10?' tight':''}">${tm(0)}<div class="bug-c"><b>${st.final?'FINAL':st.q<4?['1ST','2ND','3RD','4TH'][st.q]:'OT'}</b><small>${st.final?'':fmtClk(st.clk)}</small></div>${tm(1)}</div>`,ddH=`<div class="bug-dd"${!st.final&&st.pos!=null&&sides[st.pos]?` style="background:${ddBg(sides[st.pos])}"`:''}>${dd}</div>`,sitH=`${(()=>{if(done)return '<div class="lv-sit"></div>';
       if(L.sum&&L.sum.at===n)return `<div class="lv-sit sum">${L.sum.txt}</div>`;
       const tg=!st.note&&!st.ko&&nx===n?sitTag(g,n):'';if(tg&&tier>=1)return `<div class="lv-sit ${tier===2?'hot':''}">${tier===2?'— ':''}${tg}${tier===2?'.':''}</div>`;
-      const c2=drives.filter(d=>d.pos!=null).slice(-1)[0];if(c2&&!st.note&&!st.ko&&c2.pos===st.pos&&c2.n>0)return `<div class="lv-sit">${sides[c2.pos].abbr} drive rolling · ${c2.n} play${c2.n===1?'':'s'} · ${c2.yds} yds</div>`;
-      return '<div class="lv-sit"></div>';})()}`,lnH=`${st.final||st.note||st.ko?'':`<div class="fl-ln los" style="left:${X(abs)}%"></div>${goal?'':`<div class="fl-ln fd" style="left:${X(fdAbs)}%"></div>`}`}`,pogH=`${done?(()=>{const wS=sc[1]>sc[0]?1:0,W=sides[wS],tw=topOf(g,wS)[0];const L=UI.live,fresh=L&&L.pogG!==g.id;if(fresh){L.pogG=g.id;}return tw?`<button class="fl-pog${fresh?'':' still'}" data-act="player" data-v="${tw.p.id}" style="--tc:${W.color}"><span class="lv-pogf">${faceSVG(tw.p)}</span><div><div class="fl-pk">${g.neutral?`${CUP} MVP`:'Player of the game'}</div><b>${fname(tw.p)}</b><small>${tw.p.pos} · ${W.abbr} · ${perfLine(tw.o,tw.p.pos)}</small></div></button>`:'';})():''}`,wpbH=`<div class="wpb"><span><i style="background:${A.color}"></i>${A.abbr} ${100-hp}%</span><div class="wp-ch"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><line x1="0" y1="14" x2="100" y2="14" class="wp-mid"/><polyline points="${path}" class="wp-ln"/></svg><div class="wp-bar"><i style="width:${100-hp}%;background:${A.color}"></i><i style="width:${hp}%;background:${H.color}"></i></div></div><span>${hp}% ${H.abbr}<i style="background:${H.color}"></i></span></div>`;
+      return '<div class="lv-sit"></div>';})()}`,lnH=`${st.final||st.note||st.ko?'':`<div class="fl-ln los" style="left:${X(abs)}%"></div>${goal?'':`<div class="fl-ln fd" style="left:${X(fdAbs)}%"></div>`}`}`,pogH=`${done?(()=>{const wS=sc[1]>sc[0]?1:0,W=sides[wS],tw=topOf(g,wS)[0];const L=UI.live,fresh=L&&L.pogG!==g.id;if(fresh){L.pogG=g.id;}return tw?`<button class="fl-pog${fresh?'':' still'}" data-act="player" data-v="${tw.p.id}" style="--tc:${W.color}"><span class="lv-pogf">${faceSVG(tw.p)}</span><div><div class="fl-pk">${g.neutral?`${CUP} MVP`:'Player of the game'}</div><b>${fname(tw.p)}</b><small>${tw.p.pos} · ${W.abbr} · ${perfLine(tw.o,tw.p.pos)}</small></div></button>`:'';})():''}`,wpbH=`<div class="wpb"><span><i style="background:${A.color}"></i>${A.abbr} ${100-hp}%</span><div class="wp-ch"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><line x1="0" y1="14" x2="100" y2="14" class="wp-mid"/><polyline points="${path}" class="wp-ln"/></svg></div><span>${hp}% ${H.abbr}<i style="background:${H.color}"></i></span></div>`;
   /* the turf wears as the game goes on: every snap chews up the grass where the lines meet, runs churn it most,
      and by the fourth quarter the hashes between the 30s are mostly dirt */
   const wearH=(()=>{const P=g.plays||[],B=new Map(),add=(a,top,w)=>{const k=Math.round(clamp(a,1,99)/2)*2+'|'+top;B.set(k,(B.get(k)||0)+w);};let m=0;
@@ -15656,7 +15650,7 @@ function renderLive(isNew){
     if(bd._k!==bk||!bd.querySelector('.fl-in')){bd._k=bk;if(!L.fldH||L.fldG!==g.id){L.fldG=g.id;L.fldH=`${fieldEZ(g.neutral||g.asg?A:H,'l')}${fieldEZ(H,'r')}
       <div class="fl-mid ${g.neutral||g.asg?'lg':''}">${g.asg?asgLogo():g.neutral?gflLogo():logoSVG(H)}</div>${g.neutral&&!g.asg?(()=>{const lg=bowlLogo((G.history||[]).filter(x=>x.year<G.year).length+1);return `<div class="fl-gb l">${lg}</div><div class="fl-gb r">${uniqSVG(lg)}</div>`;})():''}<div class="fl-lines"></div><div class="fl-nums t">${[10,20,30,40,50,40,30,20,10].map(x=>`<span>${x}</span>`).join('')}</div><div class="fl-nums b">${[10,20,30,40,50,40,30,20,10].map(x=>`<span>${x}</span>`).join('')}</div>
       ${['l','r'].map(sd=>`<svg class="fl-post ${sd}" viewBox="0 0 12 30" aria-hidden="true"><path d="M1.2 3.2L6 7v16l-4.8 3.8M6 15h3.6"/></svg>`).join('')}`;}
-      bd.innerHTML=`<div class="wrap">${tagH}${bugH}${ddH}${sitH}<div class="fld"><div class="fl-in">${wearH}${L.fldH}${lnH}</div><div class="fl-top"></div>${pogH}</div>${wpbH}</div>`;bd._h={tag:tagH,bug:bugH,dd:ddH,sit:sitH,ln:lnH,wpb:wpbH,wear:wearH};bd._pos='';}
+      bd.innerHTML=`<div class="wrap">${tagH}${bugH}${ddH}<div class="fld">${sitH}<div class="fl-in">${wearH}${L.fldH}${lnH}</div><div class="fl-top"></div>${pogH}</div>${wpbH}</div>`;bd._h={tag:tagH,bug:bugH,dd:ddH,sit:sitH,ln:lnH,wpb:wpbH,wear:wearH};bd._pos='';}
     else{const H0=bd._h,sw=(k,sel,h)=>{if(H0[k]===h)return;const e=bd.querySelector(sel);if(e){e.outerHTML=h;H0[k]=h;}};
       sw('wear','.fl-wear',wearH);sw('tag','.po-tag',tagH);sw('bug','.bug',bugH);sw('dd','.bug-dd',ddH);sw('sit','.lv-sit',sitH);sw('wpb','.wpb',wpbH);
       if(H0.ln!==lnH){const fi=bd.querySelector('.fl-in');fi.querySelectorAll('.fl-ln').forEach(e=>e.remove());fi.insertAdjacentHTML('beforeend',lnH);H0.ln=lnH;}
