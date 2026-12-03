@@ -12130,6 +12130,7 @@ function fvScript(g,i,ko,rt=fvRT()){
   const ck=i+':'+(ko===2?2:ko?1:0)+(rt?':rt':'');let S=FV.sc.get(ck);
   if(!S){if(rt){let B0=null;FV.rtB=true;try{B0=fvBuild(g,i,ko);if(B0){fvThrows(B0,g,i,ko);fvReceivers(B0,g,i,ko);fvRush(B0,g,i,ko);fvManCover(B0,g,i,ko);try{fvHelp(B0,g,i,ko);}catch(e){console.warn(e);}fvCover(B0,g,i,ko);fvFlow(B0,g,i,ko);fvLine(B0,g,i,ko);fvRunBlocks(B0,g,i,ko);fvSpecial(B0,g,i,ko);fvPursue(B0,g,i,ko);fvMoves(B0,g,i,ko);try{fvGaze(B0,g,i,ko);}catch(e){console.warn(e);}}}catch(e){console.warn(e);B0=null;}FV.rtB=false;S=B0||fvScript(g,i,ko,false);try{S=fvWarp(S,g,i,ko);if(B0)fvSmooth(S);if(B0)try{fvContinue(S,g,i,ko);fvSeparate(S);}catch(e){console.warn(e);}if(S.kret)for(let k=0;k<3;k++)fvRepel(S);else fvGuard(S,g,i);if(B0)try{fvLeash(S);fvAlignHits(S);}catch(e){console.warn(e);}if(B0)try{fvPace(S);}catch(e){console.warn(e);}if(B0)try{fvLife(S,g,i,ko);fvEscape(S,g,i,ko);}catch(e){console.warn(e);}if(B0)try{fvPursuitFix(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvReach(S);}catch(e){console.warn(e);}if(B0)try{fvTackle(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvBallAware(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvExchange(S);}catch(e){console.warn(e);}if(B0)try{fvNoFlee(S);}catch(e){console.warn(e);}if(B0)try{fvHitClose(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);}catch(e){console.warn(e);}if(B0)try{fvSpeedCap(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);fvSpeedCap(S);}catch(e){console.warn(e);}   /* (the speed solver evens out the linemen's fighting, which can close the gap the first pass made: once more, then the solver again so the small shifts are still a path a man can run) */if(!ko)try{fvFlag(S,g,i);}catch(e){console.warn(e);}}catch(e){console.warn(e);}}
     else{try{S=fvBuild(g,i,ko);}catch(e){S=null;}if(!S)S={dur:600,act:[],ball:[],fx:[],P0:50,dir:1,by:26.67,ot:0,z0:1,lead:0,bad:1};}
+    try{fvDedupe(S,g,i);}catch(e){}
     FV.sc.set(ck,S);}
   return S;
 }
@@ -13675,7 +13676,7 @@ function fvPursuitFix(S,g,i){
         const score=gap+(r.missT!=null?.25:0);if(score<bg){bg=score;best={a,r};}}
       if(best){let T2=best.a;const pl=fvActPl(S,T);
         /* the credit moves to him (the player is the same, the body that makes the stop is the one in position) */
-        if(T2!==T){const pT=pl;delete T.plId;delete T.pl;T2.pl=pT;if(T.plId!=null||T2.plId!=null){}}
+        if(T2!==T){const pT=pl,p2=fvActPl(S,T2);delete T.plId;delete T2.plId;T.pl=p2;T2.pl=pT;}   /* (the two men trade names: nobody is left standing on a name that is also somebody else's) */
         hit.a=T2;
         if(!redone.has(T2)){const r2=simulate(T2,react(T2),tc,true,true);apply(T2,r2);}
         /* if the runner is still too far ahead of him when the run is over, the runner is not at that speed to the end: the last stretch of the
@@ -13691,7 +13692,7 @@ function fvPursuitFix(S,g,i){
             if(pick){const A=pick.a,dE=dist(pick.p0,cEnd),u=dE>1e-6?[(cEnd[0]-pick.p0[0])/dE,(cEnd[1]-pick.p0[1])/dE]:[0,0],tg=[cEnd[0]-u[0]*.75,cEnd[1]-u[1]*.75];
               /* he runs at where the runner will be, not where he is: straight down the line to the spot, easing in from his own path */
               try{fvSplice(A,pick.ta,tc,t=>{const f=clamp((t-pick.ta)/(tc-pick.ta),0,1),e=f*f*(3-2*f)*.35+f*.65;return [pick.p0[0]+(tg[0]-pick.p0[0])*e,pick.p0[1]+(tg[1]-pick.p0[1])*e];},rs(260),false);}catch(e){}
-              if(A!==T2){const pl2=fvActPl(S,T2);delete T2.plId;delete T2.pl;A.pl=pl2;}
+              if(A!==T2){const pl2=fvActPl(S,T2),pA=fvActPl(S,A);delete T2.plId;delete A.plId;T2.pl=pA;A.pl=pl2;}
               hit.a=A;T2=A;angled=true;S.pfA=1;}}
           if(gapNow>2.6&&!angled){const r3=simulate(T2,tc-rs(400),tc+rs(3200),false,false);let tStar=null;for(let t=tc;t<tc+rs(3200);t+=rs(40)){if(dist(r3.fn(t),fvAt(car.k,tc))<.8){tStar=t;break;}}
             const ts00=Math.max(sg.t0,tc-rs(1500)),delta=tStar!=null?Math.min(tStar-tc,rs(1600),(tc-ts00)*.22):0;   /* (never more than a runner tiring a little: he keeps four-fifths of his speed; a diving tackle closes the rest) */
@@ -14359,6 +14360,30 @@ const fvBestRet=(S,tm)=>{try{const tid=+tm===0?S.g.a:S.g.h;return roster(tid).fi
 const retMul=pl=>pl?clamp(1+(av(pl,'ret')-70)*.0028,.9,1.12):1;
 /* how a kicker's accuracy shows: the spread of where the ball ends up */
 const kacF=pl=>pl?clamp(1.35-(av(pl,'kac')-70)*.02,.5,1.6):1;
+/* one real man, one body: the play's principals (target, tackler, carrier, interceptor, recoverer) are put on whichever body is
+   at the spot, but the body the depth chart had given him is still on the field, so he showed up twice. And a few slots resolve
+   to the same bench man (the kicking units, the extra linemen). After the whole play is built (so no motion, throw or catch point moves), a man standing on two bodies stays on
+   the one that was named for him (or whose slot is his own position) and the other body gets the next man up at that spot:
+   the best healthy player on the roster who is not on the field and not named in the play. Nobody else moves, nothing about the
+   play changes. */
+const FV_SLOTPOS={dL:['DL'],dB:['LB','S'],dN:['LB','CB','S'],dC:['CB','S'],dS:['S','CB'],oW:['WR','TE','RB'],oRB:['RB','WR'],oTE:['TE','WR'],oL:['OL','TE'],oQB:['QB']};
+function fvDedupe(S,g,i){try{if(!S||!S.act||!S.act.length||!g||!g.plays)return S;const p=g.plays[i]||{},named=new Set();
+  Object.values(p.m||{}).forEach(v=>{if(typeof v==='number'&&v>0)named.add(v);});
+  [0,1].forEach(tm=>{const acts=S.act.filter(a=>+a.tm===tm);if(!acts.length)return;
+    const id=a=>{const q=fvActPl(S,a);return q?q.id:null;},by=new Map();
+    acts.forEach(a=>{const k=id(a);if(k!=null&&k>=0){(by.get(k)||by.set(k,[]).get(k)).push(a);}});
+    if(![...by.values()].some(l=>l.length>1))return;
+    const tid=tm===0?S.g.a:S.g.h,L=fvLineup(tid),used=new Set(by.keys()),fam=a=>a.key.slice(1).replace(/\d+$/,'');
+    const ros=roster(tid).filter(q=>!out(q)&&!used.has(q.id)&&!named.has(q.id));
+    const take=a=>{const f=fam(a),pref=FV_SLOTPOS[f]||['LB','S','CB','TE','RB','WR','DL','OL'];let best=null,bs=-1e9;
+      ros.forEach(q=>{if(used.has(q.id))return;const r=pref.indexOf(q.pos),sc=(r<0?-60:-r*12)+q.ovr;if(sc>bs){bs=sc;best=q;}});
+      if(best){used.add(best.id);a.pl=best;delete a.plId;}return best;};
+    by.forEach((l,k)=>{if(l.length<2)return;
+      const nat=a=>{const q=fvPl(k),f=fam(a);return q&&(FV_SLOTPOS[f]||[]).indexOf(q.pos)===0?2:q&&(FV_SLOTPOS[f]||[]).includes(q.pos)?1:0;};
+      const hold=new Set((S.ball||[]).filter(b=>b.k==='h'&&b.a).map(b=>b.a)),fxA=new Set((S.fx||[]).filter(f=>f.a).map(f=>f.a)),w=a=>(hold.has(a)?8:0)+(fxA.has(a)?4:0)+(a.plId!=null?2:0)+(nat(a)?1:0);
+      const keep=l.slice().sort((x,y)=>(w(y)-w(x))||(nat(y)-nat(x))||(S.act.indexOf(x)-S.act.indexOf(y)))[0];   /* (the body that has the ball, makes the hit or was named for him keeps him) */
+      l.forEach(a=>{if(a!==keep)take(a);});});});
+  }catch(e){console.warn(e);}return S;}
 function fvBuild(g,i,ko,pp){
   const RT=!!FV.rtB;   /* Speed 1 refinements (real-time build); Speed 2 and Highlights build exactly as before */
   const P=g.plays,p=pp||P[i];if(!p)return null;
