@@ -12395,7 +12395,7 @@ function fvHelp(S,g,i,ko){const p=ko?null:g.plays[i];if(!p||S.bad)return S;const
   /* linebackers: a crossing route through the zone */
   dfs.filter(a=>/^dB/.test(a.key.slice(1))).forEach(a=>{const pl=fvActPl(S,a),z0=fvAt(a.k,ts);let best=null,bd=1e9;
     for(const r of rcv){if(nx&&nx.k==='h'&&nx.a===r&&false)continue;const p0=fvAt(r.k,ts+rs(500)),p1=fvAt(r.k,t0),lat=Math.abs(p1[1]-p0[1]),d1=dep(p1);if(lat<5||d1>14||d1<0)continue;
-      let dm=1e9;for(let t=ts+rs(500);t<=t0;t+=rs(100)){const q=fvAt(r.k,t),d=Math.hypot(q[0]-z0[0],q[1]-z0[1]);if(d<dm)dm=d;}if(dm<bd){bd=dm;best=r;}}
+      let dm=1e9;for(let t=ts+rs(500);t<=t0;t+=rs(100)){const q=fvAt(r.k,t),zl=fvAt(a.k,t),d=Math.hypot(q[0]-zl[0],q[1]-zl[1]);if(d<dm)dm=d;}   /* (against the man's own drop, not where he lined up: the route comes to him in his zone) */if(dm<bd){bd=dm;best=r;}}
     const c={role:'LB',cross:!!best&&bd<6.5},T=PLIB.cover.find(x=>x.id==='lb_cross_undercut');if(!T.ok(c))return;
     const under=fr(T.under),lead=fr(T.lead),tau=rs(fvRead(pl)*1000*.9),tA=ts+rs(500);if(tB-tA<rs(600))return;
     const fn=chase(a,tA,tt=>{const q=fvAt(best.k,tt),q2=fvAt(best.k,tt-100/K),vy=(q[1]-q2[1])/(100/K),sg=Math.sign(vy)||0;return [q[0]-dir*under,q[1]+sg*lead];},tau);apply(a,tA,fn);Tm.h.push('lb_cross_undercut');});
@@ -13844,8 +13844,8 @@ function fvBallAware(S,g,i){
         let d0=named&&req(named)<=1.0?named:Dd.slice().sort((x,y)=>req(x)-req(y))[0];
         if(d0!==named&&named&&p.m.cv!=null){const pn=fvActPl(S,named),pd=fvActPl(S,d0);if(pn&&pd&&pn.pos===pd.pos||true){d0.pl=pn;delete named.plId;named.pl=pd;}}
         const q1=fvAt(d0.k,th.t1),gap=dist(q1,E0);
-        if(gap>1.0){const old=d0.k.slice(),tg=[E0[0]+((q1[0]-E0[0])/(gap||1))*.55,E0[1]+((q1[1]-E0[1])/(gap||1))*.55],q1o=fvAt(old,th.t1);let sh=[tg[0]-q1o[0],tg[1]-q1o[1]];{const ml=Math.hypot(sh[0],sh[1]),lim=fvTop(fvActPl(S,d0))*.55*(th.t1-tA)*K/1000;if(ml>lim&&ml>0)sh=[sh[0]*lim/ml,sh[1]*lim/ml];}
-          try{fvSplice(d0,Math.max(0,tA-120),th.t1,t=>{const o=fvAt(old,t),f=clamp((t-tA)/(th.t1-tA),0,1),e=f*f*(3-2*f);return [o[0]+sh[0]*e,o[1]+sh[1]*e];},rs(1100),false);}catch(e){}}
+        if(gap>1.0){const old=d0.k.slice(),tg=[E0[0]+((q1[0]-E0[0])/(gap||1))*.55,E0[1]+((q1[1]-E0[1])/(gap||1))*.55],q1o=fvAt(old,th.t1);let sh=[tg[0]-q1o[0],tg[1]-q1o[1]];{const ml=Math.hypot(sh[0],sh[1]),lim=fvTop(fvActPl(S,d0))*.7*(th.t1-tA)*K/1000;if(ml>lim&&ml>0)sh=[sh[0]*lim/ml,sh[1]*lim/ml];}   /* (about 0.9 of his top speed at the fastest point of the closing) */
+          try{fvSplice(d0,Math.max(0,tA-120),th.t1,t=>{const o=fvAt(old,t),f=clamp((t-tA)/(th.t1-tA),0,1),e=.5*f*f*(3-2*f)+.5*f;return [o[0]+sh[0]*e,o[1]+sh[1]*e];},rs(1100),false);}catch(e){}}
         if(!S.mv.some(m=>m.kind==='lift'&&m.a===d0&&Math.abs(m.t1-th.t1)<rs(400)))S.mv.push({kind:'lift',a:d0,t0:th.t1-rs(250),t1:th.t1+rs(220),h:4.2});}}
     const E=th.B||(th.to?fvAt(th.to.k,th.t1):null);if(!E)continue;
     const D=S.act.filter(a=>a.tm!==S.ot);
