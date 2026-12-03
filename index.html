@@ -12130,7 +12130,7 @@ function fvScript(g,i,ko,rt=fvRT()){
   const ck=i+':'+(ko===2?2:ko?1:0)+(rt?':rt':'');let S=FV.sc.get(ck);
   if(!S){if(rt){let B0=null;FV.rtB=true;try{B0=fvBuild(g,i,ko);if(B0){fvThrows(B0,g,i,ko);fvReceivers(B0,g,i,ko);fvRush(B0,g,i,ko);fvManCover(B0,g,i,ko);try{fvHelp(B0,g,i,ko);}catch(e){console.warn(e);}fvCover(B0,g,i,ko);fvFlow(B0,g,i,ko);fvLine(B0,g,i,ko);fvRunBlocks(B0,g,i,ko);fvSpecial(B0,g,i,ko);fvPursue(B0,g,i,ko);fvMoves(B0,g,i,ko);try{fvGaze(B0,g,i,ko);}catch(e){console.warn(e);}}}catch(e){console.warn(e);B0=null;}FV.rtB=false;S=B0||fvScript(g,i,ko,false);try{S=fvWarp(S,g,i,ko);if(B0)fvSmooth(S);if(B0)try{fvContinue(S,g,i,ko);fvSeparate(S);}catch(e){console.warn(e);}if(S.kret)for(let k=0;k<3;k++)fvRepel(S);else fvGuard(S,g,i);if(B0)try{fvLeash(S);fvAlignHits(S);}catch(e){console.warn(e);}if(B0)try{fvPace(S);}catch(e){console.warn(e);}if(B0)try{fvLife(S,g,i,ko);fvEscape(S,g,i,ko);}catch(e){console.warn(e);}if(B0)try{fvPursuitFix(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvReach(S);}catch(e){console.warn(e);}if(B0)try{fvTackle(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvBallAware(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvExchange(S);}catch(e){console.warn(e);}if(B0)try{fvNoFlee(S);}catch(e){console.warn(e);}if(B0)try{fvHitClose(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);}catch(e){console.warn(e);}if(B0)try{fvSpeedCap(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);fvSpeedCap(S);}catch(e){console.warn(e);}   /* (the speed solver evens out the linemen's fighting, which can close the gap the first pass made: once more, then the solver again so the small shifts are still a path a man can run) */if(!ko)try{fvFlag(S,g,i);}catch(e){console.warn(e);}}catch(e){console.warn(e);}}
     else{try{S=fvBuild(g,i,ko);}catch(e){S=null;}if(!S)S={dur:600,act:[],ball:[],fx:[],P0:50,dir:1,by:26.67,ot:0,z0:1,lead:0,bad:1};}
-    try{fvDedupe(S,g,i);}catch(e){}
+    try{fvCvIdentity(S,g,i);fvTkIdentity(S,g,i);fvDedupe(S,g,i);}catch(e){}
     FV.sc.set(ck,S);}
   return S;
 }
@@ -14360,6 +14360,41 @@ const fvBestRet=(S,tm)=>{try{const tid=+tm===0?S.g.a:S.g.h;return roster(tid).fi
 const retMul=pl=>pl?clamp(1+(av(pl,'ret')-70)*.0028,.9,1.12):1;
 /* how a kicker's accuracy shows: the spread of where the ball ends up */
 const kacF=pl=>pl?clamp(1.35-(av(pl,'kac')-70)*.02,.5,1.6):1;
+/* the man the game put on the target (m.cv) has to be on the field. The game picks him by the target's slot: the first two
+   corners cover the first two receivers, the third corner the slot man, the first safety the tight end, the first linebacker the
+   back. The field's eleven are built from today's depth chart and the play's fronts (a nickel back may be a lineman's body, a
+   safety hurt mid-game is replaced), so he is sometimes not among them. He goes on the body that holds his slot, if that body's
+   man can stand in for him (corner/safety, safety/linebacker); otherwise on the same-position body nearest the target; the man
+   who was on that body leaves the field. If neither exists the play is left as it is (S.cvFix says which happened). Only
+   the name on the body changes: nothing moves, so no throw or catch point does. */
+const FV_CVSLOT=['dC0','dC1','dN','dS0','dB0'],FV_OKPOS={CB:['CB','S'],S:['S','CB','LB'],LB:['LB','S']};
+function fvCvIdentity(S,g,i){try{const p=g.plays[i],m=p&&p.m;if(!m||m.cv==null||m.tg==null||!S||!S.act||!S.act.length)return S;
+  const id=a=>{const q=fvActPl(S,a);return q?q.id:null;};if(S.act.some(a=>id(a)===m.cv))return S;
+  const cvp=fvPl(m.cv);if(!cvp){S.cvFix='noplayer';return S;}
+  const named=new Set([...Object.values(m).filter(v=>typeof v==='number'),...(p.d||[]).map(e=>e[0])].filter(v=>v!==m.cv)),ok=FV_OKPOS[cvp.pos]||[cvp.pos];
+  const tb=S.act.find(a=>a.tm===S.ot&&id(a)===m.tg),ti=tb?['oW0','oW1','oW2','oTE','oRB'].indexOf(tb.key.slice(1)):-1;
+  const fit=a=>{if(!a||a.tm===S.ot)return false;const q=fvActPl(S,a);return q&&!named.has(q.id)&&ok.includes(q.pos);};
+  let body=ti>=0?S.act.find(a=>a.tm!==S.ot&&a.key.slice(1)===FV_CVSLOT[ti]):null,how='slot';
+  if(!fit(body)){how='pos';const th=(S.ball||[]).find(b=>b.sp==='thr'),E=th&&th.B;
+    const c=S.act.filter(a=>a.tm!==S.ot&&fit(a)&&(fvActPl(S,a)||{}).pos===cvp.pos&&!/^dL/.test(a.key.slice(1)));
+    if(E&&th)c.sort((x,y)=>Math.hypot(...[0,1].map(j=>fvAt(x.k,th.t0)[j]-E[j]))-Math.hypot(...[0,1].map(j=>fvAt(y.k,th.t0)[j]-E[j])));body=c[0]||null;}
+  if(!body){S.cvFix='none';return S;}
+  body.pl=cvp;delete body.plId;S.cvFix=how;
+}catch(e){console.warn(e);}return S;}
+/* the man the game credits with the tackle (the play's 'tk' entries) has to be the body that makes it. Where he is not among
+   the field's bodies (a kicking-unit man, a bench player, a man the nickel front replaced) he takes the name of the body that
+   makes the hit on his side, the latest hits first, if that body's man is not himself named in the play. Names only: no body
+   moves, so no throw, hit or catch point does. S.tkFix counts what was changed. */
+function fvTkIdentity(S,g,i){try{const p=g.plays[i];if(!p||!p.d||!S||!S.act||!S.act.length)return S;
+  const id=a=>{const q=fvActPl(S,a);return q?q.id:null;},tks=[...new Set(p.d.filter(e=>e[1]==='tk').map(e=>e[0]))];if(!tks.length)return S;
+  const named=new Set([...Object.values(p.m||{}).filter(v=>typeof v==='number'),...p.d.map(e=>e[0])]);
+  const hits=(S.fx||[]).filter(f=>f.a).slice().sort((x,y)=>y.t-x.t).map(f=>f.a);let k=0;
+  for(const tid of tks){if(S.act.some(a=>id(a)===tid))continue;const pl=fvPl(tid);if(!pl||pl.tid==null)continue;
+    const side=pl.tid===S.g.a?0:pl.tid===S.g.h?1:-1;if(side<0)continue;
+    const body=hits.find(a=>+a.tm===side&&!named.has(id(a)));if(!body){(S.tkMiss=S.tkMiss||[]).push(tid);continue;}
+    body.pl=pl;delete body.plId;hits.splice(hits.indexOf(body),1);k++;}
+  if(k)S.tkFix=k;
+}catch(e){console.warn(e);}return S;}
 /* one real man, one body: the play's principals (target, tackler, carrier, interceptor, recoverer) are put on whichever body is
    at the spot, but the body the depth chart had given him is still on the field, so he showed up twice. And a few slots resolve
    to the same bench man (the kicking units, the extra linemen). After the whole play is built (so no motion, throw or catch point moves), a man standing on two bodies stays on
@@ -14368,7 +14403,7 @@ const kacF=pl=>pl?clamp(1.35-(av(pl,'kac')-70)*.02,.5,1.6):1;
    play changes. */
 const FV_SLOTPOS={dL:['DL'],dB:['LB','S'],dN:['LB','CB','S'],dC:['CB','S'],dS:['S','CB'],oW:['WR','TE','RB'],oRB:['RB','WR'],oTE:['TE','WR'],oL:['OL','TE'],oQB:['QB']};
 function fvDedupe(S,g,i){try{if(!S||!S.act||!S.act.length||!g||!g.plays)return S;const p=g.plays[i]||{},named=new Set();
-  Object.values(p.m||{}).forEach(v=>{if(typeof v==='number'&&v>0)named.add(v);});
+  Object.values(p.m||{}).forEach(v=>{if(typeof v==='number'&&v>0)named.add(v);});(p.d||[]).forEach(e=>{if(e&&typeof e[0]==='number'&&e[0]>0)named.add(e[0]);});
   [0,1].forEach(tm=>{const acts=S.act.filter(a=>+a.tm===tm);if(!acts.length)return;
     const id=a=>{const q=fvActPl(S,a);return q?q.id:null;},by=new Map();
     acts.forEach(a=>{const k=id(a);if(k!=null&&k>=0){(by.get(k)||by.set(k,[]).get(k)).push(a);}});
