@@ -1038,7 +1038,7 @@ to{transform:translateY(60%);opacity:0}}
 .pg{font-family:var(--display);font-weight:800;font-size:15px;color:var(--lv-mut);font-variant-numeric:tabular-nums}
 .pg.up{color:#7CDB91}
 .pg.dn{color:#FF8A80}
-.fl-pog{position:absolute;inset:8px 10px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px;border-radius:12px;border:0;text-align:left;color:#FFFFFF;
+.fl-pog{position:absolute;inset:auto 14px;top:50%;height:88px;margin-top:-44px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px;border-radius:12px;border:0;text-align:left;color:#FFFFFF;
   background:linear-gradient(110deg,color-mix(in srgb,var(--tc) 92%,#000),color-mix(in srgb,var(--tc) 45%,#05080C));box-shadow:0 0 0 2px var(--lv-acc,#E2B44F),0 12px 26px -10px #000;animation:pogin .7s cubic-bezier(.2,.9,.3,1.25) both;}
 .fl-pog.still{animation:none}
 .fl-pog .lv-pogf{width:62px;height:62px}
@@ -12130,7 +12130,7 @@ function fvScript(g,i,ko,rt=fvRT()){
   const ck=i+':'+(ko===2?2:ko?1:0)+(rt?':rt':'');let S=FV.sc.get(ck);
   if(!S){if(rt){let B0=null;FV.rtB=true;try{B0=fvBuild(g,i,ko);if(B0){fvThrows(B0,g,i,ko);fvReceivers(B0,g,i,ko);fvRush(B0,g,i,ko);fvManCover(B0,g,i,ko);try{fvHelp(B0,g,i,ko);}catch(e){console.warn(e);}fvCover(B0,g,i,ko);fvFlow(B0,g,i,ko);fvLine(B0,g,i,ko);fvRunBlocks(B0,g,i,ko);fvSpecial(B0,g,i,ko);fvPursue(B0,g,i,ko);fvMoves(B0,g,i,ko);try{fvGaze(B0,g,i,ko);}catch(e){console.warn(e);}}}catch(e){console.warn(e);B0=null;}FV.rtB=false;S=B0||fvScript(g,i,ko,false);try{S=fvWarp(S,g,i,ko);if(B0)fvSmooth(S);if(B0)try{fvContinue(S,g,i,ko);fvSeparate(S);}catch(e){console.warn(e);}if(S.kret)for(let k=0;k<3;k++)fvRepel(S);else fvGuard(S,g,i);if(B0)try{fvLeash(S);fvAlignHits(S);}catch(e){console.warn(e);}if(B0)try{fvPace(S);}catch(e){console.warn(e);}if(B0)try{fvLife(S,g,i,ko);fvEscape(S,g,i,ko);}catch(e){console.warn(e);}if(B0)try{fvPursuitFix(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvReach(S);}catch(e){console.warn(e);}if(B0)try{fvTackle(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvBallAware(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvExchange(S);}catch(e){console.warn(e);}if(B0)try{fvNoFlee(S);}catch(e){console.warn(e);}if(B0)try{fvHitClose(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);}catch(e){console.warn(e);}if(B0)try{fvSpeedCap(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);fvSpeedCap(S);}catch(e){console.warn(e);}   /* (the speed solver evens out the linemen's fighting, which can close the gap the first pass made: once more, then the solver again so the small shifts are still a path a man can run) */if(!ko)try{fvFlag(S,g,i);}catch(e){console.warn(e);}}catch(e){console.warn(e);}}
     else{try{S=fvBuild(g,i,ko);}catch(e){S=null;}if(!S)S={dur:600,act:[],ball:[],fx:[],P0:50,dir:1,by:26.67,ot:0,z0:1,lead:0,bad:1};}
-    try{fvCvIdentity(S,g,i);fvTkIdentity(S,g,i);fvDedupe(S,g,i);}catch(e){}
+    try{fvKickFoulPose(S,g,i);fvCvIdentity(S,g,i);fvTkIdentity(S,g,i);fvDedupe(S,g,i);}catch(e){}
     FV.sc.set(ck,S);}
   return S;
 }
@@ -14360,6 +14360,17 @@ const fvBestRet=(S,tm)=>{try{const tid=+tm===0?S.g.a:S.g.h;return roster(tid).fi
 const retMul=pl=>pl?clamp(1+(av(pl,'ret')-70)*.0028,.9,1.12):1;
 /* how a kicker's accuracy shows: the spread of where the ball ends up */
 const kacF=pl=>pl?clamp(1.35-(av(pl,'kac')-70)*.02,.5,1.6):1;
+const isKickFoul=p=>!!(p&&p.type==='note'&&p.pen&&p.pid!=null&&p.pos!=null&&/^Flag: (running into|roughing) the kicker/.test(p.txt||''));
+/* the penalized man, in the punt formation, at the moment of the foul: he is on the punter (the flag is thrown at him by the
+   existing flag code). Names and one starting spot: nothing else on the field is moved */
+function fvKickFoulPose(S,g,i){try{const p=g.plays[i];if(!isKickFoul(p)||!S||!S.act||!S.act.length)return S;
+  const pl=fvPl(p.pid),Pn=S.act.find(a=>a.key.slice(1)==='pK');if(!pl||!Pn)return S;
+  const q=fvAt(Pn.k,0),rush=S.act.filter(a=>a.tm!==S.ot&&/^q\d$/.test(a.key.slice(1)));if(!rush.length)return S;
+  const id=a=>{const x=fvActPl(S,a);return x?x.id:null;};
+  const body=rush.find(a=>id(a)===pl.id)||rush.slice().sort((a,b)=>Math.abs(fvAt(a.k,0)[1]-q[1])-Math.abs(fvAt(b.k,0)[1]-q[1]))[0];
+  body.pl=pl;delete body.plId;
+  body.k=[{t:0,x:q[0]+S.dir*1.0,y:clamp(q[1]+.8,.8,FV_FW-.8),s:1}];S.kfPose=body.key;
+}catch(e){console.warn(e);}return S;}
 /* the man the game put on the target (m.cv) has to be on the field. The game picks him by the target's slot: the first two
    corners cover the first two receivers, the third corner the slot man, the first safety the tight end, the first linebacker the
    back. The field's eleven are built from today's depth chart and the play's fronts (a nickel back may be a lineman's body, a
@@ -14431,7 +14442,12 @@ function fvBuild(g,i,ko,pp){
   }
   const R=seeded(g.id*131+i*29+(ko?977:3)+(pp?555:0)),rr=(a,b)=>a+R()*(b-a),sg=()=>R()<.5?-1:1;
   const os=onsideOf(p);
-  if(p.type==='note'&&!os)return null;
+  if(p.type==='note'&&!os){
+    /* a foul on the kicker (running into / roughing): the stoppage is staged in the kicking team's punt formation, the flag
+       on the man who did it (see fvKickFoulPose); there is no kick to show, the kicking team keeps the ball */
+    if(pp||!isKickFoul(p))return null;
+    const pre=clamp(p.yl-(p.py||0),1,99),land=Math.min(99,pre+42);
+    return fvBuild(g,i,0,{pos:p.pos,yl:pre,down:4,togo:10,q:p.q,clk:p.clk,sc:p.sc,d:[],txt:'',post:[1-p.pos,clamp(100-land,1,99),1,10],type:'punt',m:{}});}
   const mk=(P0,dir,by,ot)=>{
     const S={dur:0,act:[],ball:[],fx:[],P0,dir,by,ot,z0:FV_Z,lead:dir*5,zw:null,g,p};
     S.X=u=>P0+dir*u;S.Y=v=>clamp(by+v,1.6,FV_FW-1.6);
@@ -15498,7 +15514,7 @@ function fvSync(g,L,done,half){
     if((L.ph==='fly'||L.ph==='ko'||L.ph==='pat')&&FV.scene&&FV.key===FV.runKey)key=FV.key;
     else if(pend){key=g.id+':'+pend.i+':setp';S=fvScript(g,pend.i,2);}
     else{
-      let j=n;while(j<P.length&&P[j].type==='note'&&!onsideOf(P[j]))j++;
+      let j=n;while(j<P.length&&P[j].type==='note'&&!onsideOf(P[j])&&!isKickFoul(P[j]))j++;
       if(j<P.length){
         const pl=livePlan(g,L),ko=!onsideOf(P[j])&&pl[j].ko>0&&L.koDone!==j&&!liveCalm();
         key=g.id+':'+j+':set'+(ko?'k':'');S=fvScript(g,j,ko?1:0);
