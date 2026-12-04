@@ -1922,7 +1922,10 @@ to{opacity:1;transform:none}}
 .rsi .nm{font-weight:600}
 .rsi .meta{font-size:13px;color:var(--muted)}
 .rsa{grid-column:2;display:flex;gap:8px}
-.rsa .btn{flex:1}
+.rsa .btn{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px}
+.rsa{flex-wrap:wrap}.rsa .rs-ob{flex:1 0 100%}
+.rs-opt{display:inline-block;margin-top:5px;font-size:12px;font-weight:600;color:#2E9B58;background:rgba(46,155,88,.12);border-radius:6px;padding:3px 8px}
+.rs-opt b{font-weight:800}
 .ahd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
 .ameta{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
@@ -2834,14 +2837,17 @@ button,.row,.btn{touch-action:manipulation}
 .hn-sd{position:absolute;top:34cqh;bottom:11cqh;width:31%;z-index:3;display:flex;justify-content:space-around;align-items:center}
 .hn-sd.l{left:3%}.hn-sd.r{right:3%}
 .hn-sd>span{display:flex;flex-direction:column;align-items:center;gap:1cqh;width:48%;animation:hnlit .5s var(--d) ease-out both}
-@keyframes hnlit{from{opacity:.15;filter:grayscale(1)}to{opacity:1;filter:none}}
+@keyframes hnlit{from{opacity:.15}to{opacity:1}}
+/* the grey-to-color fade is on the face inside the circle: a filter on the whole block clips the gold ring and glow in Safari while it runs */
+.hn-sd i svg{animation:hngr .5s var(--d) ease-out both}
+@keyframes hngr{from{filter:grayscale(1)}to{filter:none}}
 .hn-sd i{display:block;width:20cqh;height:20cqh;border-radius:50%;overflow:hidden;background:#0E1626;box-shadow:0 0 0 2px #E2B44F,0 0 14px rgba(246,217,138,.35)}
 .hn-sd i svg{width:100%;height:100%;display:block}
 .hn-sd b{font:900 max(8px,5.6cqh)/1 var(--display);letter-spacing:.14em;color:#F6D98A}
 .hn-sd small{font:700 max(7px,4.6cqh)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .po-cv.seen .hn-flap{animation:none;transform:rotateX(180deg);z-index:0}
 .po-cv.seen .hn-card{animation:none;transform:translateY(-38%)}
-.po-cv.seen .hn-sd>span{animation:none}
+.po-cv.seen .hn-sd>span,.po-cv.seen .hn-sd i svg{animation:none}
 /* --- champions: raise the banner --- */
 .ox-ch{background:radial-gradient(ellipse 70% 100% at 68% 60%,color-mix(in srgb,var(--tc) 55%,#070B14),#05070C 75%)}
 .cb-rays{position:absolute;left:68%;top:55%;width:260cqh;height:260cqh;margin:-130cqh 0 0 -130cqh;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(255,240,200,.10) 0 6deg,transparent 6deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 60%);animation:chxrays 30s linear infinite}
@@ -3614,28 +3620,28 @@ main:has(>.wb){padding-bottom:0}
 /* --- mock draft: the top of the board, dealt as prospect cards --- */
 .mk2{background:#152029}
 .mk2-gl{position:absolute;right:-6%;top:50%;width:80cqh;height:80cqh;margin-top:-40cqh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);z-index:0}
-.mk2-l{position:absolute;left:6%;top:0;bottom:0;width:40%;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh}
-.mk2-l>small{font:800 max(7px,4.6cqh)/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:#F6D98A}
-.mk2-l>b{font:900 max(18px,17cqh)/.88 var(--display);letter-spacing:.03em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.mk2-on{display:flex;align-items:center;gap:2cqh;margin-top:1cqh;font:800 max(8px,5cqh)/1.1 var(--display);letter-spacing:.04em}
-.mk2-on i{width:10cqh;height:10cqh;display:block;flex:none}.mk2-on i svg{width:100%;height:100%}
-.mk2-on span{display:flex;flex-direction:column;gap:.6cqh}.mk2-on small{font:700 max(6px,3.6cqh)/1 var(--display);letter-spacing:.22em;text-transform:uppercase;opacity:.6}
-.mk2-deck{position:absolute;right:4%;top:0;bottom:0;width:52%;z-index:2}
-.mk2-c{position:absolute;left:50%;top:50%;width:46cqh;height:66cqh;margin:-33cqh 0 0 -23cqh;border-radius:3cqh;padding:.8cqh;background:linear-gradient(150deg,#F7E3A0,#B88A2E 45%,#F3D98C 60%,#8F6A1F);box-shadow:0 2.5cqh 5cqh rgba(0,0,0,.6);
+.mk2-l{position:absolute;left:5%;top:0;bottom:0;width:42%;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh}
+.mk2-l>small{font:800 max(8px,5.6cqh)/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:#F6D98A}
+.mk2-l>b{font:900 max(22px,22cqh)/.88 var(--display);letter-spacing:.03em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.mk2-on{display:flex;align-items:center;gap:2cqh;margin-top:1cqh;font:800 max(9px,6.4cqh)/1.1 var(--display);letter-spacing:.04em}
+.mk2-on i{width:12.5cqh;height:12.5cqh;display:block;flex:none}.mk2-on i svg{width:100%;height:100%}
+.mk2-on span{display:flex;flex-direction:column;gap:.6cqh}.mk2-on small{font:700 max(7px,4.4cqh)/1 var(--display);letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.mk2-deck{position:absolute;right:3%;top:0;bottom:0;width:54%;z-index:2}
+.mk2-c{position:absolute;left:50%;top:50%;width:52cqh;height:75cqh;margin:-37.5cqh 0 0 -26cqh;border-radius:3.4cqh;padding:.8cqh;background:linear-gradient(150deg,#F7E3A0,#B88A2E 45%,#F3D98C 60%,#8F6A1F);box-shadow:0 2.5cqh 5cqh rgba(0,0,0,.6);
   animation:mk2deal .6s cubic-bezier(.2,.9,.3,1.1) both}
 .mk2-c.c1{z-index:3;--r:0deg;--x:0%;--s:1.12;animation-delay:.45s}
-.mk2-c.c2{z-index:2;--r:-11deg;--x:-58%;--s:.9;animation-delay:.25s;filter:brightness(.82)}
-.mk2-c.c3{z-index:1;--r:11deg;--x:58%;--s:.9;animation-delay:.05s;filter:brightness(.82)}
+.mk2-c.c2{z-index:2;--r:-11deg;--x:-55%;--s:.9;animation-delay:.25s;filter:brightness(.82)}
+.mk2-c.c3{z-index:1;--r:11deg;--x:55%;--s:.9;animation-delay:.05s;filter:brightness(.82)}
 .mk2-c{transform:translateX(var(--x)) rotate(var(--r)) scale(var(--s))}
 @keyframes mk2deal{from{opacity:0;transform:translate(60%,-40%) rotate(30deg) scale(.7)}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r)) scale(var(--s))}}
 .mk2-in{position:relative;display:block;width:100%;height:100%;border-radius:2.4cqh;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--td) 85%,#000),#0C1118 78%)}
-.mk2-f{position:absolute;left:0;right:0;top:6cqh;height:42cqh;display:block}.mk2-f svg{width:100%;height:100%;display:block}
+.mk2-f{position:absolute;left:0;right:0;top:6.8cqh;height:48cqh;display:block}.mk2-f svg{width:100%;height:100%;display:block}
 .mk2-f svg>rect:first-child{fill:transparent}
-.mk2-in>em{position:absolute;left:2.4cqh;top:1.6cqh;font:900 max(12px,11cqh)/1 var(--display);font-style:normal;color:#FFFFFF;text-shadow:0 .6cqh 1.4cqh rgba(0,0,0,.6)}
-.mk2-in>u{position:absolute;right:2cqh;top:2cqh;width:9cqh;height:9cqh;display:block}.mk2-in>u svg{width:100%;height:100%}
+.mk2-in>em{position:absolute;left:2.4cqh;top:1.6cqh;font:900 max(13px,12.5cqh)/1 var(--display);font-style:normal;color:#FFFFFF;text-shadow:0 .6cqh 1.4cqh rgba(0,0,0,.6)}
+.mk2-in>u{position:absolute;right:2.2cqh;top:2.2cqh;width:10cqh;height:10cqh;display:block}.mk2-in>u svg{width:100%;height:100%}
 .mk2-nm{position:absolute;left:0;right:0;bottom:0;padding:2cqh 2cqh 2.4cqh;display:flex;flex-direction:column;align-items:center;gap:.8cqh;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65) 40%);border-top:.5cqh solid var(--tc)}
-.mk2-nm b{font:900 max(8px,5.6cqh)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.mk2-nm small{font:700 max(6px,3.4cqh)/1 var(--display);letter-spacing:.08em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk2-nm b{font:900 max(9px,6.4cqh)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk2-nm small{font:700 max(7px,3.9cqh)/1 var(--display);letter-spacing:.08em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mk2-in>s{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:mk2sh 4s 1.4s ease-in-out infinite;pointer-events:none}
 .mk2-c.c2 .mk2-in>s,.mk2-c.c3 .mk2-in>s{display:none}
 @keyframes mk2sh{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
@@ -9320,8 +9326,8 @@ function renderHome(){
     const exp=roster(G.user).filter(p=>p.yrs<=0).sort((a,b)=>b.ovr-a.ovr);
     h+=`<div class="card hero">${steps(0)}<h2>Expiring contracts</h2>
     <p class="muted" style="margin:0 0 12px;font-size:13px">${exp.length} decision${exp.length===1?'':'s'} left before free agency opens</p>
-    <div class="list">${exp.map(p=>`<div class="rsrow">${ph(p)}<button class="rsi" data-act="player" data-v="${p.id}"><div class="nm">${fname(p)} <span class="ovr ${ovrCls(p.ovr)}" style="font-size:17px">${p.ovr}</span> <span class="muted" style="font-size:13px">${p.pos}</span></div><div class="meta">Age ${p.age} · wants ${money(p.neg.d)} × ${p.neg.y} yr${ECO.opt&&p.opt?` · <span class="win">team option, ${money(optPrice(p))} for 1 yr</span>`:''}${p.neg.leave?' · <span class="loss">unhappy, won’t re-sign</span>':p.neg.walk?' · <span class="loss">leaning toward free agency</span>':p.neg.loyal?' · <span class="win">happy here, will take less</span>':''}${p.neg.tries?' · <span class="loss">1 offer left</span>':''}</div></button>
-      <div class="rsa">${ECO.opt&&p.opt?`<button class="btn primary sm" data-act="optEx" data-v="${p.id}" ${optPrice(p)>capRoom(G.user)?'disabled':''}>Use option · ${money(optPrice(p))}</button>`:''}<button class="btn ${ECO.opt&&p.opt?'':'primary '}sm" data-act="negOpen" data-v="${p.id}" ${p.neg.leave?'disabled':''}>${p.neg.leave?'Won’t re-sign':'Negotiate'}</button><button class="btn sm" data-act="letgo" data-v="${p.id}">Let go</button></div></div>`).join('')}</div></div>`;
+    <div class="list">${exp.map(p=>`<div class="rsrow">${ph(p)}<button class="rsi" data-act="player" data-v="${p.id}"><div class="nm">${fname(p)} <span class="ovr ${ovrCls(p.ovr)}" style="font-size:17px">${p.ovr}</span> <span class="muted" style="font-size:13px">${p.pos}</span></div><div class="meta">Age ${p.age} · wants ${money(p.neg.d)} × ${p.neg.y} yr${p.neg.leave?' · <span class="loss">unhappy, won’t re-sign</span>':p.neg.walk?' · <span class="loss">leaning toward free agency</span>':p.neg.loyal?' · <span class="win">happy here, will take less</span>':''}${p.neg.tries?' · <span class="loss">1 offer left</span>':''}</div>${ECO.opt&&p.opt?`<div class="rs-opt">Team option · <b>${money(optPrice(p))}</b> for 1 yr</div>`:''}</button>
+      <div class="rsa">${ECO.opt&&p.opt?`<button class="btn primary sm rs-ob" data-act="optEx" data-v="${p.id}" ${optPrice(p)>capRoom(G.user)?'disabled':''}>Use option</button>`:''}<button class="btn ${ECO.opt&&p.opt?'':'primary '}sm" data-act="negOpen" data-v="${p.id}" ${p.neg.leave?'disabled':''}>${p.neg.leave?'Won’t re-sign':'Negotiate'}</button><button class="btn sm" data-act="letgo" data-v="${p.id}">Let go</button></div></div>`).join('')}</div></div>`;
     }
   }else if(G.phase==='draft'){
     h+=renderDraft();
@@ -16484,6 +16490,13 @@ function act(a,v,k,el){
     const slide=row.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-36%)',opacity:0}],{duration:220,delay:110,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
     slide.onfinish=()=>{const shut=row.animate([{height:h+'px',paddingTop:pt,paddingBottom:pb,borderTopWidth:bt},{height:'0px',paddingTop:'0px',paddingBottom:'0px',borderTopWidth:'0px'}],{duration:240,easing:'cubic-bezier(.25,1,.5,1)',fill:'forwards'});shut.onfinish=fin;};
     return;}}
+  /* picking up an option: the button turns green and says Accepted, like a re-signing, then the list re-renders */
+  if(a==='optEx'&&el&&el.__acc)return;
+  if(a==='optEx'&&el&&el.isConnected){const p=G.players.find(x=>x.id===+v);
+    if(ECO.opt&&p&&p.tid===G.user&&p.yrs<=0&&p.opt&&G.phase==='resign'&&optPrice(p)<=capRoom(G.user)){
+      el.__acc=1;el.style.minWidth=el.offsetWidth+'px';el.classList.add('is-accepted');el.innerHTML=ACC_OK;
+      const row=el.closest('.rsrow');if(row)row.querySelectorAll('button').forEach(b=>{if(b!==el){b.disabled=true;b.classList.add('is-muted');}});
+      setTimeout(()=>act('optEx',v,k,null),900);return;}}
   if(a==='negSubmit'&&el&&!el.isConnected){const lb=document.querySelector('button[data-act="negSubmit"]');if(lb)el=lb;}
   if(a==='negSubmit'&&el&&el.isConnected&&!el.__acc&&UI.sheet&&!UI.sheet.done){
     const S=UI.sheet;negSubmit(v!=null?+v:null);const w=el.offsetWidth;el.style.minWidth=w+'px';saveSoon();
