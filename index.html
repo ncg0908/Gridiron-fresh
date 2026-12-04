@@ -83,17 +83,9 @@ main{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;color:var(--accent);font-weight:600;padding:6px 0}
 /* matchup */
-.mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;text-align:center}
-.mu .vs{align-self:center}
-.mu .side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.mu .nm{font-family:var(--display);font-weight:700;font-size:16px;text-transform:uppercase;line-height:1.05}
-.mu .vs{font-family:var(--display);font-weight:800;color:var(--muted);font-size:18px}
-.cmp{display:grid;grid-template-columns:36px 1fr 44px 1fr 36px;align-items:center;gap:8px;margin-top:10px;font-size:14px}
-.cmp .lab{text-align:center;font-family:var(--display);font-weight:700;color:var(--muted);letter-spacing:.06em;font-size:12px}
 .bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--accent);border-radius:4px}
 .bar.rev{transform:scaleX(-1)}
-.bar>i.opp{background:var(--muted)}
 /* lists */
 .list{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
@@ -341,8 +333,6 @@ html{touch-action:manipulation}
 .slm-go{width:100%;min-height:50px;border:0;border-radius:9px;background:linear-gradient(180deg,#E0393F,#A11A20);color:#FFFFFF;font:800 18px var(--display);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px -4px rgba(193,39,45,.8);cursor:pointer}
 .slm-go:active{transform:translateY(1px);filter:brightness(.92)}.slm-go:disabled{opacity:.5}
 .slm-blink{animation:slBlink 1.4s steps(2) infinite}@keyframes slBlink{50%{opacity:.35}}
-.slx-take{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--tc);color:var(--ti);border-color:transparent;font:800 18px var(--display);letter-spacing:.04em;text-transform:uppercase;animation:pop .5s both}
-.slx-take .badge{width:30px;height:30px}
 .slx-list{margin:6px 0 24px}
 .slx-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .slx-op{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 8px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);transition:background .3s,box-shadow .3s}
@@ -768,7 +758,6 @@ to{transform:translateY(60%);opacity:0}}
 .sx-cf i{position:absolute;width:6px;height:10px;border-radius:1px}
 /* champions */
 .sx-champ{background:radial-gradient(ellipse 70% 90% at 50% 0%,color-mix(in srgb,var(--tc) 80%,#FFFFFF 10%),color-mix(in srgb,var(--tc) 45%,#05080C) 75%)}
-.sx-beam{position:absolute;left:50%;top:-30%;width:160%;height:160%;margin-left:-80%;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.10) 0 5deg,transparent 5deg 14deg)}
 .sx-lg{position:absolute;right:14px;bottom:12px;width:48px;height:48px}
 .sx-lg>svg{width:100%;height:100%}
 .sx-lg.sx-lgs{width:40px;height:40px}
@@ -1084,7 +1073,6 @@ to{transform:translateY(60%);opacity:0}}
 /* (tense-moment styling removed) */
 /* (tense-moment styling removed) */
 /* (tense-moment styling removed) */
-@keyframes bugglow{0%,100%{box-shadow:0 8px 22px -8px #000,0 0 0 1.5px var(--lv-acc),0 0 14px -2px var(--lv-acc)}50%{box-shadow:0 8px 22px -8px #000,0 0 0 2px var(--lv-acc),0 0 30px 2px var(--lv-acc)}}
 .bug-c small{display:block;transition:transform .45s ease,color .45s ease}
 /* (tense-moment styling removed) */
 /* (tense-moment styling removed) */
@@ -2108,8 +2096,6 @@ to{opacity:1;transform:none}}
 /* the tag on the matchup card and in the scores */
 .gw-tag{display:inline-flex;align-items:center;gap:4px;font:800 9.5px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px 3px 6px;border-radius:999px;line-height:1.15;white-space:nowrap;color:#FFFFFF;background:linear-gradient(90deg,#B3122E,#1D3E8A);box-shadow:0 2px 8px -3px rgba(29,62,138,.7)}
 .gw-tag svg{width:11px;height:11px;fill:#FFFFFF;stroke:none;flex:none}
-.gw-row{display:flex;justify-content:center;margin:-2px 0 8px}
-.gw-row .gw-tag{font-size:11px;padding:4px 11px 4px 8px}
 .gw-tag.gw-bk{grid-column:1/-1;justify-self:start;margin-bottom:4px}
 /* ---- Game of the Week covers ---- */
 .gv2 svg{width:100%;height:100%;display:block}
@@ -2364,8 +2350,6 @@ html,body,*{scrollbar-width:none}
 .pt-stack{display:grid}
 .pt-stack>div{grid-area:1/1;min-width:0}
 .pt-stack>.pt-off{visibility:hidden;pointer-events:none}
-.mu-h{align-items:center}
-.mu-l{display:flex;align-items:center;gap:8px;min-width:0}.mu-l .eyebrow{white-space:nowrap}
 .odds-btn{flex:none;border:0;font:800 11px var(--display);letter-spacing:.05em;text-transform:uppercase;color:#0B0D10;background:#B8F24A;border-radius:999px;padding:3px 10px;position:relative}.odds-btn::after{content:"";position:absolute;inset:-11px -6px}
 .lr-cnt.pos{background:#3FB97C}.lr-cnt.neg{background:#E8833A}
 .lr-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:#E8833A;color:#fff;font:800 11px/1 var(--display);vertical-align:1px}
@@ -2377,7 +2361,7 @@ html,body,*{scrollbar-width:none}
 .lr-mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .lr-mt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.lr-mt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lr-mt small{flex:none;font-size:12px;color:var(--muted)}
 .rv-tag{display:inline-block;font:800 11px var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;line-height:1.2;white-space:nowrap}
-.mu .vs{display:flex;flex-direction:column;align-items:center;gap:6px}.rv-tag{font-size:10px;padding:2px 7px}
+.rv-tag{font-size:10px;padding:2px 7px}
 .pill.t-clinched{background:#16A34A!important;color:#FFFFFF!important}
 .pill.t-eliminated{background:#475569!important;color:#FFFFFF!important}
 /* frameless logos (e.g. sun rays) touch the viewBox edge: never clip their outline */
@@ -2488,9 +2472,6 @@ html,button,[data-act]{touch-action:manipulation}
 #lvMo .lv-card{align-items:center;gap:9px;padding:5px 14px 5px 5px}
 #lvMo .lv-card .mo-l{width:34px;height:34px}
 #lvMo .lv-card .mo-t b{font-size:19px;letter-spacing:.04em;font-style:italic;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-@keyframes ngpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-@keyframes ngdraw{to{stroke-dashoffset:0}}
-@keyframes ngfade{to{opacity:1}}
 /* ---- round 8 ---- */
 .toast{background:#141A22;color:#FFB4B4;border:1px solid rgba(255,107,107,.55);box-shadow:0 10px 24px -10px #000}
 .cs-wrap{gap:10px}.cs-grid{gap:14px 8px}.cs-div{gap:5px}.cs-row{min-height:56px}
@@ -2499,8 +2480,6 @@ html,button,[data-act]{touch-action:manipulation}
 button,.row,.btn{touch-action:manipulation}
 
 /* ---- round 9 ---- */
-.po-tag.lv-wx{color:var(--lv-ink);opacity:.8}
-.mu-wx{font:700 10.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 #lvMo .lv-card .mo-f{width:34px;height:34px;box-shadow:0 0 0 1.5px var(--tc2)}
 /* ---- round 10 ---- */
 .pw{display:flex;flex-direction:column;gap:7px;border-bottom:0}
@@ -2539,7 +2518,6 @@ button,.row,.btn{touch-action:manipulation}
 .pw-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .pw-bar i{display:block;height:100%;width:var(--w);border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--tc) 70%,#fff)}
 
-@container (max-height:600px){}
 /* ---- round 11 ---- */
 #lvMo .mo-l,.mo .mo-l{box-shadow:none;border-radius:0;overflow:visible}
 #lvMo .mo-l svg,.mo .mo-l svg{overflow:visible}
@@ -2765,32 +2743,6 @@ button,.row,.btn{touch-action:manipulation}
 .ox-hd b{font:900 max(14px,11cqh)/1 var(--display);letter-spacing:.12em}.ox-hd em{font-style:normal;color:#F6D98A}
 .ox-hd.l{left:5%;right:auto;text-align:left}
 /* --- mock draft: on the clock --- */
-.ox-mk{background:radial-gradient(ellipse 70% 90% at 62% 100%,color-mix(in srgb,var(--tc) 55%,#0A0F1A),#070B14 70%)}
-.mk-sp{position:absolute;top:-20%;width:40%;height:150%;background:linear-gradient(180deg,rgba(255,240,200,.28),transparent 75%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:50% 0;z-index:1;mix-blend-mode:screen}
-.mk-sp.l{left:30%;animation:mksp 5s ease-in-out infinite alternate}.mk-sp.r{left:50%;animation:mksp 5s -2.5s ease-in-out infinite alternate-reverse}
-@keyframes mksp{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-.mk-sb{position:absolute;left:5%;top:33cqh;width:30%;height:58cqh;z-index:3;border-radius:2.5cqh;background:linear-gradient(#141A24,#0A0E14);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 6px 16px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh}
-.mk-lb{font:900 max(8px,6cqh)/1 var(--display);letter-spacing:.24em;color:#F6D98A}
-.mk-own{position:absolute;right:4%;top:4%;width:12cqh;height:12cqh}.mk-own svg{width:100%;height:100%}
-.mk-dg{height:22cqh;overflow:hidden;padding:0 4%;border-radius:1.5cqh;background:#05070B;box-shadow:0 0 0 1px rgba(255,90,80,.25) inset}
-.mk-strip{display:flex;flex-direction:column;animation:mkcount 6s steps(10) infinite}
-.mk-strip i{display:block;height:22cqh;font:900 20cqh/22cqh var(--display);font-style:normal;color:#FF5A4F;text-shadow:0 0 10px rgba(255,90,79,.8);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-align:center}
-@keyframes mkcount{0%{transform:translateY(0)}83.3%,100%{transform:translateY(-220cqh)}}
-.mk-ab{font:800 max(8px,5.5cqh)/1 var(--display);letter-spacing:.2em;opacity:.75}
-.mk-p1{position:absolute;left:44%;top:31cqh;width:28%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.5cqh}
-.mk-p1 i{display:block;width:40cqh;height:40cqh;border-radius:50%;overflow:hidden;background:#0E1626;box-shadow:0 0 0 2px #F6D98A,0 8px 20px rgba(0,0,0,.6);animation:mkp1 6s ease-in-out infinite}
-.mk-p1 i svg{width:100%;height:100%;display:block}
-.mk-p1 b{font:900 max(9px,7cqh)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.mk-p1 small{font:800 max(7px,5cqh)/1 var(--display);letter-spacing:.2em;color:#F6D98A}
-@keyframes mkp1{0%,82%{filter:brightness(.55) saturate(.6);transform:scale(.94)}88%{filter:brightness(1.25);transform:scale(1.08);box-shadow:0 0 0 3px #F6D98A,0 0 30px rgba(246,217,138,.8)}94%,100%{filter:none;transform:scale(1)}}
-.mk-nx{position:absolute;right:4%;top:32cqh;bottom:9cqh;width:16%;z-index:3;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
-.mk-nx>span{position:relative;width:21cqh;height:21cqh;opacity:.75}
-.mk-nx i{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0E1626;box-shadow:0 0 0 1.5px rgba(246,217,138,.6)}
-.mk-nx i svg{width:100%;height:100%;display:block}
-.mk-nx em{position:absolute;left:-7cqh;top:50%;translate:0 -50%;font:900 max(8px,7cqh)/1 var(--display);font-style:normal;color:#F6D98A}
-.mk-nx u{position:absolute;right:-3cqh;bottom:-2cqh;width:9cqh;height:9cqh}.mk-nx u svg{width:100%;height:100%}
-.mk-in{position:absolute;left:44%;width:28%;top:58cqh;z-index:5;text-align:center;font:900 max(8px,6cqh)/1 var(--display);letter-spacing:.14em;color:#1A1405;background:#F6D98A;padding:1.6cqh 0;border-radius:1cqh;box-shadow:0 0 20px rgba(246,217,138,.7);opacity:0;animation:mkin2 6s ease-in-out infinite}
-@keyframes mkin2{0%,82%{opacity:0;transform:scale(.6)}86%{opacity:1;transform:scale(1.15)}90%,96%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 /* --- FA recap: on the move --- */
 
 
@@ -2858,25 +2810,8 @@ button,.row,.btn{touch-action:manipulation}
 @keyframes rcink{to{stroke-dashoffset:0}}
 /* --- Gridiron IQ: the film room --- */
 
-.gq-pl{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.gq-xo{fill:none;stroke:rgba(221,247,242,.35);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.gq-rt path{fill:none;stroke:#19E0C4;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100;opacity:.75;animation:gqdraw 5s var(--d) ease-in-out infinite}
-@keyframes gqdraw{0%{stroke-dashoffset:100;opacity:.8}35%,75%{stroke-dashoffset:0;opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
-.gq-scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;background:#19E0C4;box-shadow:0 0 14px 4px rgba(25,224,196,.55);animation:gqscan 3.6s ease-in-out infinite}
-@keyframes gqscan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
-
-
-.gq-fv{position:absolute;left:5%;right:5%;bottom:5cqh;z-index:3;display:flex;gap:3%}
-.gq-fv>span{flex:1;display:flex;align-items:center;gap:4%;padding:1.5cqh 3%;border-radius:1.5cqh;background:rgba(4,20,24,.75);box-shadow:0 0 0 1px rgba(25,224,196,.3) inset;animation:mtin .5s var(--d) cubic-bezier(.2,.9,.3,1) both}
-.gq-fv i{width:9cqh;height:9cqh;flex:none}.gq-fv i svg{width:100%;height:100%}
-.gq-fv b{font:900 max(7px,5.5cqh)/1 var(--display);letter-spacing:.06em}
-.gq-fv u{flex:1;height:1.6cqh;border-radius:1cqh;background:rgba(255,255,255,.12);overflow:hidden}
-.gq-fv u s{display:block;height:100%;width:var(--w);background:var(--tc);transform-origin:0 50%;animation:gqbar 1s calc(var(--d) + .3s) cubic-bezier(.2,.9,.3,1) both}
-@keyframes gqbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.gq-fv em{font:900 max(8px,6cqh)/1 var(--display);font-style:normal;color:#19E0C4}
-
 /* after the first viewing only the loops keep running */
-.po-cv.seen .mt-r,.po-cv.seen .rc-pg,.po-cv.seen .rc-row,.po-cv.seen .gq-fv>span,.po-cv.seen .gq-fv u s{animation:none;clip-path:none}
+.po-cv.seen .mt-r,.po-cv.seen .rc-pg,.po-cv.seen .rc-row{animation:none;clip-path:none}
 .po-cv.seen .rc-pg{transform:rotate(-1.6deg)}
 .po-cv.seen .rc-gr ellipse{animation:none;stroke-dashoffset:0}
 
@@ -2942,25 +2877,6 @@ button,.row,.btn{touch-action:manipulation}
 .pcv-champ .pcv-cf{z-index:4}
 .po-cv.seen .cb-cl{animation:chxsway 5s ease-in-out infinite alternate}.po-cv.seen .cb-tr,.po-cv.seen .cb-mvp{animation:none}
 /* --- Gridiron IQ: the telestrator --- */
-.gq3{container-type:size;background:linear-gradient(180deg,#0B3A2A,#072619)}
-.gq-yd{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),rgba(255,255,255,.12) calc(12.5% - 1px) 12.5%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.45))}
-.gq-tl{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.gq-tl path{fill:none;stroke:#19E0C4;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.2px rgba(25,224,196,.55))}
-.gq3 .gq-tl{opacity:.85}
-.gq3 .gq-tl .ln{animation-name:gqtl2}.gq3 .gq-tl .ah,.gq3 .gq-tl .pl{animation-name:gqah2}
-@keyframes gqtl2{0%{stroke-dashoffset:100;opacity:0}.5%{stroke-dashoffset:99;opacity:1}9%,62%{stroke-dashoffset:0;opacity:1}69%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes gqah2{0%,8.5%{opacity:0}10%,62%{opacity:1}69%,100%{opacity:0}}
-.gq-gl{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 46% 58% at 50% 50%,rgba(25,224,196,.11),transparent 70%),repeating-linear-gradient(90deg,rgba(221,247,242,.07) 0 1px,transparent 1px 12.5%) top/100% 4% no-repeat,repeating-linear-gradient(90deg,rgba(221,247,242,.07) 0 1px,transparent 1px 12.5%) bottom/100% 4% no-repeat}
-.gq-tl .ln{stroke-dasharray:100;stroke-dashoffset:100;opacity:0;animation:gqtl 13s var(--d) ease-in-out infinite}
-.gq-tl .ah{opacity:0;animation:gqah 13s var(--d) ease-in-out infinite}
-@keyframes gqtl{0%{stroke-dashoffset:100;opacity:0}.5%{stroke-dashoffset:99;opacity:1}8%,40%{stroke-dashoffset:0;opacity:1}46%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes gqah{0%,7.5%{opacity:0}9%,40%{opacity:1}46%,100%{opacity:0}}
-.gq3 .gq-scan{z-index:2}
-.gq-lg{position:absolute;left:0;right:0;top:12cqh;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.5cqh}
-.gq-lg b{font:900 max(12px,10cqh)/1 var(--display);letter-spacing:.42em;margin-right:-.42em;color:#DDF7F2;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.gq-lg em{font:900 italic max(18px,20cqh)/1 var(--display);color:#04211D;background:#19E0C4;padding:1cqh 5cqh 0 4cqh;border-radius:2.4cqh;box-shadow:0 6px 16px rgba(0,0,0,.5)}
-.gq-lg small{font:800 max(7px,4.8cqh)/1 var(--display);letter-spacing:.32em;color:#19E0C4;text-transform:uppercase;margin-top:.5cqh}
-
 /* --- playoff preview: the race for the bowl --- */
 
 
@@ -3002,8 +2918,6 @@ button,.row,.btn{touch-action:manipulation}
 
 
 
-/* --- Gridiron IQ route dots --- */
-.gq-tl .pl{fill:#19E0C4;opacity:0;animation:gqah 13s var(--d) ease-in-out infinite}
 /* --- cover athlete tease --- */
 .covtease.ct2{min-height:auto;background:linear-gradient(120deg,#0E1626,#1F2C44 60%,#3A2A0E);isolation:isolate;padding-right:38%}
 .covtease.ct2::after{background:linear-gradient(105deg,transparent 30%,rgba(246,217,138,.22) 45%,transparent 60%);transform:translateX(-120%);animation:pcvgl 4.5s ease-in-out infinite}
@@ -3089,24 +3003,7 @@ button,.row,.btn{touch-action:manipulation}
 @keyframes ctwrite{0%{clip-path:inset(-60% 100% -60% 0);opacity:1}28%,88%{clip-path:inset(-60% -10% -60% 0);opacity:1}96%,100%{clip-path:inset(-60% -10% -60% 0);opacity:0}}
 
 /* --- Gridiron Bowl preview: the fight card --- */
-.gbp2{background:#06080D}
-.gbp-sd{position:absolute;top:0;bottom:0;width:58%}
-.gbp-sd.l{left:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c0) 85%,#000),color-mix(in srgb,var(--c0) 35%,#06080D));clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
-.gbp-sd.r{right:0;background:linear-gradient(200deg,color-mix(in srgb,var(--c1) 85%,#000),color-mix(in srgb,var(--c1) 35%,#06080D));clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
-.gbp-sd::after{content:none}
-.gbp-sl{position:absolute;left:50%;top:-10%;bottom:-10%;width:3px;margin-left:-1.5px;background:linear-gradient(transparent,#F6D98A,transparent);transform:rotate(9deg);box-shadow:0 0 12px rgba(246,217,138,.8);z-index:1}
-.gbp-yr{position:absolute;left:0;right:0;top:7cqh;z-index:4;text-align:center;font:800 max(8px,5cqh)/1 var(--display);letter-spacing:.32em;text-transform:uppercase;color:#fff;opacity:.9}
-.gbp-tm{position:absolute;top:22cqh;width:30%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2cqh}
-.gbp-tm.l{left:3%;animation:pcvinl .7s cubic-bezier(.2,.9,.3,1) both}.gbp-tm.r{right:3%;animation:pcvinr .7s cubic-bezier(.2,.9,.3,1) both}
-.gbp-tm i{display:block;width:40cqh;height:40cqh;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}.gbp-tm i svg{width:100%;height:100%}
-.gbp-tm b{font:900 max(10px,8cqh)/1 var(--display);letter-spacing:.14em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.gbp-md{position:absolute;left:50%;top:13cqh;width:40%;height:66cqh;margin-left:-20%;z-index:4;display:grid;place-items:center;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7));animation:pcvglow 3s ease-in-out infinite}
-.gbp-md svg{width:100%;height:100%}
 .gbp-trp{display:block;width:40%;height:100%}
-.gbp-pv{position:absolute;left:0;right:0;bottom:7cqh;z-index:4;display:flex;align-items:center;justify-content:center;gap:4%;font:800 max(11px,8cqh)/1 var(--display);letter-spacing:.42em;text-indent:.42em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.gbp-pv s{display:block;width:14%;height:2px;background:linear-gradient(90deg,transparent,#fff)}.gbp-pv s:last-child{transform:scaleX(-1)}
-.po-cv.seen .gbp-tm{animation:none}
-
 /* animated postseason covers */
 
 .po-cv{background:none;box-shadow:0 10px 26px -16px rgba(0,0,0,.6)}
@@ -3115,14 +3012,7 @@ button,.row,.btn{touch-action:manipulation}
 .po-cv .gw-fl{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.75);opacity:0;z-index:4;pointer-events:none;animation:gwflash 5s ease-out infinite}
 .pcv-gl{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.13) 47%,rgba(255,255,255,.04) 53%,transparent 62%);transform:translateX(-120%);animation:pcvgl 7s 1.2s ease-in-out infinite}
 @keyframes pcvgl{0%{transform:translateX(-120%)}38%,100%{transform:translateX(120%)}}
-@keyframes pcvbob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-
 @keyframes pcvglow{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.045);opacity:1}}
-
-
-@keyframes pcvsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes pcvinl{from{transform:translateX(-160%);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes pcvinr{from{transform:translateX(160%);opacity:0}to{transform:translateX(0);opacity:1}}
 
 
 @keyframes pcvfall{from{transform:translate(0,-20px) rotate(0)}50%{transform:translate(var(--sw,10px),100px) rotate(270deg)}to{transform:translate(0,225px) rotate(540deg)}}
@@ -3142,13 +3032,7 @@ button,.row,.btn{touch-action:manipulation}
 
 
 
-/* the title game: the two clubs slide in and square up under sweeping lights */
-.pcv-gbpreview .sx-beam{transform-origin:50% 0;animation:pcvsway 9s ease-in-out infinite alternate}
-
-
-
 /* champions: falling confetti, swaying lights, a glowing trophy */
-.pcv-champ .sx-beam{transform-origin:50% 0;animation:pcvsway 10s ease-in-out infinite alternate}
 .pcv-champ .sx-cf{z-index:3}
 .pcv-champ .sx-cf i{top:-14px!important;animation:pcvfall 4.6s linear infinite}
 .pcv-champ .sx-cf i:nth-child(3n){animation-duration:5.8s;animation-delay:-2s}.pcv-champ .sx-cf i:nth-child(3n+1){animation-duration:3.9s;animation-delay:-3.1s}.pcv-champ .sx-cf i:nth-child(4n){animation-delay:-1.2s}.pcv-champ .sx-cf i:nth-child(5n){animation-duration:6.4s;animation-delay:-4.4s}
@@ -3216,7 +3100,6 @@ button,.row,.btn{touch-action:manipulation}
 .gc-cols span{text-transform:uppercase}
 /* ---- wire remodel: blocks shared by every story ---- */
 .ax-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ax-tiles.n4{grid-template-columns:repeat(4,1fr)}
 .ax-tiles.n2{grid-template-columns:repeat(2,1fr)}
 .ax-tiles.n1{grid-template-columns:1fr}
 .ax-tiles>div{background:var(--surface);border-radius:10px;padding:9px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
@@ -3628,7 +3511,6 @@ main:has(>.wb){padding-bottom:0}
 .nw-art:not(.gw)>.sx{background:#152029!important}
 .nw-art:not(.gw) :is(.sx-champ,.sx-aw,.sx-dr,.sx-giq,.fa-rc2,.fa-rc,.fa-th){background:#152029!important}
 /* backdrop patterns and washes: grid lines, curtains, rays, dots, stripes, split team halves */
-.nw-art:not(.gw) :is(.sx-curt,.sx-beam,.sx-stars,.hn-cur,.cb-rays,.gq-yd,.ctr-bg,.rc-bg,.gbp-sd,.gbp-sl,.gbl-bg){display:none!important}
 .nw-art:not(.gw) :is(.sx-giq,.ox-mkt)::before{content:none!important}
 /* every headline story wears the same thin border as the other bubbles: an overlay ring above the artwork, so the art doesn't shift */
 .nw-lead{position:relative}
@@ -3660,12 +3542,6 @@ main:has(>.wb){padding-bottom:0}
 .covtease.ct2{border:1px solid var(--line)}
 /* headline cards keep their border ring inside their own layer, so it never paints over the tab bar */
 .nw-lead{isolation:isolate}
-/* Gridiron IQ: a bigger logo, centered, with plays running behind it */
-.gq3 .gq-lg{top:50%;transform:translateY(-52%);gap:2cqh}
-.gq3 .gq-lg b{font-size:max(14px,12.5cqh)}
-.gq3 .gq-lg em{font-size:max(26px,32cqh);padding:1.2cqh 7cqh 0 6cqh;border-radius:3cqh}
-.gq3 .gq-lg small{font-size:max(8px,5.6cqh);text-shadow:0 0 4px #152029,0 0 8px #152029,0 0 12px #152029}
-.gq3 .gq-lg b{text-shadow:0 0 4px #152029,0 0 10px #152029,0 2px 6px rgba(0,0,0,.6)}
 /* draft controls: buttons wrap onto a second row rather than clipping their labels */
 .dn-btns .btn{flex:1 1 auto!important;min-width:max-content}
 /* live field wear: dirt patches under the yard lines, plus a general scuffing between the hashes that deepens through the game */
@@ -3676,11 +3552,6 @@ main:has(>.wb){padding-bottom:0}
 /* ===== redesigned covers (Gridiron IQ, Gridiron Bowl preview, mock draft) and champions fixes ===== */
 /* --- Gridiron IQ: the analyst's desk --- */
 .gq4{background:#152029}
-.g4-pl{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.32;z-index:0}
-.g4-yl{stroke:rgba(221,247,242,.08);stroke-width:.6}
-.g4-o{fill:none;stroke:#DDF7F2;stroke-width:1;opacity:.55}.g4-x{stroke:#DDF7F2;stroke-width:1;stroke-linecap:round;opacity:.4}
-.g4-rt{fill:none;stroke:#19E0C4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:g4rt 6.5s var(--d) ease-in-out infinite;filter:drop-shadow(0 0 1.5px rgba(25,224,196,.7))}
-@keyframes g4rt{0%{stroke-dashoffset:100;opacity:1}18%,62%{stroke-dashoffset:0;opacity:1}75%,100%{stroke-dashoffset:0;opacity:0}}
 .g4-l{position:absolute;left:6%;top:0;bottom:0;width:42%;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2cqh}
 .g4-l small{font:800 max(7px,4.6cqh)/1 var(--display);letter-spacing:.26em;text-transform:uppercase;color:#19E0C4}
 .g4-l b{font:900 max(14px,12.5cqh)/.9 var(--display);letter-spacing:.14em;color:#EAF7F4;text-shadow:0 2px 8px rgba(0,0,0,.5)}
@@ -3795,12 +3666,6 @@ main:has(>.wb){padding-bottom:0}
 .mu3-mid{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:9px;z-index:2}
 .mu3-vs{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 14px var(--display);color:#0B1015;background:#FFFFFF;box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 3px rgba(11,16,21,.55)}
 .mu3-mid .gw-tag{font-size:9px;padding:2px 7px 2px 5px}.mu3-mid .rv-tag{font-size:9px;padding:2px 7px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.mu3-sc{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;margin:0 -16px;padding:6px 16px;background:#0B1015;border-bottom:1px solid rgba(255,255,255,.06)}
-.mu3-pt{font:900 34px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.mu3-pt.a{color:var(--ca)}.mu3-pt.b{color:var(--cb);text-align:right}
-.mu3-ln{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.mu3-k{font:800 10px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.mu3-ch{display:flex;gap:6px}.mu3-ch b{font:800 12px var(--display);letter-spacing:.05em;color:#FFFFFF;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mu3-wx{font:800 9.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;background:rgba(8,12,17,.62);border-radius:999px;padding:2px 7px;white-space:nowrap}
 .mu3 .btns{margin-top:14px}
 </style>
@@ -7510,7 +7375,7 @@ function ensureFAFor(tid){
     for(let i=have;i<2;i++){const f=genFA(pos,58);f.ask=.75;f.askY=1;}});
 }
 function posShort(tid){if(tid===G.user)ensureFAFor(tid);for(const pos of POS_ORDER){const h=healthyAt(tid,pos);if(h<REQ[pos])return {pos,have:h,need:REQ[pos]};}return null;}
-function poBlocked(){const P=G.po;if(!P||!P.rounds[P.round]||!P.rounds[P.round].some(g=>g.h===G.user||g.a===G.user))return false;const sh=posShort(G.user);if(sh){warn(`You need ${sh.need} healthy ${sh.pos}${sh.need===1?'':'s'} to play. Sign one in Market.`);return true;}return false;}
+function poBlocked(){const P=G.po;if(!P||!P.rounds[P.round]||!P.rounds[P.round].some(g=>g.h===G.user||g.a===G.user))return false;const sh=posShort(G.user);if(sh){warn(`You need ${sh.need} healthy ${sh.pos}${sh.need===1?'':'s'} to play.`);return true;}return false;}
 const inSeason=()=>G.phase==='regular'||G.phase==='playoffs';   /* the 53-man limit applies until the season is over */
 function rosterIssue(final){
   const n=roster(G.user).length;
@@ -7532,7 +7397,7 @@ function playWeek(){
   G.teams.forEach(t=>{if(t.id!==G.user)aiManage(t.id);});
   G.prevPower=cached(()=>Object.fromEntries(powerRank().map((t,i)=>[t.id,i+1])));
   if(G.week===0)try{pickCover();}catch(e){}   /* the cover is named every year, whether or not you have a job */
-  if(G.week<DEADLINE)aiTradeTick(7);
+  if(G.week<DEADLINE){aiTradeTick(7);G.teams.forEach(t=>{if(t.id!==G.user&&POS_ORDER.some(pos=>healthyAt(t.id,pos)<REQ[pos]))fillReq(t.id);});}   /* trades run after the weekly roster check: a seller left without enough starters at a position fills it before kickoff */
   const wk=G.sched[G.week];
   let fw=null;if(G.week===G.sched.length-1)try{const o=playoffOdds();fw={od:Object.fromEntries(G.teams.map(t=>[t.id,{...o[t.id]}])),sd:Object.fromEntries([0,1].flatMap(c=>seedOrder(c).map((t,i)=>[t.id,i<7?i+1:0])))};}catch(e){fw=null;}
   wk.forEach(g=>{cached(()=>simGame(g,false),1);const h=T(g.h),a=T(g.a);h.pf+=g.hs;h.pa+=g.as;a.pf+=g.as;a.pa+=g.hs;if(g.hs>g.as){h.w++;a.l++;}else{a.w++;h.l++;}});
@@ -7828,7 +7693,7 @@ function extWorth(tid,p){ensureDev(p);const dr=Math.max(0,gsk(tid,'dr')),pot=Mat
 /* a user player can be extended in the re-sign window while he has exactly one year left; one round of talks per player per offseason */
 const extOK=p=>!!EXT.on&&p.tid===G.user&&G.phase==='resign'&&p.yrs===1&&p.extNo!==G.year&&!p.req;
 function extYears(p){return p.age<=25?5:p.age<=27?4:3;}
-function aiExtend(tid){if(tid===G.user||!EXT.on)return;const cs=gsk(tid,'cap'),w=Math.max(0,cs),b=Math.max(0,-cs),sm=strengthMap();
+function aiExtend(tid){if(tid===G.user||!EXT.on)return;const cs=gsk(tid,'cap'),b=Math.max(0,-cs),sm=strengthMap();
   let room=capRoom(tid)-reserve(tid,roster(tid).length)-(EXT.buf-4*b),n=0;
   roster(tid).filter(p=>p.yrs===1&&p.age<=EXT.maxAge&&p.ovr>=EXT.minOvr&&!out(p)&&!p.req&&p.extNo!==G.year).map(p=>({p,wo:extWorth(tid,p)})).sort((x,y)=>y.wo-x.wo).forEach(({p,wo})=>{
     if(n>=EXT.max)return;
@@ -8032,6 +7897,15 @@ function aiUpgrade(tid,maxN){
   return done;
 }
 function marketTick(weekly,n){faMarket(weekly);G.teams.forEach(t=>{if(t.id!==G.user)aiUpgrade(t.id,n);});}
+/* every position filled to its starting requirement: cut surplus elsewhere if the cap demands it, then sign the best affordable free agent (or a minimum-salary one) */
+function fillReq(tid){const cutScore=p=>cutFree(p)-.6*deadLaterOf(p);
+  POS_ORDER.forEach(pos=>{
+    const need=REQ[pos];let have=healthyAt(tid,pos),g2=0;
+    while(have<need&&g2++<6){
+      if(capRoom(tid)<.75){const cnt=p=>healthyAt(tid,p.pos)>REQ[p.pos],st=new Set(starterIds(tid));
+        const c=roster(tid).filter(p=>p.pos!==pos&&!st.has(p.id)&&cnt(p)).sort((a,b)=>cutScore(b)-cutScore(a))[0];if(!c)break;toFA(c,.9);}
+      let fa=bestFA(pos,capRoom(tid));if(!fa&&capRoom(tid)>=.75){fa=genFA(pos,48);fa.ask=.75;fa.askY=1;}if(!fa)break;sign(fa,tid);have++;}
+  });}
 function aiManage(tid,splurge){
   let r=roster(tid);
   while(r.length>RMAX){const p=r.slice().sort((a,b)=>(out(a)&&a.inj&&a.inj.wks>=99?-1:0)-(out(b)&&b.inj&&b.inj.wks>=99?-1:0)||a.ovr-b.ovr||b.salary-a.salary)[0];toFA(p,.9);r=roster(tid);}
@@ -8041,13 +7915,7 @@ function aiManage(tid,splurge){
   while(payroll(tid)>capNow()&&guard++<25){const st=new Set(starterIds(tid)),xs=payroll(tid)-capNow();let c=roster(tid).filter(p=>!st.has(p.id)&&p.salary>.8&&(p.salary>=xs*.6||xs<3)).sort((a,b)=>cutScore(b)-cutScore(a))[0];   /* a big overage can't be fixed by trimming the bench */
     if(!c){if(tid!==G.user&&guard===1)try{if(salaryDump(tid))continue;}catch(e){}c=roster(tid).sort((a,b)=>cutScore(b)-cutScore(a))[0];if(tid!==G.user&&c.ovr>=72){logTx({k:'release',tid,pid:c.id,txt:`Over the cap, ${cn(T(tid))} had to release ${c.pos} ${fname(c)} (${c.ovr}).`});G.capCut=G.capCut||{};G.capCut[tid]=(G.capCut[tid]||0)+1;G.ctY=G.ctY||{};if(G.ctY[tid]!==G.year){G.ctY[tid]=G.year;(G.wkEv=G.wkEv||[]).push({k:'captrouble',tid,room:capRoom(tid),pid:c.id,pn:fname(c),pos:c.pos,ovr:c.ovr});}}}
     toFA(c,.9);}
-  POS_ORDER.forEach(pos=>{
-    const need=REQ[pos];let have=healthyAt(tid,pos),g2=0;
-    while(have<need&&g2++<6){
-      if(capRoom(tid)<.75){const cnt=p=>healthyAt(tid,p.pos)>REQ[p.pos],st=new Set(starterIds(tid));
-        const c=roster(tid).filter(p=>p.pos!==pos&&!st.has(p.id)&&cnt(p)).sort((a,b)=>cutScore(b)-cutScore(a))[0];if(!c)break;toFA(c,.9);}
-      let fa=bestFA(pos,capRoom(tid));if(!fa&&capRoom(tid)>=.75){fa=genFA(pos,48);fa.ask=.75;fa.askY=1;}if(!fa)break;sign(fa,tid);have++;}
-  });
+  fillReq(tid);
   if(splurge){
     const rt=teamRatings(tid);
     POS_ORDER.forEach(pos=>{const weak=rt.st1[pos].reduce((m,p)=>p.ovr<m.ovr?p:m);const fa=bestFA(pos,capRoom(tid)-reserve(tid,roster(tid).length+1)-3);   /* keep a cushion for in-season moves */
@@ -8184,7 +8052,7 @@ function aiFAOffers(only){cached(()=>{
       const g1=x.r[0]-base,need=L.length<st||base<62?1:Math.max(0,Math.min(1,g1/8));return {gm:sg/sw,pm:sp/sw,need,base};};
     for(let k=0;k<Math.min(FA_MAX,room);k++){
       let best=null;
-      pool.forEach(p=>{if(taken.has(p.id))return;let v0=0,nz=1;
+      pool.forEach(p=>{if(taken.has(p.id))return;let v0=0;
         if(!fresh){v0=faValueBy(tid,p,fs);if(!v0)return;v0*=1+(seeded(tid*7919+p.id)()-.5)*fb*1.6;   /* weak GMs misjudge free agents */}
         else if(fitGain(tid,p)<=.5&&inc[p.pos].length>=POS[p.pos].start)return;   /* cannot help a spot he would not start in */
         let pv=v0;if(!fresh){if(nds.includes(p.pos))pv*=1+.5*fw;if(used[p.pos])pv*=.45+.45*Math.max(0,-rs);}   /* weak roster builders stack one position */
@@ -9406,8 +9274,6 @@ function lastResultCard(){
   return `<div class="card"><button class="result" data-act="game" data-v="${g.id}"><span class="wl ${w?'win':'loss'}">${w?'W':'L'}</span>${badge(o,'sm')}<div style="flex:1;min-width:0"><div class="eyebrow">Last game${g.ot?' · OT':''}</div><div>${home?'vs':'at'} ${o.city} ${o.name}</div></div><span class="sc">${us}–${them}</span></button></div>`;
 }
 
-function cmpRow(lab,a,b){const lo=45,hi=95,w=v=>clamp((v-lo)/(hi-lo)*100,4,100);
-  return `<div class="cmp"><span class="num" style="font-size:18px;font-weight:700">${Math.round(a)}</span><div class="bar rev"><i style="width:${w(a)}%"></i></div><span class="lab">${lab}</span><div class="bar"><i class="opp" style="width:${w(b)}%"></i></div><span class="num" style="font-size:18px;font-weight:700;text-align:right">${Math.round(b)}</span></div>`;}
 /* a bubble in the user's team color (the second color when the main one is too dark to read) */
 const tagStyle=t=>{const c=lumOf(t.color)<.11?t.c2:t.color;return `background:${c};color:${lumOf(c)>.42?'#10141A':'#FFFFFF'}`;};
 /* "win and in": a win this week guarantees a playoff spot whatever else happens (ties assumed to go against us), and a loss would not */
@@ -10835,7 +10701,7 @@ function featArt(x,big){
     /* the top of the board as three prospect cards, dealt onto the table: No. 1 in front, Nos. 2 and 3 fanned behind it */
     const card=([pid,tid],k)=>{const p=anyP(pid),t=G.teams[tid]?T(tid):null;if(!p)return '';
       return `<span class="mk2-c c${k+1}" style="--tc:${t?teamPop(t):'#8A97A6'};--td:${t?t.color:'#2A3442'}"><span class="mk2-in"><span class="mk2-f">${faceSVG(p)}</span><em>${k+1}</em>${t?`<u>${logoSVG(t)}</u>`:''}<span class="mk2-nm"><b>${oxEsc(p.l)}</b><small>${p.pos}${p.col?' · '+oxEsc(p.col):''}</small></span><s></s></span></span>`;};
-    const [p1,t1]=F.top3[0]||[],T1=G.teams[t1]?T(t1):null;
+    const [,t1]=F.top3[0]||[],T1=G.teams[t1]?T(t1):null;
     return `<span class="sx fa ox mk2"><span class="mk2-gl"></span>
       <span class="mk2-l"><small>${y} mock draft</small><b>ROUND<br>ONE</b>${T1?`<span class="mk2-on"><i>${logoSVG(T1)}</i><span><small>On the clock</small>${T1.city}</span></span>`:''}</span>
       <span class="mk2-deck">${[2,1,0].map(k=>F.top3[k]?card(F.top3[k],k):'').join('')}</span></span>`;}
@@ -12514,7 +12380,7 @@ const FV_UNIT={
   fr:{keys:['g0','g1','g2','g3','g4','g5','g6','g7','g8','gE','gS'],pref:{g:['DL','LB'],gE:['LB','DL'],gS:['S','CB']}}};
 const FV_UNITOF={};Object.entries(FV_UNIT).forEach(([u,d])=>d.keys.forEach(k=>FV_UNITOF[k]=u));
 function fvUnitPl(L,tid,key){const u=FV_UNITOF[key];if(!u)return null;let M=L.units[u];
-  if(!M){const d=FV_UNIT[u],used=new Set(),idx={};M={};
+  if(!M){const d=FV_UNIT[u],used=new Set();M={};
     d.keys.forEach(k=>{const fam=d.end&&d.end.includes(k)?'fE':k.replace(/\d+$/,''),pref=d.pref[fam]||[];let pl=null;
       for(const ps of pref){const c=(L.bk[ps]||[]).find(x=>!used.has(x.id));if(c){pl=c;break;}}
       if(!pl)for(const ps of pref){const c=L.ros.filter(x=>x.pos===ps&&!used.has(x.id)).sort((a,b)=>a.ovr-b.ovr)[0];if(c){pl=c;M.starters=(M.starters||0)+1;break;}}
@@ -12662,7 +12528,6 @@ function fvRush(S,g,i,ko){const p=ko?null:g.plays[i];if(!p||!p.m)return S;const 
     const pts=(move==='loop'?[d0].concat(WL,[Eg]):[d0,Eg].concat(WL)).concat([winP?Qs:Aa]),seg=[];let L=0;for(let k=1;k<pts.length;k++){const l=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);seg.push(l);L+=l;}
     if(!winP){seg.push(Math.hypot(Qo[0]-pts[pts.length-1][0],Qo[1]-pts[pts.length-1][1]));pts.push(Qo);}
     const at=r=>{let s=r*L;for(let k=0;k<seg.length;k++){if(s<=seg[k]||k===seg.length-1){const f=seg[k]?Math.min(1,s/seg[k]):1;return [pts[k][0]+(pts[k+1][0]-pts[k][0])*f,pts[k][1]+(pts[k+1][1]-pts[k][1])*f];}s-=seg[k];}return pts[pts.length-1];};
-    const fT=feT(j),rho=fT!=null?Math.min(1.15,feR.T/fT):null;   /* how close he came to winning: 1 is beating his man just as the ball comes out */
     const dlP=fvActPl(S,d),getOff=clamp(340-(fvAcc(dlP)-9.5)*22,230,420);   /* a quick first step gets him into the blocker sooner */
     const rE=seg[0]/L,best=j===w?.96:clamp(.36+.5*laneA[j].rE+R()*.05-(move==='bull'?.06:0),.34,.88),target=Math.max(best,rE+.06),te=ts+rs(getOff-60+R()*120);
     /* the winner fights like the others until the moment he beats his man, then he's through */
@@ -12825,8 +12690,8 @@ function fvHelp(S,g,i,ko){const p=ko?null:g.plays[i];if(!p||S.bad)return S;const
     let worst=1e9;for(let t=tA;t<=tB;t+=rs(100))worst=Math.min(worst,dep(fvAt(oK,t))-(dep(fvAt(r.k,t-tau))+cu));if(worst>-.3)return;
     const fn=chase(a,tA,tt=>{const q=fvAt(r.k,tt),o=fvAt(oK,tt),dd=Math.max(dep(q)+cu,dep(o));return [S.P0+dir*dd,lm[1]+(q[1]-lm[1])*.55];},tau);apply(a,tA,fn);Tm.h.push(beaten?'safety_beaten':'safety_over_top');});
   /* linebackers: a crossing route through the zone */
-  dfs.filter(a=>/^dB/.test(a.key.slice(1))).forEach(a=>{const pl=fvActPl(S,a),z0=fvAt(a.k,ts);let best=null,bd=1e9;
-    for(const r of rcv){if(nx&&nx.k==='h'&&nx.a===r&&false)continue;const p0=fvAt(r.k,ts+rs(500)),p1=fvAt(r.k,t0),lat=Math.abs(p1[1]-p0[1]),d1=dep(p1);if(lat<5||d1>14||d1<0)continue;
+  dfs.filter(a=>/^dB/.test(a.key.slice(1))).forEach(a=>{const pl=fvActPl(S,a);let best=null,bd=1e9;
+    for(const r of rcv){const p0=fvAt(r.k,ts+rs(500)),p1=fvAt(r.k,t0),lat=Math.abs(p1[1]-p0[1]),d1=dep(p1);if(lat<5||d1>14||d1<0)continue;
       let dm=1e9;for(let t=ts+rs(500);t<=t0;t+=rs(100)){const q=fvAt(r.k,t),zl=fvAt(a.k,t),d=Math.hypot(q[0]-zl[0],q[1]-zl[1]);if(d<dm)dm=d;}   /* (against the man's own drop, not where he lined up: the route comes to him in his zone) */if(dm<bd){bd=dm;best=r;}}
     const c={role:'LB',cross:!!best&&bd<6.5},T=PLIB.cover.find(x=>x.id==='lb_cross_undercut');if(!T.ok(c))return;
     const under=fr(T.under),lead=fr(T.lead),tau=rs(fvRead(pl)*1000*.9),tA=ts+rs(500);if(tB-tA<rs(600))return;
@@ -13851,7 +13716,7 @@ function fvLife(S,g,i,ko){
       X[j]=x;}
     /* ---- 4. pin the anchors: the error is spread over the run-up to each one ---- */
     const anc=[...(AN.get(a)||[])].sort((p,q)=>p-q),P=O0.get(a);let prev=0;
-    if(!BEH.has(a)||true){
+    {
       for(const jk of anc){const e=[P[jk][0]-X[jk][0],P[jk][1]-X[jk][1]],em=Math.hypot(e[0],e[1]);stat.err=Math.max(stat.err,em);
         if(em>1e-4){const rise=Math.max(jk-Math.round(.5/dtR),prev),fall=Math.min(n-1,jk+Math.round(.3/dtR));
           for(let j=rise;j<=fall;j++){const w=j<=jk?sm((j-rise)/Math.max(1,jk-rise)):1-sm((j-jk)/Math.max(1,fall-jk));X[j]=[X[j][0]+e[0]*w,X[j][1]+e[1]*w];}}
@@ -14897,7 +14762,7 @@ function fvCast(g,i,ko,rt){
   FV.swapSeen=new Set();
   const S0=fvRunOne(g,i,ko,rt,null);if(!S0||S0.bad||!S0.act||!S0.act.length)return S0;
   try{fvCastFill(S0,g,i);}catch(e){console.warn(e);}
-  let cast=fvCastMap(S0),last=null;const t0=cast;
+  let cast=fvCastMap(S0),last=null;
   for(let n=1;n<=FV_CASTN;n++){
     const S1=fvRunOne(g,i,ko,rt,cast);if(!S1||S1.bad||!S1.act||S1.act.length!==S0.act.length||S1.act.some(a=>!(a.key in cast))){S0.castFail=1;return S0;}
     last=S1;last.castN=n;['cvFix','tkFix','tkMiss','tkNear','tkFar','qbFill'].forEach(k=>{if(S0[k]!==undefined)last[k]=S0[k];});const nx=last.cn;
@@ -14921,7 +14786,7 @@ function fvDedupe(S,g,i,ko){try{if(!S||!S.act||!S.act.length||!g||!g.plays)retur
     const id=a=>{const q=fvActPl(S,a);return q?q.id:null;},by=new Map();
     acts.forEach(a=>{const k=id(a);if(k!=null&&k>=0){(by.get(k)||by.set(k,[]).get(k)).push(a);}});
     if(![...by.values()].some(l=>l.length>1))return;
-    const tid=tm===0?S.g.a:S.g.h,L=fvLineup(tid),used=new Set(by.keys()),fam=a=>a.key.slice(1).replace(/\d+$/,'');
+    const tid=tm===0?S.g.a:S.g.h,used=new Set(by.keys()),fam=a=>a.key.slice(1).replace(/\d+$/,'');
     const ros=roster(tid).filter(q=>!out(q)&&!used.has(q.id)&&!named.has(q.id));
     const take=a=>{const f=fam(a),uk=a.key.slice(1),ud=FV_UNIT[FV_UNITOF[uk]],pref=(ud&&ud.pref[ud.end&&ud.end.includes(uk)?'fE':f])||FV_SLOTPOS[f]||['LB','S','CB','TE','RB','WR','DL','OL'];   /* (a kicking-unit body takes its unit's kind of man) */let best=null,bs=-1e9;
       ros.forEach(q=>{if(used.has(q.id))return;const r=pref.indexOf(q.pos),sc=(r<0?-60:-r*12)+q.ovr;if(sc>bs){bs=sc;best=q;}});
@@ -16192,7 +16057,7 @@ function renderLive(isNew){
     <div class="lv-sp" role="group" aria-label="Speed">${[[1,'Normal speed'],[2,'Fast'],[3,'Highlights: the big moments, about a minute and a half']].map(([x,l])=>`<button class="${L.speed===x?'on':''}" data-act="liveSpeed" data-v="${x}" aria-label="${l}" title="${l}">${x===3?hlIcon:spIcon(x)}</button>`).join('')}</div>
     ${done?`<button class="lvb hot" data-act="liveReplay">Replay</button>`:`<button class="lvb ${L.playing?'':'hot'}" data-act="livePause">${L.playing?'Pause':'Play'}</button>`}</div>`);
   // score bug
-  const poR=G.po?G.po.rounds.findIndex(r=>r.some(x=>x.id===g.id)):-1,goal=st.togo>=100-st.yl;
+  const goal=st.togo>=100-st.yl;
   const spot=st.yl===50?'50':st.yl<50?`${sides[st.pos].abbr} ${st.yl}`:`${sides[1-st.pos].abbr} ${100-st.yl}`;
   const pl=livePlan(g,L),nx=done?-1:(()=>{for(let i=n;i<P.length;i++)if(P[i].type!=='note')return i;return -1;})(),hv=nx>=0&&!st.note?pl[nx].heat:0,tier=done?0:heatTier(hv);
   /* a kickoff still to come: the kicking team has the ball at its 35 until the kick lands */
