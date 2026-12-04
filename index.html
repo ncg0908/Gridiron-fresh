@@ -2278,7 +2278,6 @@ to{opacity:1;transform:none}}
 .covmini .nm{font-weight:700}
 .covmini .nm small{font-weight:500;color:var(--muted);font-size:.9em}
 .covlist{display:flex;flex-direction:column;gap:10px}.covlist .covmini{margin:0}
-.cov-nf{display:grid;place-items:center;width:30px;height:30px}
 .cov{position:fixed;inset:0;z-index:27;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#1E2836,#05080C 70%);color:#F2EADA;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .cov-in{max-width:380px;margin:0 auto;display:flex;flex-direction:column;gap:16px;align-items:stretch}
 
@@ -2486,8 +2485,6 @@ button,.row,.btn{touch-action:manipulation}
 
 .pw-hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:158px;text-align:left;border:0;border-radius:20px;padding:16px 18px 15px;color:var(--ti,#fff);font:inherit;cursor:pointer;overflow:hidden;
   background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 80%,#fff) 0%,var(--tc) 38%,color-mix(in srgb,var(--tc) 50%,#04060A) 100%);box-shadow:0 16px 28px -20px var(--tc),0 0 0 1px rgba(255,255,255,.1) inset}
-.pw-hero::before{content:"1";position:absolute;right:134px;top:50%;transform:translateY(-50%);font:900 150px/.78 var(--display);font-style:italic;color:#fff;opacity:.1;pointer-events:none;padding:0 .08em}
-.pw-hero::after{content:none}
 .pw-hero.me{outline:2px solid var(--ink);outline-offset:2px}
 .pw-hl{position:absolute;right:16px;top:50%;width:116px;height:116px;transform:translateY(-50%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
 .pw-hl svg{width:100%;height:100%;display:block}
@@ -11685,7 +11682,7 @@ function renderHistory(){
     const top=`<div class="seg" style="margin-bottom:12px">${[['honors','Honors'],['covers','Covers'],['bowls','Bowls']].map(([k,l])=>`<button class="${av===k?'on':''}" data-act="awView" data-v="${k}">${l}</button>`).join('')}</div>`;
     if(av==='bowls')return b+top+bowlList();
     if(av==='covers'){const pm=new Map(G.players.map(p=>[p.id,p]));
-      return b+top+(covs.length?`<div class="covlist">${covs.map(y=>{const c=G.cover[y],p=pm.get(c.pid);return `<button class="card covmini" data-act="coverYear" data-v="${y}">${p?ph(p,'sm'):`<span class="cov-nf">${badge(T(c.tid),'sm')}</span>`}<div style="min-width:0"><div class="eyebrow">Gridiron ${String((+y)%100).padStart(2,'0')} cover athlete</div><div class="nm">${c.n}<small> · ${c.pos}</small></div></div>${badge(T(c.tid),'sm')}</button>`;}).join('')}</div>`:'<div class="card"><div class="empty">The first cover athlete is named before Week 1.</div></div>');}
+      return b+top+(covs.length?`<div class="covlist">${covs.map(y=>{const c=G.cover[y],p=pm.get(c.pid);return `<button class="card covmini" data-act="coverYear" data-v="${y}">${ph(p||covFP(c),'sm')}<div style="min-width:0"><div class="eyebrow">Gridiron ${String((+y)%100).padStart(2,'0')} cover athlete</div><div class="nm">${c.n}<small> · ${c.pos}</small></div></div>${badge(T(c.tid),'sm')}</button>`;}).join('')}</div>`:'<div class="card"><div class="empty">The first cover athlete is named before Week 1.</div></div>');}
     const rows=yrs.map(y=>{const a=G.awards[y].list.find(x=>x.k===ak);if(!a)return '';const c=a.c.find(x=>x.pid===a.win);if(!c)return '';const p=pm.get(c.pid);
       const t=T(c.tid),nm=(AWARD_DEFS.find(d=>d[0]===ak)||[])[1]||'';
       return `<button class="aw-sr awh-r${t.id===G.user?' me':''}" ${p?`data-act="player" data-v="${c.pid}"`:''}><span class="aw-tux">${tuxSVG(p||{id:c.pid,tid:c.tid,pos:c.pos,age:28})}</span><div class="aw-sk">${uniqSVG(TROPHY)}<span>${y} ${nm}</span></div><div class="awh-tx"><div class="aw-sn">${c.n}</div><div class="aw-sl">${c.pos} · ${t.city} ${t.name}</div>${c.line?`<div class="aw-sl awh-st">${c.line}</div>`:''}</div><span class="awh-rt">${badge(t,'sm')}</span></button>`;}).join('');
@@ -16200,6 +16197,8 @@ function runSpotlight(){
 }
 
 /* ---------- cover athlete ---------- */
+/* a retired cover athlete is no longer in the league: draw him from the Hall of Fame entry, or rebuild the face from his id (faces are seeded by id) in his cover-year team colors */
+function covFP(c){const hf=((G.hof||[]).find(h=>h.p&&h.p.id===c.pid)||{}).p;return hf||{id:c.pid,tid:c.tid,pos:c.pos,age:c.age||28};}
 function pickCover(){
   G.cover=G.cover||{};if(G.cover[G.year])return G.cover[G.year];
   const A=G.awards&&G.awards[G.year-1],win=k=>A&&A.revealed&&A.list.find(a=>a.k===k)?.win;
@@ -16209,7 +16208,7 @@ function pickCover(){
   /* an Icon is on the cover before he has played a snap */
   {const ic=G.players.find(p=>p.gx&&p.tid!=null&&!(p.hist||[]).length&&(((G.icons||[]).find(x=>x.id===p.id)||{}).y===G.year||(p.org&&p.org.t==='d'&&p.org.y===G.year)));
     if(ic){const n=(G.icons||[]).findIndex(x=>x.id===ic.id)+1;
-      G.cover[G.year]={pid:ic.id,tid:ic.tid,ovr:ic.ovr,n:fname(ic),pos:ic.pos,why:`${fname(ic)} is an Icon, the first pick of the ${G.year} draft${n===1?' and the first Icon this league has seen':''}. He is on the cover before he has played a snap.`,seen:false,ls:''};
+      G.cover[G.year]={pid:ic.id,tid:ic.tid,ovr:ic.ovr,age:ic.age,n:fname(ic),pos:ic.pos,why:`${fname(ic)} is an Icon, the first pick of the ${G.year} draft${n===1?' and the first Icon this league has seen':''}. He is on the cover before he has played a snap.`,seen:false,ls:''};
       return G.cover[G.year];}}
   const cands=G.players.filter(p=>p.tid!=null&&!['K','P','OL'].includes(p.pos)).sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>{
     const r=[];let s=p.ovr+(p.pos==='QB'?3:0);
@@ -16225,7 +16224,7 @@ function pickCover(){
   if(!cands)return null;
   const p=cands.p,why=cands.r;
   const txt=`${fname(p)} ${why.slice(0,-1).join(', ')}${why.length>1?' and ':''}${why[why.length-1]}.`;
-  G.cover[G.year]={pid:p.id,tid:p.tid,ovr:p.ovr,n:fname(p),pos:p.pos,why:txt,seen:false,ls:(()=>{const h=(p.hist||[]).find(h=>h.y===G.year-1);return h&&h.s?awardLine(p,h.s):'';})()};
+  G.cover[G.year]={pid:p.id,tid:p.tid,ovr:p.ovr,age:p.age,n:fname(p),pos:p.pos,why:txt,seen:false,ls:(()=>{const h=(p.hist||[]).find(h=>h.y===G.year-1);return h&&h.s?awardLine(p,h.s):'';})()};
   return G.cover[G.year];
 }
 function coverCard(){
@@ -16377,7 +16376,7 @@ function renderCover(){
   if(!el.hidden)return;
   const yr=UI.coverYear||G.year,c=G.cover[yr],t=T(c.tid),p=G.players.find(x=>x.id===c.pid);
   el.hidden=false;document.body.style.overflow='hidden';
-  const p0=p||(((G.hof||[]).find(h=>h.p&&h.p.id===c.pid)||{}).p),fp=p0||{id:c.pid,tid:c.tid,pos:c.pos,age:28},ls=c.ls||(()=>{const h=p0&&(p0.hist||[]).find(h=>h.y===yr-1);return h&&h.s?awardLine(p0,h.s):'';})();
+  const p0=p||(((G.hof||[]).find(h=>h.p&&h.p.id===c.pid)||{}).p),fp=p0||covFP(c),ls=c.ls||(()=>{const h=p0&&(p0.hist||[]).find(h=>h.y===yr-1);return h&&h.s?awardLine(p0,h.s):'';})();
   const card=`<${p?'button':'div'} class="cov-card" ${p?`data-act="player" data-v="${p.id}"`:''} style="--tc:${t.color}"><span class="cov-cf">${faceSVG(fp)}</span><span class="cov-cb"><small>${c.pos} · ${cn(t)}</small><b>${c.n}</b>${ls?`<em style="white-space:normal">${yr-1}: ${ls}</em>`:''}</span>${c.ovr?`<span class="cov-co"><b class="${ovrCls(c.ovr)}">${c.ovr}</b><small>OVR</small></span>`:''}</${p?'button':'div'}>`;
   el.innerHTML=`<div class="cov-in">${coverHTML(c,yr)}${card}
     <div class="cov-why"><div class="eyebrow">Why he made the cover</div><p>${c.why}</p></div>
