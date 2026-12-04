@@ -1923,6 +1923,16 @@ to{opacity:1;transform:none}}
 .rsi .meta{font-size:13px;color:var(--muted)}
 .rsa{grid-column:2;display:flex;gap:8px}
 .rsa .btn{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px}
+.neg-msg{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;background:color-mix(in srgb,var(--loss) 12%,transparent);border:1px solid color-mix(in srgb,var(--loss) 32%,transparent);color:var(--loss);font-weight:600;font-size:14px;line-height:1.35}
+.neg-msg .nm-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--loss);color:#FFFFFF}
+.neg-msg .nm-ic svg{width:13px;height:13px}
+.neg-msg.pop{animation:negmsg .55s cubic-bezier(.16,1,.3,1) both}
+.neg-msg.pop .nm-ic{animation:negic .5s .15s cubic-bezier(.34,1.56,.64,1) both}
+.neg-msg.pop .nm-tx{animation:negtx .45s .1s ease-out both}
+@keyframes negmsg{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes negic{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes negtx{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.neg-msg.pop,.neg-msg.pop .nm-ic,.neg-msg.pop .nm-tx{animation:none}}
 .rsa{flex-wrap:wrap}.rsa .rs-ob{flex:1 0 100%}
 .rs-opt{display:inline-block;margin-top:5px;font-size:12px;font-weight:600;color:#2E9B58;background:rgba(46,155,88,.12);border-radius:6px;padding:3px 8px}
 .rs-opt b{font-weight:800}
@@ -7602,8 +7612,9 @@ function afterResign(){if(G.phase==='resign'&&!roster(G.user).some(p=>p.yrs<=0))
 /* the talks are settled: the sheet stays up long enough to show the result beside his name, then closes itself */
 let negT=null;
 function negDone(S,ok,fa,N){S.done={ok,fa,N};S.msg='';clearTimeout(negT);
-  const g=ok&&!S.ext&&G.phase==='resign'?rsGrab(S.id):null;   /* his row as it was, taken now: the list under the sheet is re-drawn before the sheet closes */
-  negT=setTimeout(()=>{if(UI.sheet===S)UI.sheet=null;if(!S.ext)afterResign();save();render();rsGhost(g);},1700);}
+  /* he said yes: his row under the sheet swipes out to the right straight away */
+  if(ok&&!S.ext&&G.phase==='resign'){const b=document.querySelector(`.rslist .rsrow [data-v="${S.id}"]`),row=b&&b.closest('.rsrow');if(row&&!row.__out){row.__out=1;const nb=row.querySelector('[data-act="negOpen"]');row.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x!==nb)x.classList.add('is-muted');});if(nb){nb.classList.add('is-accepted');nb.innerHTML=ACC_OK;}rsExit(row,1,()=>row.remove());}}
+  negT=setTimeout(()=>{if(UI.sheet===S)UI.sheet=null;if(!S.ext)afterResign();save();render();},1700);}
 function negSubmit(pid){
   const p=G.players.find(x=>x.id===pid),S=UI.sheet;if(!p||!p.neg||!S||S.done)return;
   const isFA=p.tid===null;
@@ -8404,22 +8415,22 @@ function faceSVG(p,head){
   const eyeS=Math.floor(xv[7]*4),nose=Math.floor(xv[8]*4),nw=.85+xv[9]*.4,earS=.85+xv[10]*.35,xb=xv[11],blk=p.pos&&p.pos!=='GM'&&xv[12]<.14,frk=p.pos!=='GM'&&si<=2&&xv[13]<.12,stud=xv[14]<.07,iris=si<=2&&xv[15]<.35?['#3E6E9E','#4F7F52','#7A6038','#5C8FB5'][Math.floor(xv[15]*11)%4]:'#1A1410';
   let back='',front='';
   const cap=`M${32-rx-.5} ${cy-2}Q${32-rx} ${top-1} 32 ${top-1.5}Q${32+rx} ${top-1} ${32+rx+.5} ${cy-2}`;
-  if(hair===0)front=`<path d="${cap}Q${32+rx-3} ${top+5} 32 ${top+5}Q${32-rx+3} ${top+5} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".45"/>`;
-  else if(hair===1)front=`<path d="${cap}Q${32+rx-3} ${top+6} 32 ${top+6}Q${32-rx+3} ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".9"/>`;
+  if(hair===0)front=`<path d="${cap}Q${32+rx-3} ${top+5} 32 ${top+5}Q${32-rx+3} ${top+5} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;
+  else if(hair===1)front=`<path d="${cap}Q${32+rx-3} ${top+6} 32 ${top+6}Q${32-rx+3} ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;
   else if(hair===2)front=`<path d="${cap}Q${32+rx-2} ${top+8} 36 ${top+7.5}Q30 ${top+10} 24 ${top+8}Q${32-rx+2} ${top+9} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;
   else if(hair===3){back=`<circle cx="32" cy="${top+9}" r="${rx+3.6}" fill="${hc}"/>`;front=`<path d="${cap}Q32 ${top+7} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;}
-  else if(hair===4)front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".4"/><path d="M${32-rx+1.2} ${cy-6}Q${32-rx+.9} ${top-1.4} ${32-rx+4.2} ${top-2.8}Q32 ${top-4.4} ${32+rx-4.2} ${top-2.8}Q${32+rx-.9} ${top-1.4} ${32+rx-1.2} ${cy-6}Q${32+rx-3} ${top+5} 32 ${top+4.6}Q${32-rx+3} ${top+5} ${32-rx+1.2} ${cy-6}Z" fill="${hc}"/>`;   /* flat-top fade */
-  else if(hair===5){front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let i=0;i<7;i++){const a=Math.PI*(1.05+i*.15);front+=`<circle cx="${(32+Math.cos(a)*(rx+1)).toFixed(1)}" cy="${(cy-3+Math.sin(a)*(ry+1)).toFixed(1)}" r="3.2" fill="${hc}"/>`;}}
+  else if(hair===4)front=`<path d="M${32-rx+1.2} ${cy-6}Q${32-rx+.9} ${top-1.4} ${32-rx+4.2} ${top-2.8}Q32 ${top-4.4} ${32+rx-4.2} ${top-2.8}Q${32+rx-.9} ${top-1.4} ${32+rx-1.2} ${cy-6}Q${32+rx-3} ${top+5} 32 ${top+4.6}Q${32-rx+3} ${top+5} ${32-rx+1.2} ${cy-6}Z" fill="${hc}"/>`;   /* flat-top fade */
+  else if(hair===5){front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let i=0;i<9;i++){const a=Math.PI*(1.2+i*.075);front+=`<circle cx="${(32+Math.cos(a)*(rx-1)).toFixed(1)}" cy="${(cy-2.6+Math.sin(a)*(ry-.6)).toFixed(1)}" r="2.2" fill="${hc}"/>`;}}   /* short curls: a soft, textured edge on a full cap */
   else if(hair===6){back=`<path d="M${32-rx-2} ${cy-4}Q${32-rx-4} ${cy+16} ${32-rx+2} ${cy+18}L${32+rx-2} ${cy+18}Q${32+rx+4} ${cy+16} ${32+rx+2} ${cy-4}Z" fill="${hc}"/>`;front=`<path d="${cap}Q${32+rx-2} ${top+9} 32 ${top+6}Q${32-rx+2} ${top+9} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;}
-  else if(hair===7){front=`<path d="${cap}Q32 ${top+5.5} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let x=-2;x<=2;x++)front+=`<path d="M${32+x*4.2} ${top+.4+Math.abs(x)*1.1}Q${32+x*4.6} ${top+2} ${32+x*5.4} ${top+4.6}" fill="none" stroke="${shade(hc,1.7)}" stroke-width=".6" opacity=".6" stroke-linecap="round"/>`;
+  else if(hair===7){front=`<path d="${cap}Q32 ${top+5.5} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let x=-2;x<=2;x++)front+=`<path d="M${32+x*4.2} ${top+.4+Math.abs(x)*1.1}Q${32+x*4.6} ${top+2} ${32+x*5.4} ${top+4.6}" fill="none" stroke="${shade(hc,.6)}" stroke-width=".6" opacity=".8" stroke-linecap="round"/>`;
     for(const sd of [-1,1])for(let k=0;k<3;k++){const x0=32+sd*(rx-2.4+k*1.3),x1=32+sd*(rx+.6+k*1.5);back+=`<path d="M${x0.toFixed(1)} ${cy-7+k}Q${(x1+sd*.6).toFixed(1)} ${cy+2} ${x1.toFixed(1)} ${cy+12-k*1.4}" fill="none" stroke="${hc}" stroke-width="2.7" stroke-linecap="round"/>`;}}   /* locs */
-  else if(hair===8)front=`<path d="${cap}Q32 ${top+4} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".38"/><path d="M${32-4.6} ${top+4.4}Q${32-5} ${top-1.4} ${32-1.2} ${top-3.8}Q${32+2} ${top-5.4} ${32+4.2} ${top-2.4}Q${32+5.2} ${top+1.4} ${32+4.4} ${top+4.4}Q32 ${top+5.8} ${32-4.6} ${top+4.4}Z" fill="${hc}"/>`;   /* faux hawk */
-  else if(hair===9)front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".45"/><path d="M${32-rx+1.4} ${cy-6}C${32-rx+.4} ${top-1.2} ${32-rx+3.4} ${top-5.6} 32 ${top-5.8}C${32+rx-3.4} ${top-5.6} ${32+rx-.4} ${top-1.2} ${32+rx-1.4} ${cy-6}Q${32+rx-3} ${top+5} 32 ${top+4.6}Q${32-rx+3} ${top+5} ${32-rx+1.4} ${cy-6}Z" fill="${hc}"/>`;   /* high top */
-  else if(hair===10)front=`<path d="${cap}Q32 ${top+4} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".3"/><path d="M29.4 ${top+5}Q29 ${top+1} 29.8 ${top-1.6}L30.3 ${top-4.4}L31.2 ${top-2.2}L32 ${top-5.6}L32.8 ${top-2.2}L33.7 ${top-4.4}L34.2 ${top-1.6}Q35 ${top+1} 34.6 ${top+5}Q32 ${top+6} 29.4 ${top+5}Z" fill="${hc}" stroke="${hc}" stroke-width=".5" stroke-linejoin="round"/>`;   /* mohawk */
+  else if(hair===8)front=`<path d="M${32-4.6} ${top+4.4}Q${32-5} ${top-1.4} ${32-1.2} ${top-3.8}Q${32+2} ${top-5.4} ${32+4.2} ${top-2.4}Q${32+5.2} ${top+1.4} ${32+4.4} ${top+4.4}Q32 ${top+5.8} ${32-4.6} ${top+4.4}Z" fill="${hc}"/>`;   /* faux hawk */
+  else if(hair===9)front=`<path d="M${32-rx+1.4} ${cy-6}C${32-rx+.4} ${top-1.2} ${32-rx+3.4} ${top-5.6} 32 ${top-5.8}C${32+rx-3.4} ${top-5.6} ${32+rx-.4} ${top-1.2} ${32+rx-1.4} ${cy-6}Q${32+rx-3} ${top+5} 32 ${top+4.6}Q${32-rx+3} ${top+5} ${32-rx+1.4} ${cy-6}Z" fill="${hc}"/>`;   /* high top */
+  else if(hair===10)front=`<path d="M29.4 ${top+5}Q29 ${top+1} 29.8 ${top-1.6}L30.3 ${top-4.4}L31.2 ${top-2.2}L32 ${top-5.6}L32.8 ${top-2.2}L33.7 ${top-4.4}L34.2 ${top-1.6}Q35 ${top+1} 34.6 ${top+5}Q32 ${top+6} 29.4 ${top+5}Z" fill="${hc}" stroke="${hc}" stroke-width=".5" stroke-linejoin="round"/>`;   /* mohawk */
   else if(hair===11){back=`<circle cx="32" cy="${top-3.5}" r="4.2" fill="${hc}"/>`;front=`<path d="${cap}Q32 ${top+5} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;}   /* bun */
   else if(hair===12)front=`<path d="${cap}Q${32+rx-1} ${top+7} ${32+3} ${top+5}Q${32-4} ${top+3} ${32-rx+2} ${top+8}Q${32-rx} ${cy-4} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/><path d="M${32-3.5} ${top}L${32-4.5} ${top+4.5}" stroke="${shade(skin,.8)}" stroke-width=".7"/>`;   /* side part */
-  else if(hair===13){front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let x=-2;x<=2;x++)front+=`<path d="M${32+x*4.4} ${top+.6+Math.abs(x)*1.3}L${32+x*4.4+x*.6} ${top+5.5}" stroke="${shade(hc,1.8)}" stroke-width=".55" opacity=".7"/>`;}   /* braids */
-  else if(hair===14){front=`<path d="${cap}Q32 ${top+5} ${32-rx-.5} ${cy-2}Z" fill="${hc}" opacity=".85"/>`;for(let i=0;i<5;i++)front+=`<circle cx="${(32-rx*.56+i*rx*.28).toFixed(1)}" cy="${(top+1.4-(i===2?.5:i%2?.3:0)).toFixed(1)}" r="2.7" fill="${hc}"/>`;for(let i=0;i<4;i++)front+=`<circle cx="${(32-rx*.42+i*rx*.28).toFixed(1)}" cy="${(top+3.6).toFixed(1)}" r="2.3" fill="${hc}"/>`;}   /* curly top, faded sides */
+  else if(hair===13){front=`<path d="${cap}Q32 ${top+6} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let x=-2;x<=2;x++)front+=`<path d="M${32+x*4.4} ${top+.6+Math.abs(x)*1.3}L${32+x*4.4+x*.6} ${top+5.5}" stroke="${shade(hc,.6)}" stroke-width=".6" opacity=".8"/>`;}   /* braids */
+  else if(hair===14){front=`<path d="${cap}Q32 ${top+5} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;for(let i=0;i<5;i++)front+=`<circle cx="${(32-rx*.56+i*rx*.28).toFixed(1)}" cy="${(top+1.4-(i===2?.5:i%2?.3:0)).toFixed(1)}" r="2.7" fill="${hc}"/>`;for(let i=0;i<4;i++)front+=`<circle cx="${(32-rx*.42+i*rx*.28).toFixed(1)}" cy="${(top+3.6).toFixed(1)}" r="2.3" fill="${hc}"/>`;}   /* curly top, faded sides */
   else if(hair===15){back=`<path d="M${32-rx-1.5} ${cy-6}Q${32-rx-3} ${cy+8} ${32-rx+1} ${cy+11}L${32+rx-1} ${cy+11}Q${32+rx+3} ${cy+8} ${32+rx+1.5} ${cy-6}Z" fill="${hc}"/>`;front=`<path d="${cap}Q${32+rx-1} ${top+8} 33 ${top+6}Q${32-rx+1} ${top+8} ${32-rx-.5} ${cy-2}Z" fill="${hc}"/>`;}   /* shoulder-length */
   if(band)front+=`<path d="M${(32-rx*.86).toFixed(1)} ${top+7}Q32 ${top+2.2} ${(32+rx*.86).toFixed(1)} ${top+7}L${(32+rx*.93).toFixed(1)} ${top+10.2}Q32 ${top+5.6} ${(32-rx*.93).toFixed(1)} ${top+10.2}Z" fill="${jersey}"/>`;
   const ex=eyeGap,ey=eyeY;
@@ -12046,7 +12057,8 @@ function negSheet(s){
       <input type="range" id="negYrs" min="1" max="5" step="1" value="${s.yrs}" ${dis}>
       <div class="meter"><div class="nl"><span class="eyebrow">How he feels</span><b id="negMood">${D?(D.ok?(s.ext?'Extended':'Signed'):isFA?'Not interested':s.ext?'Talks ended':'Walked away'):''}</b></div><div class="mbar"><i id="negBar"${D?` class="${D.ok?'hi':'lo'}" style="width:100%"`:''}></i></div><div class="muted" id="negInfo" style="font-size:13px">${D?(D.ok?`${money(s.amt)} × ${s.yrs} yr · ${money(r2(s.amt*s.yrs))} total`:isFA?'He has moved on from your team.':s.ext?'He will play out his current contract.':'He will test free agency.'):''}</div></div>
     </div>
-    ${s.msg&&!D?`<p class="loss" style="margin:0;font-weight:600">${s.msg}</p>`:''}
+    ${s.msg&&!D?(()=>{const pop=s._msgSeen!==s.msg;if(pop)queueMicrotask(()=>{s._msgSeen=s.msg;});   /* a new message pops in once; later re-draws leave it still */
+      return `<div class="neg-msg${pop?' pop':''}" role="status"><span class="nm-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="nm-tx">${s.msg}</span></div>`;})():''}
     <p class="muted" id="negCap" style="margin:0;font-size:13px">${s.ext?`This replaces his ${money(p.salary)} × ${p.yrs} yr deal. `:''}Cap room ${money(capRoom(G.user))}${D?'':` · ${2-N.tries} offer${2-N.tries===1?'':'s'} before ${s.ext?'talks end':'he '+(isFA?'moves on':'walks')}`}</p>
     ${D?`<button class="btn primary st-done ${D.ok?'is-accepted':'is-declined'}" tabindex="-1" aria-live="polite">${D.ok?ACC_OK:ACC_NO}</button>`:`<button class="btn primary" data-act="negSubmit" data-v="${p.id}">Offer contract</button>`}
     <button class="btn" data-act="negReset" data-v="${p.id}" ${dis}>Reset to his ask</button>${closeBtn()}`;
@@ -16410,13 +16422,6 @@ function rsExit(row,dir,fin){const card=row.closest('.card');if(card)card.style.
   if(!row.animate){fin();return;}
   const slide=row.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${dir*36}%)`,opacity:0}],{duration:220,delay:110,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
   slide.onfinish=()=>{const shut=row.animate([{height:h+'px',paddingTop:pt,paddingBottom:pb,borderTopWidth:bt},{height:'0px',paddingTop:'0px',paddingBottom:'0px',borderTopWidth:'0px'}],{duration:240,easing:'cubic-bezier(.25,1,.5,1)',fill:'forwards'});shut.onfinish=fin;};}
-/* the list is re-drawn the moment a player is signed; a copy of his old row is put back in its place and swiped out to the right */
-function rsGrab(pid){const b=document.querySelector(`.rslist .rsrow [data-v="${pid}"]`),row=b&&b.closest('.rsrow');if(!row)return null;return {html:row.outerHTML,i:[...row.parentElement.children].indexOf(row)};}
-function rsGhost(g){if(!g)return;const list=document.querySelector('.rslist');if(!list)return;
-  const t=document.createElement('div');t.innerHTML=g.html;const row=t.firstElementChild;if(!row)return;
-  row.querySelectorAll('button').forEach(b=>{b.disabled=true;if(!b.classList.contains('is-accepted'))b.classList.add('is-muted');});
-  const nb=row.querySelector('[data-act="negOpen"]');if(nb&&!row.querySelector('.is-accepted')){nb.classList.remove('is-muted');nb.classList.add('is-accepted');nb.innerHTML=ACC_OK;}
-  list.insertBefore(row,list.children[g.i]||null);rsExit(row,1,()=>row.remove());}
 const AWAY_ACTS=new Set(['awayGo','awayAnswer','awayHang','awayKeep','awayPass','awayTake','awayWait','team','teamTab','player','ptab','close','chip','toMenu','menuContinue','exportSave','importSave','startGo','freshYes','freshNo','gmLook','gmDone','randTeam','pickTeam']);
 /* two-tap confirm: first tap arms the button (label becomes Confirm), it disarms after 5s */
 let cfmTimer=null;
@@ -16518,8 +16523,8 @@ function act(a,v,k,el){
   if(a==='optEx'&&el&&el.isConnected){const p=G.players.find(x=>x.id===+v);
     if(ECO.opt&&p&&p.tid===G.user&&p.yrs<=0&&p.opt&&G.phase==='resign'&&optPrice(p)<=capRoom(G.user)){
       el.__acc=1;el.style.minWidth=el.offsetWidth+'px';el.classList.add('is-accepted');el.innerHTML=ACC_OK;
-      const row=el.closest('.rsrow');if(row)row.querySelectorAll('button').forEach(b=>{if(b!==el){b.disabled=true;b.classList.add('is-muted');}});
-      setTimeout(()=>{const g=rsGrab(v);act('optEx',v,k,null);rsGhost(g);},700);return;}}
+      const row=el.closest('.rsrow');if(!row){act('optEx',v,k,null);return;}row.__out=1;row.querySelectorAll('button').forEach(b=>{if(b!==el){b.disabled=true;b.classList.add('is-muted');}});
+      rsExit(row,1,()=>{if(row.isConnected)row.remove();requestAnimationFrame(()=>act('optEx',v,k,null));});return;}}
   if(a==='negSubmit'&&el&&!el.isConnected){const lb=document.querySelector('button[data-act="negSubmit"]');if(lb)el=lb;}
   if(a==='negSubmit'&&el&&el.isConnected&&!el.__acc&&UI.sheet&&!UI.sheet.done){
     const S=UI.sheet;negSubmit(v!=null?+v:null);const w=el.offsetWidth;el.style.minWidth=w+'px';saveSoon();
