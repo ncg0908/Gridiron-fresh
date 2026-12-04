@@ -5166,7 +5166,7 @@ function awayRelease(tid){const A=G.away;if(A){A.hold=(A.hold||[]).filter(x=>x!=
     if(!pool.length){const g=mkGM(clamp(66+gauss()*6.5,50,88),ri(34,47));G.gms.push(g);pool=[g];}
     const g=pool.sort((a,b)=>b.ovr-a.ovr)[Math.min(pool.length-1,Math.floor(R()*3))];g.tid=tid;g.y0=G.year;g.idle=0;delete g.firedY;delete g.rookie;gmSync(t);
     (G.wkEv=G.wkEv||[]).push({k:'gm',tid,why:v.why||'fired',old:v.old??null,ten:v.ten||0,rec:v.rec||'',gid:g.id,pur:[]});}
-  if(G.phase==='resign'){aiCapCleanup(tid);aiResign(tid);try{aiExtend(tid);}catch(e){}}}
+  if(G.phase==='resign'){if(ECO.opt)aiOption(tid);aiCapCleanup(tid);aiResign(tid);try{aiExtend(tid);}catch(e){}}}
 function awayTake(tid){const A=G.away,g=userGM();if(!A||!g||!(A.hold||[]).includes(tid)||gmOf(tid))return false;
   A.hold.filter(x=>x!==tid).forEach(awayRelease);
   const back=G.year>A.y0?{y0:A.y0,y1:G.year-1,from:A.from,cap0:A.cap0||null,old:(A.vac&&A.vac[tid]||{}).old??null,why:(A.vac&&A.vac[tid]||{}).why||''}:null;
@@ -7428,16 +7428,27 @@ function startOffseason(){
     if(G.user>=0)roster(G.user).filter(p=>p.yrs>0&&p.ovr>=78&&!p.req&&umd(p)<=MOR_BAD).sort((a,b)=>umd(a)-umd(b)).slice(0,1).forEach(p=>{if(R()<.6){p.req=true;
       addNews(`${p.pos} ${fname(p)} is unhappy and has asked you for a trade.`);(G.wkEv=G.wkEv||[]).push({k:'req',pid:p.id,tid:p.tid});}});}
   {let n=0;G.teams.forEach(t=>{if(t.id===G.user||n>=2)return;const rm=capRoom(t.id);if(rm<-1&&gsk(t.id,'cap')<-.25){n++;(G.wkEv=G.wkEv||[]).push({k:'captrouble',tid:t.id,room:rm});}});}
-  G.teams.forEach(t=>{if(t.id!==G.user&&!(G.away&&(G.away.hold||[]).includes(t.id))){aiCapCleanup(t.id);aiResign(t.id);try{aiExtend(t.id);}catch(e){}}});   /* a team waiting on your answer leaves its expiring deals for its next GM */
+  G.teams.forEach(t=>{if(t.id!==G.user&&!(G.away&&(G.away.hold||[]).includes(t.id))){if(ECO.opt)aiOption(t.id);aiCapCleanup(t.id);aiResign(t.id);try{aiExtend(t.id);}catch(e){}}});   /* a team waiting on your answer leaves its expiring deals for its next GM */
   const n=roster(G.user).filter(p=>p.yrs<=0).length;
   addNews(n?`${n} of your contracts expired. Decide who to re-sign.`:'No contracts expired this offseason.');
 }
-function negInit(p,tid,sm){
-  const str=(sm||strengthMap())[tid],rnd=seeded(p.id*31+G.year)();
+/* what a player asks to re-sign. The market ask, moved by the team's strength, his morale (your players only) and, for veterans, by how much he likes the franchise.
+   The organizational discount only fills the room left under the cap on discounts (12%, 7% for a loyal player who also takes a little less), and never takes back
+   a morale discount he already gives. `u` is the price before that discount, used to keep an AI GM's own skill discount from stacking on top of it. */
+function negPrice(p,tid,sm,loyal){
+  const str=(sm||strengthMap())[tid],rnd=seeded(p.id*31+G.year)(),A=askSalary(p);
+  const mu=tid===G.user?clamp(moraleEnd(p)+10,-60,80)/1000:0;
   const prem=.1*(1-str)-.03+(p.ovr>=80?.05:0)-(p.age>=32?.05:0)+(rnd-.5)*.08-(tid===G.user?clamp(moraleEnd(p)+10,-60,80)/1000:0);   /* morale: happy players give up to 8% off, unhappy ones ask up to 6% more */
+  let extra=0;
+  if(ECO.disc&&p.age>=28){const pr=faPrefs(p),org=clamp(pr.win*(str-.5)*.12+pr.leg*orgLeg(tid)*.05,0,.08);extra=Math.max(0,Math.min(org,(loyal?.07:.12)-Math.max(0,mu)));}
+  return {d:r2(Math.max(.75,A*(1+prem-extra))),u:r2(Math.max(.75,A*(1+prem+Math.max(0,mu))))};
+}
+function negInit(p,tid,sm){
+  const str=(sm||strengthMap())[tid];
   const loyal=tid===G.user&&moraleEnd(p)>=MOR_HI;   /* happy here: asks less, and takes a little less than that */
   const walk=tid===G.user?moraleEnd(p)<=MOR_LO:seeded(p.id*17+G.year)()<(p.ovr>=78&&str<.45?.35:p.ovr>=70?.08:.03);   /* your players lean toward free agency only when unhappy */
-  p.neg={d:r2(Math.max(.75,askSalary(p)*(1+prem))),y:clamp(contractYears(p),1,5),tries:0,walk,...(loyal?{loyal:1}:{})};
+  const q=negPrice(p,tid,sm,loyal);
+  p.neg={d:q.d,u:q.u,y:clamp(contractYears(p),1,5),tries:0,walk,...(loyal?{loyal:1}:{})};
 }
 function negInitFA(p){
   p.neg={d:r2(Math.max(.75,p.ask||askSalary(p))),y:inSeason()?1:clamp(p.askY||contractYears(p),1,4),tries:0,walk:false,fa:1};
@@ -7463,7 +7474,7 @@ function negSubmit(pid){
   if(isFA&&roster(G.user).length>=RMAX+(inSeason()?0:12)){S.msg='Your roster is full. Release someone first.';return;}
   if(R()<negChance(negLike(p,S.amt,S.yrs))){
     if(isFA){p.tid=G.user;logTx({k:'sign',tid:G.user,pid:p.id,txt:`${cn(T(G.user))} signed ${p.pos} ${fname(p)} (${p.ovr}) for ${money(S.amt)} × ${S.yrs} yr.`});}
-    const N0={...p.neg};p.salary=S.amt;p.yrs=S.yrs+(G.phase==='done'?1:0);delete p.neg;addNews(`${isFA?'Signed':'Re-signed'} ${p.pos} ${fname(p)}: ${money(p.salary)} × ${S.yrs} yr.`);negDone(S,1,isFA,N0);return;}
+    const N0={...p.neg};p.salary=S.amt;p.yrs=S.yrs+(G.phase==='done'?1:0);delete p.neg;delete p.opt;addNews(`${isFA?'Signed':'Re-signed'} ${p.pos} ${fname(p)}: ${money(p.salary)} × ${S.yrs} yr.`);negDone(S,1,isFA,N0);return;}
   p.neg.tries++;p.neg.d=r2(p.neg.d*1.05);
   if(p.neg.tries>=2){const N0={...p.neg};
     if(isFA){p.neg.closed=true;negDone(S,0,isFA,N0);return;}
@@ -7480,10 +7491,26 @@ function aiResign(tid){
     /* sharp GMs know who is about to decline and let him go; weak ones pay for the name */
     const agePen=Math.max(0,p.age-30)*2*(1-w)+Math.max(0,p.age-p.pk+1)*3.2*(p.dvd||1)*w;
     const score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
-    return {p,score,amt:Math.max(.75,r2(p.neg.d*(p.neg.walk?1.1:1)*(1-.1*w+.35*b)))};   /* never below the league minimum */
+    return {p,score,amt:Math.max(.75,r2(Math.max(p.neg.d*(p.neg.walk?1.1:1)*(1-.1*w+.35*b),ECO.disc&&p.neg.u?p.neg.u*(p.neg.walk?1.1:1)*.88:0)))};   /* never below the league minimum; org discount and GM skill together never take more than 12% off the undiscounted price */
   }).sort((a,b)=>b.score-a.score).forEach(x=>{
     const gk=!!x.p.gx&&x.p.ovr>=78&&!x.p.neg.leave&&!x.p.req,want=gk||(!x.p.neg.leave&&x.score>0&&x.p.age<=33&&(!x.p.neg.walk||x.score>=8)&&!(R()<Math.max(0,-gsk(tid,'cap'))*.4));   /* weak GMs let good players walk */
     if(want&&(gk||payroll(tid)+x.amt<=capNow()-reserve(tid,keep.length+1))){x.p.salary=x.amt;x.p.yrs=x.p.age>=30?Math.min(5,x.p.neg.y+Math.round(2*Math.max(0,-gsk(tid,'cap')))):x.p.neg.y;delete x.p.neg;keep.push(x.p);if(x.p.ovr>=80)(G.wkEv=G.wkEv||[]).push({k:'resigned',pid:x.p.id,tid,amt:x.amt,yrs:x.p.yrs});}else toFA(x.p);
+  });
+}
+/* a first-round pick's fifth-year option: the team may keep him one more year at a share of his market ask (never less than he already earns).
+   A team exercises it for a player it would re-sign anyway, if the money fits. No talks, no walking, no morale: it is the team's right. */
+const optPrice=p=>r2(Math.max(p.salary,ECO.opt*askSalary(p)));
+function optTake(p,price){p.salary=price;p.yrs=1;delete p.neg;delete p.opt;}
+function aiOption(tid){
+  const ex=roster(tid).filter(p=>p.yrs<=0&&p.opt);if(!ex.length)return;
+  const keep=roster(tid).filter(p=>p.yrs>0);
+  ex.sort((a,b)=>b.ovr-a.ovr).forEach(p=>{
+    const price=optPrice(p),at=keep.filter(x=>x.pos===p.pos).sort((a,b)=>b.ovr-a.ovr),st=POS[p.pos].start,bar=at.length<st?40:at[st-1].ovr;
+    const dev=p.age<=25&&scout(p).mid>=70?6:0,cs=gsk(tid,'cap'),w=Math.max(0,cs),b=Math.max(0,-cs);ensureDev(p);
+    const agePen=Math.max(0,p.age-30)*2*(1-w)+Math.max(0,p.age-p.pk+1)*3.2*(p.dvd||1)*w,score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
+    if(score>0&&payroll(tid)+price<=capNow()-reserve(tid,keep.length+1)){optTake(p,price);keep.push(p);
+      logTx({k:'sign',tid,pid:p.id,txt:`${cn(T(tid))} picked up the option on ${p.pos} ${fname(p)} (${p.ovr}): ${money(price)} for one more year.`});}
+    else delete p.opt;
   });
 }
 /* preseason: sharp GMs with spare room take on good players with big contracts from rebuilding or cash-strapped teams */
@@ -7512,7 +7539,7 @@ function aiCapCleanup(tid){
     if(cutFree(p)<4||deadLaterOf(p)>cutFree(p))return;   /* not worth it once dead money is counted */
     logTx({k:'release',tid,pid:p.id,txt:`${cn(T(tid))} released ${p.pos} ${fname(p)} (${p.ovr}) to clear cap space.`});toFA(p,.85);});
 }
-function toFA(p,mult){delete p.req;if(p.tid===G.user)(G.relEv=G.relEv||[]).push({k:'gone',pid:p.id,how:p.yrs>0?'cut':'fa'});{const sch=deadSched(p);if(sch.length)(G.dead=G.dead||[]).push(...sch.map(d=>({tid:p.tid,pid:p.id,n:fname(p),pos:p.pos,...d})));}if(p.neg&&p.neg.leave&&p.tid===G.user)p.spurn=1;delete p.neg;p.tid=null;p.yrs=0;p.ask=r2(Math.max(.75,askSalary(p)*(mult||1)));p.askY=contractYears(p);}
+function toFA(p,mult){delete p.req;delete p.opt;if(p.tid===G.user)(G.relEv=G.relEv||[]).push({k:'gone',pid:p.id,how:p.yrs>0?'cut':'fa'});{const sch=deadSched(p);if(sch.length)(G.dead=G.dead||[]).push(...sch.map(d=>({tid:p.tid,pid:p.id,n:fname(p),pos:p.pos,...d})));}if(p.neg&&p.neg.leave&&p.tid===G.user)p.spurn=1;delete p.neg;p.tid=null;p.yrs=0;p.ask=r2(Math.max(.75,askSalary(p)*(mult||1)));p.askY=contractYears(p);}
 /* the draft order: non-playoff teams worst first, then playoff teams by how far they went, the champion last. Final once the season is over */
 function draftOrd(raw){const P=G.po,outR=tid=>{if(!P)return -1;for(let i=P.rounds.length-1;i>=0;i--)if(P.rounds[i].some(g=>g.l===tid))return i;return -1;};
   const key=t=>{const inPO=!!(P&&P.seeds.flat().includes(t.id));return [inPO?1:0,t.id===G.champ?9:inPO?outR(t.id):0,pct(t),t.pf-t.pa];};
@@ -7594,7 +7621,7 @@ function draftPlayer(tid,pid){
   if(D.pros[i].gx){const q=D.pros[i];(G.icons=G.icons||[]).push({id:q.id,n:`${q.f} ${q.l}`,pos:q.pos,y:G.year,tid});}
   {const n=G.teams.length,ui=G.picks.findIndex(q=>q.y===G.year&&q.rd===Math.floor(D.idx/n)+1&&q.orig===D.orig[D.idx]);if(ui>=0)G.picks.splice(ui,1);}
   const need0=teamNeeds(tid).slice(0,4).some(n=>n.pos===D.pros[i].pos);
-  const p=D.pros.splice(i,1)[0];p.org={t:'d',y:G.year,rd:Math.floor(D.idx/G.teams.length)+1,pk:D.idx+1,tid};p.tid=tid;p.salary=rookieSal(D.idx);p.yrs=4;p.s=blankStats();delete p.lo;delete p.hi;p.rk=G.year;
+  const p=D.pros.splice(i,1)[0];p.org={t:'d',y:G.year,rd:Math.floor(D.idx/G.teams.length)+1,pk:D.idx+1,tid};p.tid=tid;p.salary=rookieSal(D.idx);p.yrs=4;if(ECO.opt&&D.idx<G.teams.length)p.opt=1;p.s=blankStats();delete p.lo;delete p.hi;p.rk=G.year;
   G.players.push(p);D.log.push({n:D.idx+1,tid,pid:p.id,txt:`${p.pos} ${fname(p)}`,need:need0,brk:p.brk});
   if(tid===G.user)addNews(`Drafted ${p.pos} ${fname(p)} at pick #${D.idx+1}.`);
   D.idx++;if(D.idx>=D.order.length){G.draftRecap={y:G.year,seen:false,log:D.log.map(l=>({n:l.n,tid:l.tid,pid:l.pid,need:l.need,brk:l.brk}))};finishDraft();if(G.user>=0)try{flushOff();G.offNews=(G.offNews||[]).concat([draftGradesStory()].filter(Boolean));}catch(e){}}
@@ -7730,6 +7757,9 @@ function aiManage(tid,splurge){
 }
 
 /* ===================== free agency event ===================== */
+/* league-economy levers (each can be switched off on its own for A/B runs): disc = org discount on re-signing veterans,
+   opt = a first-round pick's fifth-year option, priced as this share of his ask (0 = no option) */
+const ECO={disc:1,opt:.75};
 const OFF_X=12,FA_MAX=40,FA_LEVELS=[[1,'Asking',2],[1.15,'Strong',3],[1.3,'Max',4]];
 const POS_W={QB:2.2,OL:1,WR:1,RB:.9,TE:.8,DL:1.1,LB:.9,CB:1.1,S:.9,K:.5,P:.3};
 function strengthMap(){return cached(()=>{const o=G.teams.map(t=>teamRatings(t.id).ovr),mn=Math.min(...o),mx=Math.max(...o);return Object.fromEntries(G.teams.map((t,i)=>[t.id,mx>mn?(o[i]-mn)/(mx-mn):.5]));});}
@@ -7749,8 +7779,10 @@ function faPrefs(p){let x=_faPr.get(p.id);if(x)return x;const r=seeded(p.id*7741
   _faPr.set(p.id,x);return x;}
 let _faF=new Map();
 /* every non-money pull a team has on a player, by reason (cached for the offer window) */
+/* a franchise's history: titles and Gridiron Bowl appearances (0..1) */
+function orgLeg(tid){return Math.min(1,wxTitles(tid)*.25+((typeof wxGBApps==='function'?wxGBApps(tid).length:0))*.08);}
 function faPull(tid,p){const k=tid*1e6+p.id;let f=_faF.get(k);if(f)return f;const pr=faPrefs(p),str=(G.fae&&G.fae.str?G.fae.str[tid]:null)??.5,q=tid===G.user?repQ():gq(tid),
-    leg=Math.min(1,wxTitles(tid)*.25+((typeof wxGBApps==='function'?wxGBApps(tid).length:0))*.08),fit=fitGain(tid,p);
+    leg=orgLeg(tid),fit=fitGain(tid,p);
   f={win:1+pr.win*(str-.5)*1.3,gm:1+pr.gm*.45*q,home:1+pr.home*homeOf(p,tid)*.9,leg:1+pr.leg*.55*leg,role:fit>0?1+pr.role*.35:1-pr.role*.3};
   f.all=f.win*f.gm*f.home*f.leg*f.role;_faF.set(k,f);return f;}
 const faMoney=(amt,p)=>Math.pow(amt/p.ask,1.5+.8*faPrefs(p).m);
@@ -9070,8 +9102,8 @@ function renderHome(){
     const exp=roster(G.user).filter(p=>p.yrs<=0).sort((a,b)=>b.ovr-a.ovr);
     h+=`<div class="card hero">${steps(0)}<h2>Expiring contracts</h2>
     <p class="muted" style="margin:0 0 12px;font-size:13px">${exp.length} decision${exp.length===1?'':'s'} left before free agency opens</p>
-    <div class="list">${exp.map(p=>`<div class="rsrow">${ph(p)}<button class="rsi" data-act="player" data-v="${p.id}"><div class="nm">${fname(p)} <span class="ovr ${ovrCls(p.ovr)}" style="font-size:17px">${p.ovr}</span> <span class="muted" style="font-size:13px">${p.pos}</span></div><div class="meta">Age ${p.age} · wants ${money(p.neg.d)} × ${p.neg.y} yr${p.neg.leave?' · <span class="loss">unhappy, won’t re-sign</span>':p.neg.walk?' · <span class="loss">leaning toward free agency</span>':p.neg.loyal?' · <span class="win">happy here, will take less</span>':''}${p.neg.tries?' · <span class="loss">1 offer left</span>':''}</div></button>
-      <div class="rsa"><button class="btn primary sm" data-act="negOpen" data-v="${p.id}" ${p.neg.leave?'disabled':''}>${p.neg.leave?'Won’t re-sign':'Negotiate'}</button><button class="btn sm" data-act="letgo" data-v="${p.id}">Let go</button></div></div>`).join('')}</div></div>`;
+    <div class="list">${exp.map(p=>`<div class="rsrow">${ph(p)}<button class="rsi" data-act="player" data-v="${p.id}"><div class="nm">${fname(p)} <span class="ovr ${ovrCls(p.ovr)}" style="font-size:17px">${p.ovr}</span> <span class="muted" style="font-size:13px">${p.pos}</span></div><div class="meta">Age ${p.age} · wants ${money(p.neg.d)} × ${p.neg.y} yr${ECO.opt&&p.opt?` · <span class="win">team option, ${money(optPrice(p))} for 1 yr</span>`:''}${p.neg.leave?' · <span class="loss">unhappy, won’t re-sign</span>':p.neg.walk?' · <span class="loss">leaning toward free agency</span>':p.neg.loyal?' · <span class="win">happy here, will take less</span>':''}${p.neg.tries?' · <span class="loss">1 offer left</span>':''}</div></button>
+      <div class="rsa">${ECO.opt&&p.opt?`<button class="btn primary sm" data-act="optEx" data-v="${p.id}" ${optPrice(p)>capRoom(G.user)?'disabled':''}>Use option · ${money(optPrice(p))}</button>`:''}<button class="btn ${ECO.opt&&p.opt?'':'primary '}sm" data-act="negOpen" data-v="${p.id}" ${p.neg.leave?'disabled':''}>${p.neg.leave?'Won’t re-sign':'Negotiate'}</button><button class="btn sm" data-act="letgo" data-v="${p.id}">Let go</button></div></div>`).join('')}</div></div>`;
     }
   }else if(G.phase==='draft'){
     h+=renderDraft();
@@ -16306,6 +16338,8 @@ function act(a,v,k,el){
       if(p.tid===null){if(['draft','fa','resign'].includes(G.phase))break;if(p.spurn)break;if(!p.neg||(p.neg.fa&&!p.neg.tries))negInitFA(p);if(p.neg.closed){break;}}
       if(!p.neg)break;if(p.neg.leave){break;}openSheet({type:'neg',id,amt:p.neg.d,yrs:p.neg.y});break;}
     case 'negSubmit':negSubmit(id);break;
+    case 'optEx':{const p=G.players.find(x=>x.id===id);if(!ECO.opt||!p||p.tid!==G.user||p.yrs>0||!p.opt||G.phase!=='resign')break;const pr=optPrice(p);if(pr>capRoom(G.user)){warn(`Not enough cap room. You have ${money(capRoom(G.user))}.`);break;}
+      optTake(p,pr);addNews(`Picked up the option on ${p.pos} ${fname(p)}: ${money(pr)} for one more year.`);logTx({k:'sign',tid:G.user,pid:p.id,txt:`${cn(T(G.user))} picked up the option on ${p.pos} ${fname(p)} (${p.ovr}): ${money(pr)} for one more year.`});afterResign();break;}
     case 'negReset':{const p=G.players.find(x=>x.id===id);if(p&&p.neg&&UI.sheet){UI.sheet.amt=p.neg.d;UI.sheet.yrs=p.neg.y;}break;}
     case 'faOffer':{if(G.phase!=='fa')break;const fp=G.players.find(x=>x.id===id);if(fp&&fp.spurn)break;userOffer(id,+k);break;}
     case 'faSubmit':if(G.phase!=='fa'||!armed('fa'))break;resolveFA();UI.sheet=null;UI.faSpin=G.year;UI.faSpinT=0;window.scrollTo(0,0);break;
