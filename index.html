@@ -194,8 +194,6 @@ html{touch-action:manipulation}
 .bkg .wg-ln{grid-column:1/-1;margin-top:4px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .bz-t.asg-wait .bz-lg{opacity:.4;filter:grayscale(1)}
 .btn.is-letgo{background:#D7263D!important;border-color:#D7263D!important;color:#FFFFFF!important;transition:background-color .1s,border-color .1s,color .1s}
-.rsrow{transition:height .28s cubic-bezier(.4,0,.2,1),opacity .22s ease,transform .26s cubic-bezier(.4,0,.6,1),padding .28s ease,margin .28s ease}
-.rsrow.rs-out{opacity:0;transform:translateX(-40%);padding-top:0!important;padding-bottom:0!important;margin:0!important;border-width:0!important}
 .bkg .wg-tags>span{height:24px;box-sizing:border-box;padding:0 10px;font:800 11px/1 var(--display);letter-spacing:.08em;display:inline-flex;align-items:center;gap:5px;border-radius:999px;margin:0}
 .bkg .wg-tags .gw-tag svg{width:12px;height:12px}
 .wg-me-tag{text-transform:uppercase}
@@ -2509,11 +2507,11 @@ button,.row,.btn{touch-action:manipulation}
 
 .pw-hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:158px;text-align:left;border:0;border-radius:20px;padding:16px 18px 15px;color:var(--ti,#fff);font:inherit;cursor:pointer;overflow:hidden;
   background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 80%,#fff) 0%,var(--tc) 38%,color-mix(in srgb,var(--tc) 50%,#04060A) 100%);box-shadow:0 16px 28px -20px var(--tc),0 0 0 1px rgba(255,255,255,.1) inset}
-.pw-hero::before{content:"1";position:absolute;right:38%;bottom:-46px;font:900 210px/1 var(--display);font-style:italic;color:#fff;opacity:.09;pointer-events:none}
+.pw-hero::before{content:"1";position:absolute;right:134px;top:50%;transform:translateY(-50%);font:900 150px/.78 var(--display);font-style:italic;color:#fff;opacity:.1;pointer-events:none;padding:0 .08em}
 .pw-hero::after{content:none}
 .pw-hero.me{outline:2px solid var(--ink);outline-offset:2px}
-.pw-hl{position:absolute;right:-34px;top:50%;width:166px;height:166px;transform:translateY(-50%) rotate(-7deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
-.pw-hl svg{width:100%;height:100%;overflow:visible}
+.pw-hl{position:absolute;right:16px;top:50%;width:116px;height:116px;transform:translateY(-50%);filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.pw-hl svg{width:100%;height:100%;display:block}
 .pw-h1{position:relative;z-index:1;font:800 12px var(--display);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .pw-hn{position:relative;z-index:1;max-width:66%;font-family:var(--display);font-weight:900;font-style:italic;line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin-top:5px;text-shadow:0 3px 0 rgba(0,0,0,.2)}
 .pw-hc{position:relative;z-index:1;font:700 15px var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
@@ -16216,7 +16214,7 @@ function renderLive(isNew){
   
   /* nothing sits above the scoreboard: the round already shows on the field and the bug */
   const tagH='',bugH=`<div class="bug${sc[0]>=10&&sc[1]>=10?' tight':''}">${tm(0)}<div class="bug-c"><b>${st.final?'FINAL':st.q<4?['1ST','2ND','3RD','4TH'][st.q]:'OT'}</b><small>${st.final?'':fmtClk(st.clk)}</small></div>${tm(1)}</div>`,ddH=`<div class="bug-dd"${!st.final&&st.pos!=null&&sides[st.pos]?` style="background:${ddBg(sides[st.pos])}"`:''}>${dd}</div>`,sitH=`${(()=>{if(done)return '<div class="lv-sit"></div>';
-      if(L.sum&&L.sum.at===n)return `<div class="lv-sit sum">${L.sum.txt}</div>`;
+      if(L.sum&&L.sum.at===n)return '<div class="lv-sit"></div>';   /* highlights: no score line printed over the field between plays */
       const tg=!st.note&&!st.ko&&nx===n?sitTag(g,n):'';if(tg&&tier>=1)return `<div class="lv-sit ${tier===2?'hot':''}">${tier===2?'— ':''}${tg}${tier===2?'.':''}</div>`;
       return '<div class="lv-sit"></div>';})()}`,lnH=`${st.final||st.note||st.ko?'':`<div class="fl-ln los" style="left:${X(abs)}%"></div>${goal?'':`<div class="fl-ln fd" style="left:${X(fdAbs)}%"></div>`}`}`,pogH=`${done?(()=>{const wS=sc[1]>sc[0]?1:0,W=sides[wS],tw=topOf(g,wS)[0];const L=UI.live,fresh=L&&L.pogG!==g.id;if(fresh){L.pogG=g.id;}return tw?`<button class="fl-pog${fresh?'':' still'}" data-act="player" data-v="${tw.p.id}" style="--tc:${W.color}"><span class="lv-pogf">${faceSVG(tw.p)}</span><div><div class="fl-pk">${g.neutral?`${CUP} MVP`:'Player of the game'}</div><b>${fname(tw.p)}</b><small>${tw.p.pos} · ${W.abbr} · ${perfLine(tw.o,tw.p.pos)}</small></div></button>`:'';})():''}`,wpbH=`<div class="wpb"><span><i style="background:${A.color}"></i>${A.abbr} ${100-hp}%</span><div class="wp-ch"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><line x1="0" y1="14" x2="100" y2="14" class="wp-mid"/><polyline points="${path}" class="wp-ln"/></svg></div><span>${hp}% ${H.abbr}<i style="background:${H.color}"></i></span></div>`;
   /* the turf wears as the game goes on: every snap chews up the grass where the lines meet, runs churn it most,
@@ -16615,9 +16613,13 @@ function act(a,v,k,el){
   if(a==='letgo'&&el&&el.__acc)return;   /* a second tap while the card is leaving does nothing */
   if(a==='letgo'&&el&&el.isConnected){const row=el.closest('.rsrow');if(row){if(row.__out)return;row.__out=1;el.__acc=1;el.classList.add('is-letgo');el.textContent='Released';
     row.querySelectorAll('button').forEach(b=>{if(b!==el)b.disabled=true;});
-    const h=row.offsetHeight;row.style.height=h+'px';row.style.overflow='hidden';
-    setTimeout(()=>{row.classList.add('rs-out');requestAnimationFrame(()=>{row.style.height='0px';});},160);
-    setTimeout(()=>{act('letgo',v,k,null);},160+300);return;}}
+    /* two clean beats, eased: the card slides away and fades, then the gap closes. The list is re-drawn only once nothing is moving */
+    const cs=getComputedStyle(row),h=row.offsetHeight,pt=cs.paddingTop,pb=cs.paddingBottom,bt=cs.borderTopWidth;row.style.overflow='hidden';row.style.willChange='transform,opacity';
+    const fin=()=>{if(row.isConnected)row.remove();requestAnimationFrame(()=>act('letgo',v,k,null));};
+    if(!row.animate){fin();return;}
+    const slide=row.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-36%)',opacity:0}],{duration:220,delay:110,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+    slide.onfinish=()=>{const shut=row.animate([{height:h+'px',paddingTop:pt,paddingBottom:pb,borderTopWidth:bt},{height:'0px',paddingTop:'0px',paddingBottom:'0px',borderTopWidth:'0px'}],{duration:240,easing:'cubic-bezier(.25,1,.5,1)',fill:'forwards'});shut.onfinish=fin;};
+    return;}}
   if(a==='negSubmit'&&el&&!el.isConnected){const lb=document.querySelector('button[data-act="negSubmit"]');if(lb)el=lb;}
   if(a==='negSubmit'&&el&&el.isConnected&&!el.__acc&&UI.sheet&&!UI.sheet.done){
     const S=UI.sheet;negSubmit(v!=null?+v:null);const w=el.offsetWidth;el.style.minWidth=w+'px';saveSoon();
