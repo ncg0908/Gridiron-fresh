@@ -279,8 +279,8 @@ html{touch-action:manipulation}
 /* ---- start: GM credential ---- */
 .gmx{padding-bottom:28px}
 .gmx-hd{padding:22px 0 4px}.gmx-hd h1{font-size:36px;line-height:1;margin-top:4px}
-.gmx-id{--su:#1F2A44;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:16px 0 12px;padding:16px;border-radius:20px;color:#FFFFFF;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--su) 85%,#FFFFFF 8%),color-mix(in srgb,var(--su) 55%,#06080B));box-shadow:0 18px 34px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1);transition:background .3s}
+.gmx-id{--su:#1F2A44;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:16px 0 12px;padding:16px;border-radius:20px;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line)}
 .gmx-face{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#E9EDF0;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .gmx-face svg{width:100%;height:100%;display:block}
 .gmx-who{min-width:0}
@@ -1657,7 +1657,7 @@ body{-webkit-font-smoothing:antialiased}
 .sg-gy small{display:block;font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--muted)}
 .sg-gt{font-size:14px}
 /* post-game viewer */
-.gx-hero{position:relative;margin:-4px -4px 0;padding:12px 12px 12px;border-radius:16px;overflow:hidden;color:#FFFFFF;background:linear-gradient(115deg,color-mix(in srgb,var(--ta) 85%,#000) 0%,color-mix(in srgb,var(--ta) 45%,#0A0F18) 46%,color-mix(in srgb,var(--th) 45%,#0A0F18) 54%,color-mix(in srgb,var(--th) 85%,#000) 100%)}
+.gx-hero{position:relative;margin:-4px -4px 0;padding:12px 12px 12px;border-radius:16px;overflow:hidden;color:#FFFFFF;background:linear-gradient(90deg,color-mix(in srgb,var(--ta) 85%,#000) 0%,color-mix(in srgb,var(--ta) 45%,#0A0F18) 46%,color-mix(in srgb,var(--th) 45%,#0A0F18) 54%,color-mix(in srgb,var(--th) 85%,#000) 100%)}
 .gx-hero::before{content:none}
 .gx-tag{position:relative;text-align:center;font-family:var(--display);font-weight:800;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
 .gx-sb{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;margin-top:8px}
@@ -3803,6 +3803,7 @@ main:has(>.wb){padding-bottom:0}
 .mu3-ln{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .mu3-k{font:800 10px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .mu3-ch{display:flex;gap:6px}.mu3-ch b{font:800 12px var(--display);letter-spacing:.05em;color:#FFFFFF;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mu3-wx{font:800 9.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;background:rgba(8,12,17,.62);border-radius:999px;padding:2px 7px;white-space:nowrap}
 .mu3 .btns{margin-top:14px}
 </style>
 
@@ -9415,10 +9416,6 @@ const tagStyle=t=>{const c=lumOf(t.color)<.11?t.c2:t.color;return `background:${
 function muCard(g,eb,btns){
   const t=T(G.user),home=g.h===G.user,o=T(home?g.a:g.h),ur=teamRatings(G.user),or=teamRatings(o.id),po=G.phase==='playoffs',prm=po?null:Object.fromEntries(powerRank().map((x,i)=>[x.id,i+1]));
   const sub=x=>po?`${x.w}–${x.l} · ${ordn(seedNo(x.id))} seed`:`${x.w}–${x.l} · #${prm[x.id]} power`;
-  /* the book: projected points that agree with the line (favorite (total+spread)/2, underdog (total-spread)/2), the spread and the total */
-  let pts=null,line='',ou='';try{const bk=bookOf(g),spMe=home?bk.sp:-bk.sp;pts=[Math.round((bk.tot+spMe)/2),Math.round((bk.tot-spMe)/2)];
-    line=spMe>0?`${t.abbr} −${spMe}`:spMe<0?`${o.abbr} −${-spMe}`:'Pick ’em';ou=`O/U ${bk.tot}`;}catch(e){}
-  const wx=(()=>{try{return wxLabel(wxOf(g))||'';}catch(e){return '';}})();
   const gotw=!po&&(()=>{try{const w=G.sched.findIndex(L=>L.some(x=>x.id===g.id))+1;return w>0&&gotwOf(w)===g.id;}catch(e){return false;}})();
   const dv=o.conf===t.conf&&o.div===t.div;
   /* team ratings under each side, colored on the same red-to-green scale as everywhere else */
@@ -9428,13 +9425,8 @@ function muCard(g,eb,btns){
     <div class="mu3-hd"><span class="mu3-pa"></span><span class="mu3-pb"></span><span class="mu3-seam"></span>
       <div class="mu3-top"><span class="mu3-eb">${eb}</span>${G.phase==='regular'&&G.week===DEADLINE-1?`<button class="dl-tag" data-act="deadlineGo">Trade deadline</button>`:''}<button class="odds-btn" data-act="book" data-v="${g.id}">See the odds ›</button></div>
       <div class="mu3-row"><div class="mu3-s">${side(t,ur)}</div>
-      <div class="mu3-mid"><span class="mu3-vs">${home?'VS':'AT'}</span>${gotw?`<span class="gw-tag">${gwIc('star')}GOTW</span>`:''}${dv?`<span class="rv-tag" style="${tagStyle(t)}">Division</span>`:''}</div>
+      <div class="mu3-mid"><span class="mu3-vs">${home?'VS':'AT'}</span>${(()=>{try{const l=wxLabel(wxOf(g));return l?`<span class="mu3-wx">${l}</span>`:'';}catch(e){return '';}})()}${gotw?`<span class="gw-tag">${gwIc('star')}GOTW</span>`:''}${dv?`<span class="rv-tag" style="${tagStyle(t)}">Division</span>`:''}</div>
       <button class="mu3-s" data-act="team" data-v="${o.id}">${side(o,or)}</button></div>
-    </div>
-    <div class="mu3-sc">
-      <div class="mu3-pt a">${pts?pts[0]:'–'}</div>
-      <div class="mu3-ln"><span class="mu3-k">Projected${wx?` · ${wx}`:''}</span><span class="mu3-ch"><b>${line}</b><b>${ou}</b></span></div>
-      <div class="mu3-pt b">${pts?pts[1]:'–'}</div>
     </div>
     ${issueHTML(rosterIssue(false))}
     ${btns}</div>`;
