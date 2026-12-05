@@ -2507,9 +2507,13 @@ html,button,[data-act]{touch-action:manipulation}
 .fl-in{position:absolute;top:0;bottom:0;left:0;width:100%;transform:translate3d(0,0,0);will-change:transform;background:repeating-linear-gradient(90deg,#2E7D48 0 4.1667%,#2A7342 4.1667% 8.3333%)}
 .fl-top{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:5;pointer-events:none;will-change:transform}
 .fl-cv{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-.fl-post{position:absolute;top:calc(50% - 15px);width:12px;height:30px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
-.fl-post path{fill:none;stroke:#FFD83A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fl-post.l{left:2px}.fl-post.r{right:2px;transform:scaleX(-1)}
+/* the posts are drawn to scale, in yards (--s is pixels a yard): the crossbar is 6.17 yards wide (18 ft 6 in), centred on the
+   field, GP_U yards past the goal line (1.7 yards behind the end line, so even its support arm is clear of the end zone), and the uprights rise from its ends. The kick in the live view aims at this same
+   crossbar (GP_U, GP_HW), so a make visibly splits it and a miss visibly goes wide of it */
+.fl-post{position:absolute;top:calc(7px + var(--s,5px)*20.88);width:calc(var(--s,5px)*4.63);height:calc(var(--s,5px)*11.57);overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.fl-post path{fill:none;stroke:#FFD83A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fl-post path.o{stroke:rgba(0,0,0,.6);stroke-width:4.6}   /* a dark edge keeps the yellow posts readable over a gold end-zone wordmark */
+.fl-post.l{left:calc(var(--s,5px)*-4)}.fl-post.r{right:calc(var(--s,5px)*-4);transform:scaleX(-1)}   /* the whole post, support arm included, stands behind the end line */
 .fl-nums{font-size:13px;font-size:clamp(11px,calc(var(--s,5px)*2.1),17px);color:rgba(255,255,255,.62)}
 .fl-mid{width:60px;height:60px;margin:-30px 0 0 -30px;opacity:.3;width:calc(var(--s,5px)*12);height:calc(var(--s,5px)*12);margin:calc(var(--s,5px)*-6) 0 0 calc(var(--s,5px)*-6)}
 .fl-mid.lg{width:66px;height:66px;margin:-33px 0 0 -33px;opacity:.85;width:calc(var(--s,5px)*13);height:calc(var(--s,5px)*13);margin:calc(var(--s,5px)*-6.5) 0 0 calc(var(--s,5px)*-6.5)}
@@ -2529,6 +2533,17 @@ button,.row,.btn{touch-action:manipulation}
 
 /* ---- round 9 ---- */
 #lvMo .lv-card .mo-f{width:34px;height:34px;box-shadow:0 0 0 1.5px var(--tc2)}
+/* the penalty card: the player who drew it (a flag pinned to him), the foul and the call */
+#lvMo .lv-pen{padding-right:6px;pointer-events:none}
+#lvMo .lv-pen .mo-f{position:relative;overflow:visible}
+#lvMo .lv-pen .mo-f>svg{border-radius:50%}
+.mo-pf{position:absolute;right:-6px;bottom:-5px;width:18px;height:18px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.mo-pf svg{width:100%;height:100%;display:block}
+#lvMo .lv-pen .mo-t{max-width:calc(100vw - 190px)}
+#lvMo .lv-pen .mo-t span.mo-r{opacity:1;font-weight:700}
+.mo-v{flex:none;align-self:center;font:800 13px/1 var(--display);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:7px}
+.mo-v.acc{background:#FFD83A;color:#1A1A1A;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.mo-v.dec{background:rgba(255,255,255,.16);color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 /* ---- round 10 ---- */
 .pw{display:flex;flex-direction:column;gap:7px;border-bottom:0}
 
@@ -2595,6 +2610,7 @@ button,.row,.btn{touch-action:manipulation}
 
 
 .gq{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ar-body:not(:has(*)){display:none}.ar-body:not(:has(*))+.gq{margin-top:0}   /* the preview has no lead paragraph: its first box sits right under the byline */
 .gq-m{padding:4px 0 0}
 .gq-bx{border-radius:16px;background:var(--surface2);padding:13px 12px 12px;box-shadow:inset 0 0 0 1px var(--line)}
 .gq-p{margin:0 2px 10px;font-size:14.5px;line-height:1.5;color:var(--ink,#1B2129)}.gq-h{display:flex;align-items:baseline;gap:10px;margin:0 2px 9px}.gq-h b{font:800 17px var(--display);text-transform:uppercase;letter-spacing:.04em}
@@ -7457,12 +7473,11 @@ function giqBuild(){
   const head=P([`Gridiron IQ: ${cn(fav)} ${vb(fav,'is','are')} the team to beat in ${y}`,close>=4?`Gridiron IQ: ${nWord(close)} teams with a real shot at the ${CUP}`:`Gridiron IQ: it is ${cn(fav)}, then everybody else`,
     `Gridiron IQ ${y}: the numbers see ${rec(u).split('–')[0]} wins for ${cn(U)}`,ch&&ch.id!==fav.id?`Gridiron IQ: the champions are not the favorites`:'',`Gridiron IQ: your ${y} season preview`,keys.includes('bold')?`Gridiron IQ: three bold calls for ${y}`:'']);
   const dek=P([`Projected records, title odds and what to watch before Week 1.`,`Every roster and every schedule, boiled down to one page.`,`What the numbers say about ${y}, and about ${cn(U)}.`,`The season ahead, before a snap is played.`]);
-  const body=[P([`${cn(fav)} ${vb(fav,'opens','open')} ${y} with the best title odds in the league at ${pct(ts[0].p)}.`,`On paper, ${cn(fav)} ${vb(fav,'is','are')} the class of the league. ${close>=4?cap1(nWord(close))+' teams are close enough to argue.':'The gap behind is real.'}`,`Nobody has played a down, and the numbers already have opinions.`])
-    +' '+P([`${cn(U)} ${vb(U,'projects','project')} to ${rec(u)}, ${rkPW(u)===1?'the best mark':ordn(rkPW(u))+' best'} in the league.`,`For ${cn(U)}, the projection is ${rec(u)}.`,`${cn(U)} ${vb(U,'comes','come')} in ${ordn(rkPW(u))} of ${G.teams.length} in projected wins.`])];
+  const body=[];   /* no lead paragraph: the favorite and your projection are both in the boxes below */
   return {order,fav3:ts.slice(0,3).map(x=>[x.t.id,pct(x.p)]),html:order.map(k=>M[k]).join(''),head,dek,body,segs:keys,facts:[['Favorite',fav.abbr],[`${U.abbr} projection`,rec(u)],['Playoff chance',od[u]?pct(od[u].p):'—']]};
 }
 function ppiStory(){
-  if(G.ppi&&G.ppi.y===G.year&&G.ppi.v===5)return G.ppi.st;
+  if(G.ppi&&G.ppi.y===G.year&&G.ppi.v===5){G.ppi.st.body=[];return G.ppi.st;}   /* a preview saved earlier keeps its picks, minus the old lead paragraph */
   const B=cached(giqBuild);GIQ_C={y:G.year,html:B.html,fav:B.fav3};
   const st={id:900000+G.year,k:'giq',tag:'Gridiron IQ',s:95,y:G.year,wk:1,by:'The Gridiron IQ desk',h:B.head,dek:B.dek,body:B.body,facts:B.facts,tids:[G.user],act:null};
   G.ppi={y:G.year,v:5,st,segs:B.segs};return st;
@@ -12879,7 +12894,7 @@ function livePlan(g,L){
   P.forEach((p,i)=>{const s=a[i];
     if(onsideOf(p)){s.card='Attempting an onside kick';s.pre=1400*(sp===3?.8:1.15*slow);s.fly=fd(i,0)*fk;s.hold=(sp===3?1500:2200*slow);return;}
     if(p.type==='note'&&p.kor){s.hold=0;s.show=0;s.pre=0;s.fly=0;return;}
-    if(p.type==='note'){const ht=p.txt==='Halftime',stopN=p.txt==='Two-minute warning'?1400:p.inj?1900:p.pen||p.decl?1700:p.ret?1700:0;if(stopN){s.card=p.inj?'Injury timeout':p.decl?'Flag — declined':p.pen&&p.acc?'Flag — penalty accepted':p.pen?'Flag on the play':p.ret?'Return touchdown':'Two-minute warning';s.hold=500*slow;s.show=0;s.pre=stopN*(sp===3?.7:sp===2?.85:1);s.fly=0;return;}s.hold=(ht?1300:/^End of/.test(p.txt)?900:700)*slow;s.show=g.neutral&&ht?(sp===3?4200:sp===2?6000:8500):0;s.pre=0;s.fly=0;return;}
+    if(p.type==='note'){const ht=p.txt==='Halftime',stopN=p.txt==='Two-minute warning'?1400:p.inj?1900:p.pen||p.decl?2100:p.ret?1700:0;if(stopN){s.card=p.inj?'Injury timeout':p.decl?'Flag — declined':p.pen&&p.acc?'Flag — penalty accepted':p.pen?'Flag on the play':p.ret?'Return touchdown':'Two-minute warning';s.hold=500*slow;s.show=0;s.pre=stopN*(sp===3?.7:sp===2?.85:1);s.fly=0;return;}s.hold=(ht?1300:/^End of/.test(p.txt)?900:700)*slow;s.show=g.neutral&&ht?(sp===3?4200:sp===2?6000:8500):0;s.pre=0;s.fly=0;return;}
     const fp=flyPath(p),tr=s.tier;
     const go=p.down===4&&!['punt','fg','miss','kneel'].includes(p.type);
     s.card=go?"They're going for it":'';{const pv=i>0?P[i-1]:null;if(pv&&pv.type==='note'&&pv.kor)s.card='Flag on the kickoff return';}
@@ -12889,6 +12904,7 @@ function livePlan(g,L){
     s.kick=fp&&fp.kick?(tr?650:420):0;
     const mo=liveMoment(g,i);s.hold=(tr===2?720:tr===1?380:180)+(mo?(mo.sm?800:1500):0);
     if(fp&&p.type==='inc')s.hold+=tr?120:40;
+    if(penInPlay(g,i+1))s.hold=Math.max(s.hold,560);   /* a beat on the dead ball before the penalty card */
     s.ko=koPath(g,i)?fd(i,1)*fk:0;s.pat=patOf(g,i)?fd(i,2)*fk:0;
     s.kick*=k*slow;s.hold*=k*slow;});
   if(sp===3){a=hlPlan(g,a,fd);}
@@ -12995,8 +13011,10 @@ function tickLive(){
   if(s.jump!=null&&(!L.ph||L.ph==='jmp')){L.ph=null;L.fadeDone=0;if(FV.cv){FV.cv.style.transition='opacity .5s ease';setTimeout(()=>{if(FV.cv)FV.cv.style.opacity='1';},120);}L.idx=s.jump;L.shown=L.idx-1;L.sum={at:L.idx,txt:s.sum};if(L.idx>=P.length)L.playing=false;renderLive(true);if(L.playing)schedLive(s.hold);return;}
   if(!L.ph&&s.ko>0&&L.koDone!==n&&!liveCalm()){L.ph='ko';const kms=fvRun(g,n,1,s.ko);schedLive(kms+80);return;}
   if(s.ko>0&&L.koDone!==n){const was=L.ph==='ko';L.koDone=n;L.ph=null;renderLive(false);if(was&&!(s.pre>0)){L.ph='pre';schedLive(L.speed===1?700:L.speed===2?240:420);return;}}
-  if(!L.ph&&s.pre>0){L.ph='pre';if(s.card)liveCard(s.card,p);FV.idle=performance.now()+s.pre;fvKick();schedLive(s.pre);return;}
+  if(!L.ph&&s.pre>0){L.ph='pre';if(s.card||(p.type==='note'&&(p.pen||p.decl)&&p.pos!=null&&!p.kor&&!p.inj))liveCard(s.card,p);FV.idle=performance.now()+s.pre;fvKick();schedLive(s.pre);return;}
   if(L.ph!=='fly'&&s.fly>0&&!liveCalm()){L.ph='fly';const ms=liveFly(g,n,s);schedLive(ms);return;}
+  if(L.ph==='pre'&&p.type==='note'&&p.acc&&penInPlay(g,n)&&!liveCalm()){const D=L.speed===2?700:L.speed===3?1000:1350;
+    if(fvSpotStart(g,n,D)){L.ph='spot';const c=document.querySelector('#lvMo .lv-card');if(c)c.classList.add('out');schedLive(D+(L.speed===2?120:260));return;}}
   {const mo=$('lvMo');if(mo&&mo.querySelector('.lv-card'))mo.innerHTML='';}
   L.ph=null;L.sum=null;L.idx++;if(L.idx>=P.length)L.playing=false;
   FV.nb=s.hold+((pl[L.idx]&&pl[L.idx].pre)||0);
@@ -13004,7 +13022,17 @@ function tickLive(){
   if(L.playing)schedLive(s.hold);
 }
 const fldX=v=>8.33+v*.8333;   /* field yards to % across the field graphic, end zones included */
+/* a flag that was thrown during a snap: the play is acted out first, then the penalty card, then the ball is re-spotted */
+function penInPlay(g,i){const P=g.plays,p=P[i],v=P[i-1];return !!(p&&v&&p.type==='note'&&(p.pen||p.decl)&&p.pos!=null&&!p.kor&&!p.inj&&!isKickFoul(p)&&(v.nul||(v.m&&v.m.fl)));}
+/* the penalty card: who fouled, what it was, how far, and the call: accepted (or enforced before the snap) or declined */
+function penCard(g,p){
+  const m=(p.txt||'').match(/^Flag: (.+?) on (\S+) (\S+) (.+?) — (?:accepted: )?(.*)$/);if(!m)return '';
+  const what=m[1],side=p.pt===1?1:0,t=T(side?g.h:g.a),pl=p.pid!=null?G.players.find(x=>x.id===p.pid):null,dec=!!p.decl;
+  const yd=dec?'':(m[5].match(/^(\d+) yards?/)||[])[1],res=dec?'The play stands':m[5].replace(/^\d+ yards?,\s*/,'');
+  const flag=`<i class="mo-pf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 1.6v13" stroke="#2A2A2A" stroke-width="1.5" stroke-linecap="round"/><path d="M4 2.2h9.2l-2.3 3.1 2.3 3.1H4z" fill="#FFD83A" stroke="#2A2A2A" stroke-width=".8" stroke-linejoin="round"/></svg></i>`;
+  return `<div class="lv-card lv-pen" style="--tc:${t.color};--tc2:${t.c2||'#FFFFFF'}"><span class="mo-f">${pl?faceSVG(pl):logoSVG(t)}${flag}</span><div class="mo-t"><b>${what}</b><span>${m[3]} ${m[4]}${yd?` · ${yd} yard${yd==='1'?'':'s'}`:''}</span><span class="mo-r">${res.charAt(0).toUpperCase()+res.slice(1)}</span></div><em class="mo-v ${dec?'dec':'acc'}">${dec?'Declined':'Accepted'}</em></div>`;}
 function liveCard(txt,p){const mo=$('lvMo');if(!mo)return;
+  if(p&&p.type==='note'&&(p.pen||p.decl)&&!p.inj){const g0=liveGame(),h=g0?penCard(g0,p):'';if(h){mo.innerHTML=h;return;}}
   if(p&&p.type==='note'){const g0=liveGame();
     if(p.inj){const pl=G.players.find(x=>x.id===p.ip),t=pl&&g0&&(pl.tid===g0.h||pl.tid===g0.a)?T(pl.tid):null,what=(p.txt.match(/with an? (.*)$/)||[])[1]||'';
       mo.innerHTML=`<div class="lv-card" style="--tc:${t?t.color:'#3A1418'};--tc2:${t&&t.c2||'#FF8A8A'}">${pl?`<span class="mo-f">${faceSVG(pl)}</span>`:''}<div class="mo-t"><b>${txt}</b><span>${pl?`${pname(pl)} · ${pl.pos}${what?' · '+what:''}`:p.txt.replace(/^Injury: /,'')}</span></div></div>`;return;}
@@ -13025,6 +13053,7 @@ function liveFly(g,n,s){
    Units: x is field yards (0 = away goal line, 100 = home's), y is yards across the field (0..53.3). */
 const FV={cv:null,ctx:null,raf:0,scene:null,drawn:new Map(),ghost:[],cam:{x:50,y:26.67,z:1,ok:0},sc:new Map(),pm:null,pmN:0,gid:null,key:'',nb:0,trail:[],W:0,H:0,dpr:1,ballD:null,idle:0,col:null,wait:0};
 const FV_Z=2.4,FV_ZW=1.45,FV_VY=27,FV_FW=53.33,FV_OL=1.8,FV_T=.8;
+const GP_U=11.7,GP_HW=3.085,GP_M=4.3;   /* goalposts: crossbar yards past the goal line (1.7 yards behind the end line, so even its support arm is clear of the end zone), half its width (matches .fl-post); the camera may pan GP_M yards past each end line to show them */
 const fvEase=s=>s<=0?0:s>=1?1:s*s*(3-2*s);
 /* position along a keyframed path: Hermite between keys, at rest wherever a key is marked as a stop */
 function fvAt(k,t){
@@ -15603,14 +15632,17 @@ function fvBuild(g,i,ko,pp){
     else{line.forEach(a=>go(S,a,tk+200,a.u-rr(.5,1.1),a.v*.96,1));
     rush.forEach(a=>go(S,a,tk+200,a.u-rr(1.2,2.2),a.v*.93,1));}
     go(S,e1,tk+60,cu(-5.6),-3,1);go(S,sf,tk+300,sf.u,0,1);if(RT)go(S,sf,tk+tf,sf.u-rr(1,3),rr(-3,3),1);
-    /* the posts stand at the back of the end zone (crossbar about 9 yards past the goal line, uprights 3.4 yards either side
-       of center on this field). A make splits them and carries out of the stadium; a miss sails wide of an upright, or from
-       long range drops short of the crossbar and bounces in the end zone */
-    const mid=26.67-by,k0=[S.X(cu(-6.3)),S.Y(.7)];
-    if(kind==='fg')air(S,tk,tk+tf,k0,[S.X(toGoal+12.5),S.Y(mid+rr(-1,1)*Math.min(1.55,1.7*kaF))],40/kpF,'boot',{fade:.96});
-    else if(dist>=47&&R()<.5){const uS=toGoal+rr(2.5,6.5),vS=mid+rr(-4,4);
+    /* the posts stand at the back of the end zone: the crossbar GP_U yards past the goal line, its ends GP_HW yards either
+       side of centre, drawn to the same scale (.fl-post). The flight is aimed at the crossbar itself: the arc comes down to
+       it exactly where the posts are drawn, so a make is seen to pass between the uprights (well inside them) and a miss
+       to pass clearly outside one; past the posts the ball carries on and fades out of the stadium. From long range a
+       miss may instead drop short of the crossbar and bounce in the end zone */
+    const mid=26.67-by,k0=[S.X(cu(-6.3)),S.Y(.7)],uC=toGoal+GP_U,uE=toGoal+16,tC=tk+tf*(uC+6.3)/(uE+6.3);
+    const thru=(off,h,drift)=>{const C=[S.X(uC),S.Y(mid+off)];air(S,tk,tC,k0,C,h,'boot');air(S,tC,tk+tf,C,[S.X(uE),S.Y(mid+off*drift)],0,'boot',{fade:.01});};
+    if(kind==='fg')thru(rr(-1,1)*GP_HW*Math.min(.55,.62*kaF),40/kpF,1.15);
+    else if(dist>=47&&R()<.5){const uS=toGoal+rr(1,GP_U-3.6),vS=mid+rr(-4,4);
       air(S,tk,tk+tf*.9,k0,[S.X(uS),S.Y(vS)],34,'boot');air(S,tk+tf*.9,tk+tf+260,[S.X(uS),S.Y(vS)],[S.X(uS+rr(.8,1.6)),S.Y(vS+rr(-1,1))],6,'boot');S.dur=tk+tf+260;}
-    else air(S,tk,tk+tf,k0,[S.X(toGoal+12.5),S.Y(mid+sg()*rr(5.2,8.5))],40,'boot',{fade:.96});
+    else thru(sg()*rr(GP_HW+1.6,GP_HW+4.4),40,1.3);
     S.fx.push({t:tk,x:k0[0],y:k0[1]});
     S.dur=S.dur||tk+tf;S.lead=dir*9;return S;
   }
@@ -16223,11 +16255,22 @@ function fvStart(S,ms,set,blend,delay,cut){
   const now=performance.now(),from=new Map();
   FV.ghost=[];
   FV.drawn.forEach((v,k)=>{if(!cut&&S.act.some(a=>a.key===k))from.set(k,v);else FV.ghost.push({...v,t0:now});});
-  FV.scene={S,ms:Math.max(1,ms),t0:now,set:!!set,from,blend:blend||0,delay:delay||0,ballFrom:cut?null:FV.ballD,cut:!!cut,tag:0};
+  FV.scene={S,ms:Math.max(1,ms),t0:now,set:!!set,from,blend:blend||0,delay:delay||0,ballFrom:cut?null:FV.ballD,cut:!!cut,tag:0,keep:!!(set&&FV.spot)};FV.spot=null;
   FV.trail=[];FV.head=new Map();FV.body=new Map();fvKick();
 }
 function fvKick(){if(!FV.raf)FV.raf=requestAnimationFrame(fvFrame);}
-function fvStop(){if(FV.raf)cancelAnimationFrame(FV.raf);FV.raf=0;FV.scene=null;FV.drawn.clear();FV.ghost=[];FV.key='';FV.wxG=null;FV.cam.ok=0;FV.ballD=null;FV.trail=[];FV.show=null;}
+/* an accepted flag moves the ball: the players clear, and the ball (with the line of scrimmage under it) is carried from
+   where the play ended to the enforced spot, exactly where the next snap will set up. False when there is nothing to move */
+function fvSpotStart(g,n,D){
+  const P=g.plays,p=P[n];let j=n+1;while(j<P.length&&P[j].type==='note'&&!onsideOf(P[j])&&!isKickFoul(P[j]))j++;
+  if(j>=P.length||!FV.ballD||onsideOf(P[j]))return false;
+  const L=UI.live,pl=livePlan(g,L);if(pl[j]&&pl[j].ko>0)return false;
+  let S=null;try{S=fvScript(g,j,0);}catch(e){return false;}const b=S&&fvBall(S,0);if(!b)return false;
+  const now=performance.now(),off=p.pt===p.pos,yd=p.py||0;
+  FV.ghost=[];FV.drawn.forEach(v=>FV.ghost.push({...v,t0:now}));FV.drawn.clear();FV.scene=null;FV.trail=[];
+  FV.spot={t0:now,dur:D,from:{x:FV.ballD.x,y:FV.ballD.y},to:{x:b.x,y:b.y},txt:yd?`${off?'−':'+'}${yd}`:''};
+  fvKick();return true;}
+function fvStop(){if(FV.raf)cancelAnimationFrame(FV.raf);FV.raf=0;FV.scene=null;FV.spot=null;FV.drawn.clear();FV.ghost=[];FV.key='';FV.wxG=null;FV.cam.ok=0;FV.ballD=null;FV.trail=[];FV.show=null;}
 function fvFrame(now){
   FV.raf=0;
   if(!UI.live){fvStop();return;}
@@ -16280,7 +16323,7 @@ function fvDraw(now){
     if(ball){
       if(sc.set&&sc.ballFrom&&w<1){ball.x=sc.ballFrom.x+(ball.x-sc.ballFrom.x)*w;ball.y=sc.ballFrom.y+(ball.y-sc.ballFrom.y)*w;}
       if(ball.a){const m=acts.find(z=>z.a===ball.a);if(m){ball.x=m.x;ball.y=m.y;}}
-      if(sc.set&&!sc.ballFrom&&sc.cut)ball.alpha=clamp((bt-90)/200,0,1);
+      if(sc.set&&!sc.ballFrom&&sc.cut&&!sc.keep)ball.alpha=clamp((bt-90)/200,0,1);
     }
     const lead=S.leadEnd&&t>=S.leadEnd[0]?S.leadEnd[1]:S.lead;
     tx=(ball?ball.x:S.P0)+lead;
@@ -16290,10 +16333,12 @@ function fvDraw(now){
     /* the kick verdict waits on the scoreboard, not the camera */
     if(S.fgk&&!sc.set&&!sc.tag&&te>=S.dur){sc.tag=1;fvKickTag(S);}
   }else{tx=50;tz=1;}
+  if(!sc&&FV.spot){const sp=FV.spot,f=clamp((now-sp.t0)/sp.dur,0,1),e=fvEase(f);
+    ball={x:sp.from.x+(sp.to.x-sp.from.x)*e,y:sp.from.y+(sp.to.y-sp.from.y)*e,h:0,alpha:1,spot:sp};tx=ball.x;tz=cam.ok?cam.z:FV_Z;if(f<1)more=true;}
   /* the camera is a broadcast-style follow shot: ONE scale for both axes (a yard is as many pixels across the field as it is
      down it, so the turf, the lines and every man keep their true proportions), panning along the field and up and down
      it with the ball. The zoom (FV_Z tight, FV_ZW wide for kicks) sets how many yards of field the frame holds */
-  {const by=sc&&ball?ball.y:FV_FW/2;
+  {const by=(sc||FV.spot)&&ball?ball.y:FV_FW/2;
     /* like a real operator the camera barely tilts: the ball can wander 3 1/2 yards across the field before the frame starts to follow */
     const d=by-cam.y;ty=cam.ok?cam.y+Math.sign(d)*Math.max(0,Math.abs(d)-3.5):by;}
   if(!cam.ok){cam.x=tx;cam.y=ty;cam.z=tz;cam.ok=1;}
@@ -16306,14 +16351,14 @@ function fvDraw(now){
      a pan or a zoom is as smooth as the display allows */
   const sMin=Math.max(W/120,(H-14)/FV_FW),sT=Math.max(sMin,(H-14)/FV_VY),sc2=clamp(sT*cam.z/FV_Z,sMin,sT*1.25),sR=Math.round(sT*100)/100,k=sc2/sR,m=7*k,
     IW=120*sc2,FH=2*m+FV_FW*sc2;
-  let left=clamp((cam.x+10)*sc2-W/2,0,Math.max(0,IW-W)),top=clamp(m+cam.y*sc2-H/2,0,Math.max(0,FH-H));
+  const EM=GP_M*sc2;let left=clamp((cam.x+10)*sc2-W/2,-EM,Math.max(0,IW-W)+EM),top=clamp(m+cam.y*sc2-H/2,0,Math.max(0,FH-H));
   /* the ball is never out of frame: wherever the easing has got to, if the ball (and a lofted ball's height) is nearer an edge
      than a margin, the frame is pushed just far enough to bring it back, and the camera takes that position as its own */
   if(ball){const mx=Math.min(34,W*.12),my=Math.min(26,H*.2),bx=(ball.x+10)*sc2-left,by2=m+ball.y*sc2-top-(ball.h||0),L2=left,T2=top;
     if(bx<mx)left-=mx-bx;else if(bx>W-mx)left+=bx-(W-mx);
     if(by2<my)top-=my-by2;else if(by2>H-my)top+=by2-(H-my);
-    /* the frame never leaves the field: nothing past the end zones or the sidelines is ever shown */
-    left=clamp(left,0,Math.max(0,IW-W));top=clamp(top,0,Math.max(0,FH-H));
+    /* the frame never leaves the field: nothing past the sidelines, and only the few yards behind each end line where the posts stand, is ever shown */
+    left=clamp(left,-EM,Math.max(0,IW-W)+EM);top=clamp(top,0,Math.max(0,FH-H));
     if(left!==L2)cam.x=(left+W/2)/sc2-10;if(top!==T2)cam.y=(top+H/2-m)/sc2;}
   const px=x=>(x+10)*sc2-left,py=y=>m+y*sc2-top;
   if(FV.panF!==fld||!FV.pan||!FV.pan[0]||!FV.pan[0].isConnected){FV.panF=fld;FV.pan=[...fld.querySelectorAll('.fl-in,.fl-top')];FV.sR=0;}
@@ -16399,6 +16444,11 @@ function fvDraw(now){
   /* (kickoffs) the tee stays where the ball was kicked from */
   if(S&&S.tee){const X=px(S.tee[0]),Y=py(S.tee[1]);ctx.globalAlpha=1;ctx.fillStyle='#F2711C';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=.7;
     ctx.beginPath();ctx.moveTo(X-r*.5,Y+r*.3);ctx.lineTo(X+r*.5,Y+r*.3);ctx.lineTo(X+r*.2,Y-r*.32);ctx.lineTo(X-r*.2,Y-r*.32);ctx.closePath();ctx.fill();ctx.stroke();}
+  if(ball&&ball.spot){const sp=ball.spot,X=px(ball.x),u=clamp((now-sp.t0)/260,0,1);
+    ctx.globalAlpha=.9*u;ctx.fillStyle='#4EA3FF';ctx.fillRect(X-1,py(0),2,py(FV_FW)-py(0));
+    if(sp.txt){ctx.font='800 13px "Saira Condensed","Arial Narrow",sans-serif';ctx.textBaseline='middle';const w=ctx.measureText(sp.txt).width+12,hh=17,lx=clamp(X-w/2,3,W-w-3);let ly=py(ball.y)-r-10-hh;if(ly<2)ly=py(ball.y)+r+10;
+      ctx.globalAlpha=u;ctx.fillStyle='#FFD83A';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(lx,ly,w,hh,4);else ctx.rect(lx,ly,w,hh);ctx.fill();
+      ctx.fillStyle='#1A1A1A';ctx.fillText(sp.txt,lx+6,ly+hh/2+.5);}}
   if(ball){
     const bx=px(ball.x),byy=py(ball.y)-(carry?liftOf(carry):0),al=ball.alpha==null?1:ball.alpha;
     if(carry&&liftOf(carry)>.3){ctx.globalAlpha=.4;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(bx+.4,py(ball.y)+1.6,r*.85,0,6.283);ctx.fill();}
@@ -16418,7 +16468,7 @@ function fvDraw(now){
     /* (Speeds 1 and 3) a thrown ball points where it's going on screen (nose up on the way up, down as it drops in)
        and spirals: the laces roll around it */
     let rot=(ball.ang||0)+(ball.spin||0),lace=0,laceOn=true;if(onTee){rot=Math.PI/2;laceOn=false;}if(hl)rot=hlF*Math.PI/2;   /* on the tee: standing upright, nose to the sky */
-    if(S.rt&&!held&&ball.seg&&ball.seg.sp==='thr'){const b2=fvBall(S,t+6,t+6);if(b2&&b2.seg===ball.seg){const dx=px(b2.x)-px(ball.x),dy=(py(b2.y)-b2.h)-(py(ball.y)-ball.h);if(Math.hypot(dx,dy)>.01)rot=Math.atan2(dy,dx);}
+    if(S&&S.rt&&!held&&ball.seg&&ball.seg.sp==='thr'){const b2=fvBall(S,t+6,t+6);if(b2&&b2.seg===ball.seg){const dx=px(b2.x)-px(ball.x),dy=(py(b2.y)-b2.h)-(py(ball.y)-ball.h);if(Math.hypot(dx,dy)>.01)rot=Math.atan2(dy,dx);}
       const ph=S.fwd(t)*2*Math.PI*9/1000;lace=Math.sin(ph)*1.35;laceOn=Math.cos(ph)>-.25;}
     ctx.globalAlpha=al;ctx.save();ctx.translate(fx,fy);ctx.rotate(rot);ctx.scale(s,s);
     ctx.fillStyle='#8A4A22';ctx.strokeStyle='#FFFFFF';ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(0,0,held?3+hlF*.3:onTee?3.3:3.9,held?1.9+hlF*.2:onTee?2.1:2.5,0,0,6.283);ctx.fill();ctx.stroke();
@@ -16560,6 +16610,7 @@ function fvSync(g,L,done,half){
     const pend=patPend(g,L);
     if((L.ph==='fly'||L.ph==='ko'||L.ph==='pat')&&FV.scene&&FV.key===FV.runKey)key=FV.key;
     else if(pend){key=g.id+':'+pend.i+':setp';S=fvScript(g,pend.i,2);}
+    else if(penInPlay(g,n)&&FV.key!=='off'&&!liveCalm())key=FV.key;   /* (a flag on the play: everyone stays where the play ended until the card has been read) */
     else{
       let j=n;while(j<P.length&&P[j].type==='note'&&!onsideOf(P[j])&&!isKickFoul(P[j]))j++;
       if(j<P.length){
@@ -16633,7 +16684,7 @@ function liveDrives(g,n){const D=[];let cur=null;
     d.res={td:'Touchdown',fg:'Field goal',miss:'Missed FG',punt:'Punt',int:'Interception',fum:'Fumble',safety:'Safety'}[e.type]||(e.post&&e.post[0]!==d.pos?'Downs':'');});
   return D;}
 const PT_LBL={kneel:'Kneel',spike:'Spike',pass:'Pass',inc:'Inc',run:'Run',sack:'Sack',int:'INT',fum:'Fumble',punt:'Punt',fg:'FG',miss:'No good',td:'TD',safety:'Safety'};
-function liveMoment(g,i){const p=g.plays[i];const os=onsideOf(p);if(os)return {k:os.own?'ONSIDE RECOVERY':'KICK RECOVERED',s:os.rec};if(!p||p.type==='note')return null;if(p.nul)return {k:'FLAG — NO PLAY',s:p.m&&p.m.fl?p.m.fl.side:p.pos,sm:1,team:1};const pr=i?g.plays[i-1].sc:[0,0],d=[p.sc[0]-pr[0],p.sc[1]-pr[1]],sd=d[0]>0?0:d[1]>0?1:null;
+function liveMoment(g,i){const p=g.plays[i];const os=onsideOf(p);if(os)return {k:os.own?'ONSIDE RECOVERY':'KICK RECOVERED',s:os.rec};if(!p||p.type==='note')return null;if(p.nul)return null;   /* (a flag that wipes out the play has its own card, after the play, with the call) */const pr=i?g.plays[i-1].sc:[0,0],d=[p.sc[0]-pr[0],p.sc[1]-pr[1]],sd=d[0]>0?0:d[1]>0?1:null;
   if(p.type==='td'||(sd!=null&&d[sd]>=6))return {k:'TOUCHDOWN',s:sd??p.pos};
   if(p.type==='fg')return {k:'FIELD GOAL',s:sd??p.pos};
   if(p.type==='safety')return {k:'SAFETY',s:sd??1-p.pos};
@@ -16741,7 +16792,7 @@ function renderLive(isNew){
   if(!done&&!st.note&&nx===n&&pl[n].ko>0&&L.koDone!==n)st=L.koCaught===n?{...st,yl:65,ko:1,ret:1}:{...st,pos:1-st.pos,yl:35,ko:1};   /* (until the catch, then the return team has it) */
   {const os=!done&&onsideOf(P[n]);if(os)st={...st,pos:os.kicker,yl:35,ko:1,note:false,onside:1};}
   el.classList.remove('h1','h2','h3');if(!done&&hv>=.45)el.classList.add(hv>=.85?'h3':hv>=.7?'h2':'h1');
-  const dd=st.final?`Final${g.ot?' · OT':''}`:(L.ph==='half'||halfPend(g,L))?'Halftime show':pend?(pend.two?'Two-point try':'Extra point'):st.onside?'Onside kick':st.ret?'Kick return':st.ko?'Kickoff':st.note?(n===0?'Kickoff':P[n].txt):`${ORD[st.down]} & ${goal?'Goal':st.togo}${tier===2?` · ${fmtClk(st.clk)}`:''} · ${spot}`;
+  const dd=st.final?`Final${g.ot?' · OT':''}`:(L.ph==='half'||halfPend(g,L))?'Halftime show':pend?(pend.two?'Two-point try':'Extra point'):st.onside?'Onside kick':st.ret?'Kick return':st.ko?'Kickoff':st.note?(n===0?'Kickoff':(P[n].pen||P[n].decl)&&P[n].pos!=null&&!P[n].kor?'Flag on the play':P[n].txt):`${ORD[st.down]} & ${goal?'Goal':st.togo}${tier===2?` · ${fmtClk(st.clk)}`:''} · ${spot}`;
   /* records shown in the bug must not give away the result: until the final whistle, take this game back out of a regular-season record */
   const gw=G.sched.findIndex(w=>w.some(x=>x.id===g.id));
   const rec=t=>{if(t.asg)return 'All-Stars';if(gw<0)return `${t.w}–${t.l}`;let w=0,l=0;for(let k=0;k<=gw;k++){if(k===gw&&!st.final)break;const x=G.sched[k].find(y=>(y.h===t.id||y.a===t.id)&&y.played);if(!x)continue;if((x.hs>x.as?x.h:x.a)===t.id)w++;else l++;}return `${w}–${l}`;};
@@ -16773,7 +16824,7 @@ function renderLive(isNew){
   {const bd=$('lvBoard'),bk=g.id+'|'+(done?1:0)+'|'+(tagH?1:0);
     if(bd._k!==bk||!bd.querySelector('.fl-in')){bd._k=bk;if(!L.fldH||L.fldG!==g.id){L.fldG=g.id;L.fldH=`${fieldEZ(g.neutral||g.asg?A:H,'l')}${fieldEZ(H,'r')}
       <div class="fl-mid ${g.neutral||g.asg?'lg':''}">${g.asg?asgLogo():g.neutral?gflLogo():logoSVG(H)}</div>${g.neutral&&!g.asg?(()=>{const lg=bowlLogo((G.history||[]).filter(x=>x.year<G.year).length+1);return `<div class="fl-gb l">${lg}</div><div class="fl-gb r">${uniqSVG(lg)}</div>`;})():''}<div class="fl-lines"></div><div class="fl-nums t">${[10,20,30,40,50,40,30,20,10].map(x=>`<span>${x}</span>`).join('')}</div><div class="fl-nums b">${[10,20,30,40,50,40,30,20,10].map(x=>`<span>${x}</span>`).join('')}</div>
-      ${['l','r'].map(sd=>`<svg class="fl-post ${sd}" viewBox="0 0 12 30" aria-hidden="true"><path d="M1.2 3.2L6 7v16l-4.8 3.8M6 15h3.6"/></svg>`).join('')}`;}
+      ${['l','r'].map(sd=>`<svg class="fl-post ${sd}" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M1.2 3.2L6 7v16l-4.8 3.8M6 15h3.6"/><path d="M1.2 3.2L6 7v16l-4.8 3.8M6 15h3.6"/></svg>`).join('')}`;}
       bd.innerHTML=`<div class="wrap">${tagH}${bugH}${ddH}<div class="fld">${sitH}<div class="fl-in">${wearH}${L.fldH}${lnH}</div><div class="fl-top"></div>${pogH}</div>${wpbH}</div>`;bd._h={tag:tagH,bug:bugH,dd:ddH,sit:sitH,ln:lnH,wpb:wpbH,wear:wearH};bd._pos='';}
     else{const H0=bd._h,sw=(k,sel,h)=>{if(H0[k]===h)return;const e=bd.querySelector(sel);if(e){e.outerHTML=h;H0[k]=h;}};
       sw('wear','.fl-wear',wearH);sw('tag','.po-tag',tagH);sw('bug','.bug',bugH);sw('dd','.bug-dd',ddH);sw('sit','.lv-sit',sitH);sw('wpb','.wpb',wpbH);
