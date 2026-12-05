@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* fetch every weight up front: a weight is otherwise only downloaded the first time a screen uses it, and the text jumps when it arrives */
+try{if(document.fonts&&document.fonts.load){['500','700','800'].forEach(w=>document.fonts.load(w+' 16px "Saira Condensed"','A'));['400','500','600'].forEach(w=>document.fonts.load(w+' 16px Barlow','A'));}}catch(e){}</script>
 <style>[hidden]{display:none!important}
 /* Layout: phone-first front-office app — sticky team header with yard-hash rule,scrolling card stack,fixed bottom tab bar,bottom sheets for detail */
 :root{
@@ -281,7 +283,7 @@ html{touch-action:manipulation}
 .gmx-face{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#E9EDF0;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .gmx-face svg{width:100%;height:100%;display:block}
 .gmx-who{min-width:0}
-.gmx-org{display:flex;align-items:center;gap:6px;font:800 11px var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.gmx-org{display:flex;align-items:center;gap:6px;font:800 11px var(--display);letter-spacing:.1em;text-transform:uppercase;opacity:.7;white-space:nowrap;min-width:0}.gmx-ot{overflow:hidden;text-overflow:ellipsis}@media(max-width:359px){.gmx-org{font-size:9px;letter-spacing:.03em}}
 .gmx-lg{width:16px;height:16px;flex:none;display:block}.gmx-lg svg{width:100%;height:100%;display:block}
 .gmx-nm{margin-top:8px;font:900 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
 .gmx-nm.ph{opacity:.4}
@@ -3460,7 +3462,17 @@ button,.row,.btn{touch-action:manipulation}
 .gmc-bar{display:block;width:66px;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:0 0 5px}
 .gmc-r .eyebrow{white-space:normal;width:66px;text-align:center;line-height:1.2;margin:0}
 .gmc-bar i{display:block;height:100%;border-radius:999px}
-.bc{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:40px;display:flex;flex-direction:column;gap:14px}
+.bc{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;box-sizing:border-box;min-height:calc(100vh - 16px);min-height:calc(100dvh - 16px)}
+main:has(>.bc){padding-bottom:0}   /* no tab bar here, so none of the room kept for it */
+/* the whole screen fits without scrolling: header and cards keep their size and the beach gives up the difference (it crops the sky first) */
+.bc-hd,.bc-body{flex-shrink:0}
+.bc-scene{flex:1 1 0;min-height:96px;max-height:calc((min(100vw - 16px,640px) - 32px)*236/360)}   /* the leftover height, never taller than the picture itself */
+.bc-scene>svg{position:absolute;inset:0;height:100%!important}
+@media (max-height:760px){.bc{gap:10px;padding-top:max(10px,env(safe-area-inset-top))}.bc-yr{font-size:52px}.bc-sub{font-size:12px;margin-top:4px}.bc-body{gap:10px}
+ .bc-card{padding:13px 14px}.bc-q{font-size:15px!important}.bc-card p{margin-top:8px;line-height:1.35}.bc-card .btns{margin-top:10px}
+ .bc-facts{gap:6px 14px;margin-top:10px}.bc-facts b{font-size:19px}.bc-tm{margin-top:6px}}
+.bc-many .bc-scene{display:none}   /* two or more offers at once: the cards need the room */
+@media (max-height:700px){.bc-scene{min-height:52px}.bc-sub{margin-top:2px}.bc{gap:8px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.bc-body{gap:8px}.bc-yr{font-size:44px}}
 .bc-body{display:flex;flex-direction:column;gap:14px}
 .bc-hd{text-align:center}
 .bc-yr{font:800 72px/0.95 var(--display);letter-spacing:.01em;color:var(--ink)}
@@ -3487,7 +3499,7 @@ button,.row,.btn{touch-action:manipulation}
 .bc-card .btns{margin-top:14px}
 .bc{--accent:#FFFFFF;--accent-ink:#0B1118;--accent-soft:rgba(255,255,255,.12);--win:#FFFFFF}   /* out of work, the screen's highlight is white, not green */
 .bc-ring{border-color:#FFFFFF}
-.bc .link,.bc-menu{color:#FFFFFF}
+.bc .link{color:#FFFFFF}
 .bc-quiet{margin:0!important;text-align:center;color:var(--muted)}
 .bc-q{font-size:17px!important;font-style:italic;color:var(--ink)}
 .bc-tm{display:flex;align-items:center;gap:12px;margin-top:8px}
@@ -3500,10 +3512,11 @@ button,.row,.btn{touch-action:manipulation}
 .bc-facts small{font:600 12px var(--body);color:var(--muted);margin-left:7px}
 .bc-prog{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:14px}
 .bc-prog i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .25s}
+.bc-off .bc-facts{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 10px;margin-top:10px}.bc-off .bc-facts b{font-size:19px}.bc-off .bc-facts small{display:block;margin:0;font-size:11px}
+.bc-off .btns{display:grid;grid-template-columns:1fr 1.15fr .8fr;gap:8px}.bc-off .btns .btn{min-width:0;padding-inline:8px;margin:0}
 .bc-wait{margin-top:2px}
 .bc-wait .btn{width:100%}
 .bc-note{text-align:center;font-size:13px;margin:-4px 0 0}
-.bc-menu{align-self:center}
 @media (prefers-reduced-motion:reduce){.bc-sun,.bc-ph.ring,.bc-wv,.bc-foam,.bc-boat,.bc-palm,.bc-fronds{animation:none!important}}
 
 /* ---------- back in the league: the years you missed ---------- */
@@ -3711,8 +3724,8 @@ main:has(>.wb){padding-bottom:0}
 .mu3{overflow:hidden;padding-top:0}
 .mu3-hd{position:relative;margin:0 -16px;padding:46px 8px 14px;overflow:hidden;isolation:isolate}
 .mu3-pa,.mu3-pb{position:absolute;inset:0;z-index:-2}
-.mu3-pa{clip-path:polygon(0 0,50% 0,50% 100%,0 100%);background:var(--surface2)}
-.mu3-pb{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%);background:var(--surface2)}
+.mu3-pa{clip-path:polygon(0 0,50% 0,50% 100%,0 100%);background:transparent}
+.mu3-pb{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%);background:transparent}
 .mu3-seam{position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.35);clip-path:polygon(calc(50% - 1px) 0,calc(50% + 1px) 0,calc(50% + 1px) 100%,calc(50% - 1px) 100%);opacity:.85}
 .mu3-top{position:absolute;left:14px;right:14px;top:11px;display:flex;align-items:center;gap:8px;z-index:2}
 .mu3-eb{font:800 11.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -9224,7 +9237,7 @@ function renderStart(){cached(()=>{
     const su=GM_SUITS[L.su%GM_SUITS.length],nm=((UI.gmF||'').trim()+' '+(UI.gmL||'').trim()).trim();
     $('main').innerHTML=`<div class="wrap gmx"><div class="gmx-hd"><div class="eyebrow">Step 1 of 2</div><h1>Your GM</h1></div>
       <div class="gmx-id" style="--su:${su}"><div class="gmx-face">${faceSVG({id:799999,tid:null,pos:'GM',age,look:L})}</div>
-        <div class="gmx-who"><div class="gmx-org"><span class="gmx-lg">${gflLogo()}</span>Gridiron Football League<span style="white-space:nowrap">&nbsp;· ${G.year}</span></div>
+        <div class="gmx-who"><div class="gmx-org"><span class="gmx-lg">${gflLogo()}</span><span class="gmx-ot">Gridiron Football League</span></div>
           <div class="gmx-nm${nm?'':' ph'}" id="gmxNm">${nm||'Your name'}</div><div class="gmx-tt">General Manager · Age ${age}</div></div></div>
       <div class="card gmx-form">
         <div class="gmx-in"><label><span class="gmx-l">First name</span><input id="gmF" maxlength="14" placeholder="First" autocomplete="off" value="${(UI.gmF||'').replace(/"/g,'')}"></label><label><span class="gmx-l">Last name</span><input id="gmL" maxlength="16" placeholder="Last" autocomplete="off" value="${(UI.gmL||'').replace(/"/g,'')}"></label></div>
@@ -9455,7 +9468,7 @@ function beachSVG(g,ring){
     <circle cx="131" cy="193" r="5.2" fill="${skin}"/><circle cx="169" cy="193" r="5.2" fill="${skin}"/>
     <svg x="118" y="92" width="64" height="64" viewBox="0 0 64 64" overflow="visible">${head}</svg>
   </g>`;
-  return `<svg viewBox="0 0 360 236" role="img" aria-label="You, on a beach"><defs><linearGradient id="bcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6F2"/><stop offset="1" stop-color="#DDF2FB"/></linearGradient><linearGradient id="bcSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8FC4"/><stop offset="1" stop-color="#58C2DC"/></linearGradient></defs>
+  return `<svg viewBox="0 0 360 236" preserveAspectRatio="xMidYMax slice" role="img" aria-label="You, on a beach"><defs><linearGradient id="bcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6F2"/><stop offset="1" stop-color="#DDF2FB"/></linearGradient><linearGradient id="bcSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F8FC4"/><stop offset="1" stop-color="#58C2DC"/></linearGradient></defs>
     <rect width="360" height="236" fill="url(#bcSky)"/>
     <g class="bc-sun"><circle cx="304" cy="42" r="22" fill="#FFD54A"/><g stroke="#FFD54A" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${(304+Math.cos(r)*29).toFixed(1)} ${(42+Math.sin(r)*29).toFixed(1)}L${(304+Math.cos(r)*36).toFixed(1)} ${(42+Math.sin(r)*36).toFixed(1)}"/>`;}).join('')}</g></g>
     <g fill="#FFFFFF" opacity=".9"><ellipse cx="74" cy="40" rx="26" ry="9"/><ellipse cx="94" cy="34" rx="18" ry="9"/><ellipse cx="214" cy="52" rx="20" ry="6.5"/><ellipse cx="229" cy="47" rx="13" ry="6.5"/></g>
@@ -9544,23 +9557,23 @@ function renderAway(){
   }else{
     const offers=(A.offers||[]).filter(id=>A.hold.includes(id)).map(id=>{const {t,html}=tRow(id);
       return `<div class="card bc-card bc-off" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Offer on the table</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div>${html}
-        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button><button class="btn" data-act="awayPass" data-v="${t.id}">Pass</button></div></div>`;}).join('');
+        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">Roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button><button class="btn" data-act="awayPass" data-v="${t.id}">Pass</button></div></div>`;}).join('');
     const quiet=!A.calls.length?pickS(seeded(G.year*7+3),['The phone did not ring this offseason.','No calls this year. The tide comes in, the tide goes out.','Not one call. The league has moved on, for now.']):A.i>=A.calls.length?(offers?'That was the last call. The decision is yours.':'No more calls this offseason.'):'';
     const left=A.calls.length-A.i;
-    body=(ringing?`<div class="card bc-card bc-ring"><div class="eyebrow">${left>1?`${left} calls waiting`:'Incoming call'}</div><h2>Your phone is ringing</h2><div class="btns"><button class="btn primary" data-act="awayAnswer">Answer it</button></div></div>`:`<div class="card bc-card"><p class="bc-quiet">${quiet}</p></div>`)
+    body=(ringing?`<div class="card bc-card bc-ring"><div class="eyebrow">${left>1?`${left} calls waiting`:'Incoming call'}</div><h2>Your phone is ringing</h2><div class="btns"><button class="btn primary" data-act="awayAnswer">Answer it</button></div></div>`:offers?'':`<div class="card bc-card"><p class="bc-quiet">${quiet}</p></div>`)
       +offers
       +`<div class="btns bc-wait"><button class="btn${ringing||offers?'':' primary'}${UI.cfm==='wait'?' cfm':''}" data-act="awayWait">${cfmL('wait','Wait for next year')}</button></div>${offers||ringing?'<p class="muted bc-note">Waiting lets every call and offer from this offseason go.</p>':''}`;
   }
   /* the beach keeps moving: when it is already on screen it is never rebuilt or moved (that would restart every animation);
      only the header, the cards under it and the phone are replaced */
-  const hdH=`<div class="bc-hd"><div class="bc-yr">${G.year}</div><div class="bc-sub">${gmName(g).trim()||'You'} · Age ${g.age} · ${A.stage==='fired'?'Out of a job':out<=0?'Between jobs':`${nWord(out)[0].toUpperCase()+nWord(out).slice(1)} year${out===1?'':'s'} out of the league`}</div></div>`,bodyH=`${body}
-    ${sim?'':`<button class="link bc-menu" data-act="toMenu">Main menu</button>`}`;
+  const hdH=`<div class="bc-hd"><div class="bc-yr">${G.year}</div><div class="bc-sub">${gmName(g).trim()||'You'} · Age ${g.age} · ${A.stage==='fired'?'Out of a job':out<=0?'Between jobs':`${nWord(out)[0].toUpperCase()+nWord(out).slice(1)} year${out===1?'':'s'} out of the league`}</div></div>`,bodyH=`${body}`;
   const oldSc=document.querySelector('#main .bc-scene'),oldB=document.querySelector('#main .bc-body'),oldH=document.querySelector('#main .bc-hd');
   if(oldSc&&oldB&&oldH&&oldSc.dataset.g===String(g.id)){oldH.outerHTML=hdH;oldB.innerHTML=bodyH;
     if(oldSc.dataset.r!==String(ringing?1:0)){const t=document.createElement('div');t.innerHTML=beachSVG(g,ringing);const a=oldSc.querySelector('.bc-ph'),b=t.querySelector('.bc-ph');if(a&&b)a.replaceWith(b);oldSc.dataset.r=ringing?1:0;}}
   else $('main').innerHTML=`<div class="wrap bc">${hdH}
     <div class="bc-scene" data-g="${g.id}" data-r="${ringing?1:0}">${beachSVG(g,ringing)}</div>
     <div class="bc-body">${bodyH}</div></div>`;
+  {const w=document.querySelector('#main .bc');if(w)w.classList.toggle('bc-many',!sim&&A.stage==='beach'&&(A.offers||[]).filter(id=>A.hold.includes(id)).length>=2);}
   renderSheet();
   {const w=document.getElementById('welc');if(w)w.remove();}
 }
