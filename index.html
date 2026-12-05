@@ -1505,7 +1505,10 @@ to{clip-path:inset(0 0 0 0)}}
 .bz-t.me .bz-ab{color:var(--po-gold)}
 .bz-t.tbd .bz-lg{border-radius:50%;background:var(--po-line);opacity:.45;width:20px;height:20px;margin:3px}
 .bz-n.bye.me .bz-ab{color:var(--po-gold)}
-.bz-byt{text-align:center;font-family:var(--display);font-weight:800;font-size:10px;letter-spacing:.16em;color:var(--po-gold);padding:0 0 2px;margin-top:-2px}
+.bz-by{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;min-height:52px;padding:5px 0}
+.bz-by .bz-bs{font:800 12px/1 var(--display);font-style:normal;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.bz-n.bye.me .bz-bs{color:var(--po-gold)}
+.bz-by .bz-lg{width:34px;height:34px}
 .bz-mid{grid-row:3;align-self:center;height:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;min-width:0}
 .bz-mid.c3{grid-column:3}.bz-mid.c4{grid-column:4}
 .bz-asg{width:100%;display:flex;flex-direction:column;gap:3px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
@@ -1594,8 +1597,22 @@ body{-webkit-font-smoothing:antialiased}
 .sg-r .sg-y{position:absolute;top:0}
 .sg-hr{display:flex;position:-webkit-sticky;position:sticky;top:0;z-index:4;background:#262B33}
 .is-busy{opacity:.62;transform:scale(.98);transition:opacity .08s,transform .08s;pointer-events:none}
+.phx{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#1C2834,#06090D 75%);color:#F4F1E8;animation:phxin .36s ease-out both}
+.phx.out{opacity:0;transform:scale(1.02);transition:opacity .4s ease,transform .4s ease}
+.phx-c{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.phx-lg{width:58px;height:58px;display:block;margin-bottom:6px;animation:phxup .5s .1s cubic-bezier(.16,1,.3,1) both}.phx-lg svg{width:100%;height:100%}
+.phx-k{font:800 12px/1 var(--display);letter-spacing:.26em;text-transform:uppercase;opacity:.65;animation:phxup .5s .18s cubic-bezier(.16,1,.3,1) both}
+.phx-t{font:900 46px/.95 var(--display);font-style:italic;padding:0 .14em;letter-spacing:.01em;text-transform:uppercase;animation:phxwipe .6s .32s cubic-bezier(.65,0,.35,1) both}
+.phx-ln{display:block;height:4px;width:120px;border-radius:2px;background:var(--c);transform-origin:center;animation:phxln .5s .55s cubic-bezier(.16,1,.3,1) both}
+.phx-s{font:700 15px/1 var(--display);letter-spacing:.08em;opacity:.8;animation:phxup .5s .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes phxin{from{opacity:0}to{opacity:1}}
+@keyframes phxup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes phxwipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-8px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes phxln{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.phx,.phx *{animation:none!important}}
 .pg-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,rgba(28,40,52,.94),rgba(6,9,13,.97));color:#F4F1E8;animation:pgin .18s ease-out both;padding:24px}
 .pg-ov.out{opacity:0;transition:opacity .28s ease}
+.pg-ov.pg-sim{background:radial-gradient(ellipse at 50% 30%,#1C2834,#06090D 75%)}   /* sim to playoffs: a solid screen, the home tab is not seen behind it */
 .pg-sim .pg-mr{gap:12px;line-height:1}.pg-sim .pg-mr b{font-weight:800}
 .pg-sim .pg-mr .pg-lg{width:36px;height:36px;display:block}.pg-sim .pg-mr .pg-lg svg{width:100%;height:100%}
 .pg-sim .pg-mr>i{width:2px;height:26px;border-radius:1px;background:var(--c);opacity:1}
@@ -5078,11 +5095,8 @@ function asgLogo(){return uniqSVG(`<svg class="asg-logo" viewBox="0 0 140 140" a
     <path d="M70 0V140" stroke="#0B1428" stroke-width="2.5"/>
     <g opacity=".12" fill="#FFFFFF"><path d="M22 114H118V117H22ZM22 120H118V123H22Z"/></g></g>
   <path d="M70 12L118 24V66C118 98 96 118 70 128C44 118 22 98 22 66V24Z" fill="none" stroke="#0B1428" stroke-width="1.5"/>
-  <polygon points="49.0,23.9 49.9,26.3 52.4,26.4 50.4,28.0 51.1,30.4 49.0,29.0 46.9,30.4 47.6,28.0 45.6,26.4 48.1,26.3" fill="#FCEBB0"/><polygon points="91.0,23.9 91.9,26.3 94.4,26.4 92.4,28.0 93.1,30.4 91.0,29.0 88.9,30.4 89.6,28.0 87.6,26.4 90.1,26.3" fill="#FCEBB0"/>
-  <text x="70" y="31.5" text-anchor="middle" font-size="10" font-weight="900" letter-spacing="2.4" fill="#FFFFFF" style="font-family:var(--display)">GFL</text>
-  <polygon points="70.0,38.0 75.9,53.9 92.8,54.6 79.5,65.1 84.1,81.4 70.0,72.0 55.9,81.4 60.5,65.1 47.2,54.6 64.1,53.9" fill="#0B1428" transform="translate(0 2.2)" opacity=".55"/>
-  <polygon points="70.0,38.0 75.9,53.9 92.8,54.6 79.5,65.1 84.1,81.4 70.0,72.0 55.9,81.4 60.5,65.1 47.2,54.6 64.1,53.9" fill="url(#asgS)" stroke="url(#asgG)" stroke-width="2.6" stroke-linejoin="round"/>
-  
+  <g transform="translate(42 24.6) scale(.875)" opacity=".5"><path d="M8 2.5H56V31C56 47.4 45.2 57 32 62.2C18.8 57 8 47.4 8 31Z" fill="#05080C"/></g>
+  ${LEAGUE_LOGO_SRC.replace('<svg ','<svg x="42" y="19" width="56" height="62" ')}
   <path d="M10 92L24 88V110L10 106L16 99Z" fill="#7A5A1A"/><path d="M130 92L116 88V110L130 106L124 99Z" fill="#7A5A1A"/>
   <path d="M20 86H120V108H20Z" fill="#0B1428"/><path d="M20 86H120M20 108H120" stroke="url(#asgG)" stroke-width="2"/>
   <text x="70" y="102.5" text-anchor="middle" font-size="14" font-weight="900" letter-spacing="1.6" textLength="86" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" style="font-family:var(--display)">ALL-STAR</text></svg>`);}function asgSheet(s){const sq=asgSquads(),side=UI.asgSide===1?1:0,pm=new Map(G.players.map(p=>[p.id,p])),S=sq[side],tm=T(side?ASG_N:ASG_A),g=asgDone()?G.asg.g:null,mvp=g&&G.asg.mvp!=null?pm.get(G.asg.mvp):null;
@@ -7608,7 +7622,15 @@ function negLike(p,amt,yrs){
 }
 const negChance=l=>Math.pow(clamp((l-.9)/.1,0,1),1.6);
 const negMood=c=>c>=.99?'Ready to sign':c>=.7?'Interested':c>=.35?'Considering it':c>0?'Unhappy':'Insulted';
-function afterResign(){if(G.phase==='resign'&&!roster(G.user).some(p=>p.yrs<=0)){startFA();UI.sheet=null;}}
+/* the title card between two phases of the offseason (re-signing is done, free agency opens) */
+function phaseCard(f,draw){const me=T(G.user),c=me?teamPop(me):'#E2B44F',ov=document.createElement('div');ov.className='phx';ov.setAttribute('role','status');
+  const L={fa:['Re-signing complete','Free agency','The market is open']}[f.k]||['','',''];
+  ov.innerHTML=`<div class="phx-c" style="--c:${c}">${me?`<span class="phx-lg">${logoSVG(me)}</span>`:''}<small class="phx-k">${L[0]}</small><b class="phx-t">${L[1]}</b><i class="phx-ln"></i><span class="phx-s">${L[2]}</span></div>`;
+  document.body.appendChild(ov);
+  const quick=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{try{draw();}finally{window.scrollTo(0,0);}},quick?60:380);
+  setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),420);},quick?500:1900);}
+function afterResign(){if(G.phase==='resign'&&!roster(G.user).some(p=>p.yrs<=0)){startFA();UI.sheet=null;if(G.user>=0&&G.phase==='fa')UI.phaseFx={k:'fa'};}}
 /* the talks are settled: the sheet stays up long enough to show the result beside his name, then closes itself */
 let negT=null;
 function negDone(S,ok,fa,N){S.done={ok,fa,N};S.msg='';clearTimeout(negT);
@@ -8825,6 +8847,8 @@ const ICONS={
   history:'<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11M9 8h6"/></svg>'};
 
 function render(){
+  /* a new phase opens behind a title card: it fades in over the old screen, the new one is drawn underneath, then it lifts */
+  if(UI.phaseFx&&!UI._pfx){const f=UI.phaseFx;UI.phaseFx=null;UI._pfx=1;phaseCard(f,()=>{UI._pfx=0;render();});return;}
   const keepX={};document.querySelectorAll('.chips[data-key]').forEach(el=>{keepX[el.dataset.key]=el.scrollLeft;});
   const sgw=document.querySelector('.sg-wrap'),sgp=sgw?[sgw.scrollTop,sgw.scrollLeft]:null;
   MAIN_NEW=false;
@@ -9238,14 +9262,14 @@ function renderAway(){
         :good?[`We’re close. I need the right person to finish the job, and your name keeps coming up.`,`This team can win now. I’d like you to be the one making the calls.`]
         :[`We’re stuck in the middle and I’m tired of it. Come run the ${t.name}.`,`I’ve watched what you did before. I’d like to talk about our general manager job.`,`We have an opening and you’re on a short list. How soon can you get here?`]);
       body=`<div class="card bc-card bc-call" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Incoming call · ${t.city} ownership</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div><p class="bc-q">“${q}”</p>${html}
-        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}">${cfmL('tk'+t.id,'Take the job')}</button></div>
+        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button></div>
         <div class="btns"><button class="btn" data-act="awayKeep">Let me think about it</button><button class="btn" data-act="awayPass" data-v="${t.id}">No, thank you</button></div></div>`;}
   }else if(sim){const pctv=awayPct(),lab={resign:'Teams are re-signing their players',fa:'Free agency opens without you',draft:'The draft comes and goes',final:'Training camps open',regular:`Week ${Math.min(G.week+1,(G.sched||[]).length||15)} of the season`,playoffs:'The playoffs are on TV',done:'Another champion is crowned'}[G.phase]||'Time passes';
     body=`<div class="card bc-card"><div class="eyebrow">A year goes by</div><h2 id="bcLab">${lab}…</h2><div class="bc-prog"><i id="bcBar" style="width:${pctv}%"></i></div><p class="muted">You watch from the beach.</p></div>`;
   }else{
     const offers=(A.offers||[]).filter(id=>A.hold.includes(id)).map(id=>{const {t,html}=tRow(id);
       return `<div class="card bc-card bc-off" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Offer on the table</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div>${html}
-        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}">${cfmL('tk'+t.id,'Take the job')}</button><button class="btn" data-act="awayPass" data-v="${t.id}">Pass</button></div></div>`;}).join('');
+        <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button><button class="btn" data-act="awayPass" data-v="${t.id}">Pass</button></div></div>`;}).join('');
     const quiet=!A.calls.length?pickS(seeded(G.year*7+3),['The phone did not ring this offseason.','No calls this year. The tide comes in, the tide goes out.','Not one call. The league has moved on, for now.']):A.i>=A.calls.length?(offers?'That was the last call. The decision is yours.':'No more calls this offseason.'):'';
     const left=A.calls.length-A.i;
     body=(ringing?`<div class="card bc-card bc-ring"><div class="eyebrow">${left>1?`${left} calls waiting`:'Incoming call'}</div><h2>Your phone is ringing</h2><div class="btns"><button class="btn primary" data-act="awayAnswer">Answer it</button></div></div>`:`<div class="card bc-card"><p class="bc-quiet">${quiet}</p></div>`)
@@ -11363,7 +11387,7 @@ function bracketView(){
     const t=T(tid),st=g&&g.played?(g.w===tid?'w':'l'):'';
     return `<div class="bz-t ${st}${tid===G.user?' me':''}${a!=null&&a===rd&&st==='l'?' elim':''}${a!=null&&rd===a+1?' arr':''}" style="--tb:${bracketTint(t)}"><span class="bz-lg">${logoSVG(t)}</span><span class="bz-ab">${t.abbr}<i>${seedNo(tid)}</i></span><span class="bz-sc">${g&&g.played?sc:''}</span></div>`;};
  const node=(g,rd)=>g?`<button class="bz-n ${g.played?'':'up'}" ${g.played?`data-act="game" data-v="${g.id}"`:''}>${line(g,g.a,g.as,rd)}${line(g,g.h,g.hs,rd)}</button>`:`<div class="bz-n up">${line(null,null)}${line(null,null)}</div>`;
-  const bye=c=>{const tid=P.seeds[c][0],t=T(tid);return `<div class="bz-n bye ${tid===G.user?'me':''}" style="--tb:${bracketTint(t)}"><div class="bz-t"><span class="bz-lg">${logoSVG(t)}</span><span class="bz-ab">${t.abbr}<i>1</i></span><span class="bz-sc"></span></div><div class="bz-byt" style="color:${teamPop(t)}">Bye</div></div>`;};
+  const bye=c=>{const tid=P.seeds[c][0],t=T(tid);return `<div class="bz-n bye ${tid===G.user?'me':''}" style="--tb:${bracketTint(t)}"><div class="bz-by"><i class="bz-bs">1</i><span class="bz-lg" title="${t.abbr} · first-round bye">${logoSVG(t)}</span></div></div>`;};   /* the top seed sits out round one: no label, just his logo a size up with the seed above it */
   const cell=(c,html,cls)=>`<div class="bz-c ${cls}">${html}</div>`;
   const wc=c=>cell(c,bye(c)+R(0).filter(g=>g.conf===c).map(g=>node(g,0)).join(''),'wc'+(cur===0?' now':''));
   const dv=c=>{const L=R(1).filter(g=>g.conf===c);return cell(c,(L.length?L:[null,null]).map(g=>node(g,1)).join(''),'dv'+(cur===1?' now':''));};
@@ -16420,6 +16444,8 @@ function renderCover(){
 function rsExit(row,dir,fin){const card=row.closest('.card');if(card)card.style.overflow='hidden';
   const cs=getComputedStyle(row),h=row.offsetHeight,pt=cs.paddingTop,pb=cs.paddingBottom,bt=cs.borderTopWidth;row.style.overflow='hidden';row.style.willChange='transform,opacity';
   if(!row.animate){fin();return;}
+  /* the top row leaving: the next row becomes the top one, so its divider line fades away with the swipe instead of being left behind */
+  const nx=row.nextElementSibling;if(nx&&nx.classList.contains('rsrow')&&!row.previousElementSibling){const bc=getComputedStyle(nx).borderTopColor;nx.animate([{borderTopColor:bc},{borderTopColor:'transparent'}],{duration:330,easing:'ease-out',fill:'forwards'});}
   const slide=row.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${dir*36}%)`,opacity:0}],{duration:220,delay:110,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
   slide.onfinish=()=>{const shut=row.animate([{height:h+'px',paddingTop:pt,paddingBottom:pb,borderTopWidth:bt},{height:'0px',paddingTop:'0px',paddingBottom:'0px',borderTopWidth:'0px'}],{duration:240,easing:'cubic-bezier(.25,1,.5,1)',fill:'forwards'});shut.onfinish=fin;};}
 const AWAY_ACTS=new Set(['awayGo','awayAnswer','awayHang','awayKeep','awayPass','awayTake','awayWait','team','teamTab','player','ptab','close','chip','toMenu','menuContinue','exportSave','importSave','startGo','freshYes','freshNo','gmLook','gmDone','randTeam','pickTeam']);
