@@ -501,6 +501,11 @@ html{touch-action:manipulation}
 .welc-h{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;text-transform:uppercase;margin-top:6px}
 .welc-h b{display:block;font-size:32px;color:var(--tc2)}
 .welc-tap{margin-top:16px;font-size:12.5px;opacity:.7}
+.welc-ct{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.welc-ct div{min-width:96px;padding:9px 12px 8px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14)}
+.welc-ct b{display:block;font:800 30px/1 var(--display)}
+.welc-ct span{display:block;font:700 11px var(--display);letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.welc-cx{font-size:13.5px;line-height:1.45;opacity:.88;margin-top:10px}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 14px));z-index:6}
 .tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -2441,6 +2446,11 @@ html,button,[data-act]{touch-action:manipulation}
 .sheet-panel .kv.rk small{font-size:11px}
 .sheet-panel:has(.gmsh){height:88%}
 .gms{margin-top:2px}
+.gmct{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gmct>div{background:var(--surface2);border-radius:12px;padding:11px 12px}
+.gmct b{display:block;font:800 34px/1 var(--display);margin-top:4px;font-variant-numeric:tabular-nums}
+.gmct .on b{color:var(--q1)}
+.gmct small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .gms-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .gms-h b{font-family:var(--display);font-weight:800;font-size:18px;text-transform:uppercase}
 .gms-bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
@@ -3458,6 +3468,62 @@ button,.row,.btn{touch-action:manipulation}
 .ax-flow .ax-el{font:800 12px var(--display);fill:var(--ink)}
 .ax-flow .ax-dot{fill:var(--surface2);stroke:#E5484D;stroke-width:2.5}
 
+/* ---------- Job offers ---------- */
+.jo{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:40px;display:flex;flex-direction:column;gap:12px;--accent:#FFFFFF;--accent-ink:#0B1118}
+.jo-hd h1{font:800 44px/1 var(--display);margin:4px 0 6px;text-transform:uppercase}
+.jo-hd p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.jo-me{display:flex;align-items:center;gap:14px}
+.jo-fc{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--surface2);flex:none}.jo-fc svg{width:100%;height:100%}
+.jo-me b{display:block;font:800 26px/1.05 var(--display);text-transform:uppercase;margin-top:2px}
+.jo-me b.q1{color:var(--q1)}.jo-me b.q2{color:var(--q2)}.jo-me b.q3{color:var(--q3)}.jo-me b.q5{color:var(--q5)}.jo-me b.q6{color:var(--q6)}
+.jo-me small,.jo-nm small,.jo-no small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.jo-sec{margin:6px 0 -4px}
+.jo-card{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;border-top:4px solid var(--tc);cursor:pointer;color:inherit;font:inherit}
+.jo-ct{display:flex;align-items:center;gap:12px;min-width:0}
+.jo-lg{width:46px;height:46px;flex:none}.jo-lg svg{width:100%;height:100%;overflow:visible}
+.jo-nm{flex:1;min-width:0}.jo-nm b{display:block;font:800 19px/1.1 var(--display);text-transform:uppercase;margin-top:2px}
+.jo-tm{display:flex;gap:6px;flex:none}
+.jo-tm>span{display:flex;align-items:baseline;gap:5px;padding:6px 10px;border-radius:9px;background:var(--surface2);font:700 11px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.jo-tm b{font:800 20px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:0}
+.jo-tm .g b{color:var(--q1)}
+.jo-tm .z b{color:var(--muted)}
+.jo-rd{display:flex;flex-wrap:wrap;gap:6px}
+.jo-rd i{font:600 12.5px var(--body);font-style:normal;padding:4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tp) 45%,var(--line));color:var(--ink)}
+.jo-cf{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.jo-cf .jp-eff{margin-left:auto}
+.jo-go{font:700 13px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.jp-eff{display:inline-block;font:800 10.5px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap;background:var(--surface2);color:var(--muted)}
+.jp-eff.e3{background:color-mix(in srgb,var(--q3) 22%,transparent);color:var(--q3)}.jp-eff.e4{background:color-mix(in srgb,var(--q2) 24%,transparent);color:var(--q2)}.jp-eff.e5{background:color-mix(in srgb,var(--q1) 26%,transparent);color:var(--q1)}
+.jo-no{display:flex;align-items:center;gap:12px;border-top:4px solid var(--tc);opacity:.85}.jo-no b{display:block;font:800 18px var(--display);text-transform:uppercase;margin-top:2px}
+.jo-walk{width:100%;margin-top:6px}
+.jo-note{text-align:center;font-size:13px;margin:-4px 0 0}
+.jp-back{align-self:flex-start;color:#FFFFFF;font-size:15px}
+.jp-hero{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--tc) 70%,#05080C),color-mix(in srgb,var(--tc) 30%,#05080C) 80%);border:1px solid var(--line);color:#FFFFFF}
+.jp-lg{width:84px;height:84px;flex:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}.jp-lg svg{width:100%;height:100%;overflow:visible}
+.jp-ht{min-width:0}.jp-ht .eyebrow{color:rgba(255,255,255,.75)}
+.jp-ht h1{font:800 30px/1.02 var(--display);text-transform:uppercase;margin:4px 0 8px}
+.jp-ht .jp-eff{background:rgba(0,0,0,.35);color:#FFFFFF}
+.jp-terms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jp-terms>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.jp-terms b{display:block;font:800 28px/1.05 var(--display);margin-top:3px}
+.jp-terms .on b{color:var(--q1)}
+.jp-terms small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:4px}
+.jp-let{border-top:4px solid var(--tc)}
+.jp-from{display:flex;flex-direction:column;gap:1px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.jp-from b{font:800 20px var(--display);text-transform:uppercase}.jp-from small{color:var(--muted);font-size:13px}
+.jp-open{font-size:17px;font-style:italic;line-height:1.45;margin:14px 0 4px;color:var(--ink)}
+.jp-rs{list-style:none;counter-reset:jr;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.jp-rs li{counter-increment:jr;display:grid;grid-template-columns:28px 1fr;column-gap:10px;row-gap:2px}
+.jp-rs li::before{content:counter(jr);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--display);background:var(--tp);color:var(--tk)}
+.jp-rs b{font:800 16px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;padding-top:4px}
+.jp-rs span{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.jp-close{margin:16px 0 0;font-size:15px;line-height:1.45}
+.jp-sig{font:italic 600 22px var(--display);margin-top:6px;opacity:.9}
+.jp-facts .bc-facts{margin-top:0}
+.jp-note{font-size:13px;margin:12px 0 0}
+.jp-go{margin-top:0}.jp-go .btn{flex:1}
+.jp-go .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:380px){.jo-tm>span{padding:6px 8px}.jo-tm b{font-size:18px}.jo-cf .jp-eff{display:none}.jo-nm b{font-size:17px}.jp-ht h1{font-size:25px}.jp-lg{width:68px;height:68px}}
 /* ---------- out of work: the beach ---------- */
 .gmc-bar{display:block;width:66px;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:0 0 5px}
 .gmc-r .eyebrow{white-space:normal;width:66px;text-align:center;line-height:1.2;margin:0}
@@ -5354,11 +5420,18 @@ function gmCarousel(){
   let fired=0;cand.forEach(({t,g,s})=>{const ten=Math.max(1,G.year-g.y0);if(fired>=7)return;
     if(R()<fireProb(s,ten)){fired++;g.firedY=G.year;g.lastTid=t.id;g.tid=null;g.idle=0;vac.push({t,why:'fired',old:g,ten,rec:`${t.w}–${t.l}`});}});
   /* your own owner makes the same call, by the same rule */
-  {const ug=userGM();if(ug&&G.user>=0&&ug.tid===G.user){const t=T(G.user),ten=Math.max(1,G.year-ug.y0),sc=gmSecurity(ug);
-    if(R()<fireProb(sc,ten)){const rc=gmRecord(ug,t.id);ug.firedY=G.year;ug.lastTid=t.id;ug.tid=null;ug.idle=0;vac.push({t,why:'fired',old:ug,ten,rec:`${t.w}–${t.l}`});
+  let expU=null;
+  {const ug=userGM();if(ug&&G.user>=0&&ug.tid===G.user){const t=T(G.user),ten=Math.max(1,G.year-ug.y0),sc=gmSecurity(ug),c=userCtr();
+    if(c&&G.year>ctrEnd(c))expU={ug,t,ten};   /* the contract is up: the owner's verdict comes as an offer, or none, on Job offers */
+    else if(c&&G.year<c.s+c.gy){}   /* a guaranteed season was just played: nobody can let you go */
+    else if(R()<fireProb(sc,ten)){const rc=gmRecord(ug,t.id);ug.firedY=G.year;ug.lastTid=t.id;ug.tid=null;ug.idle=0;vac.push({t,why:'fired',old:ug,ten,rec:`${t.w}–${t.l}`});
       G.away={y0:G.year,from:t.id,rec:`${t.w}–${t.l}`,ten,tot:`${rc.w}–${rc.l}`,po:rc.po,gb:rc.gb,stage:'fired',calls:[],i:0,offers:[],hold:[],vac:{},fresh:1,cap0:capNow()};G.user=-1;}}}
   /* a GM out of work hears from the teams that want him before they look elsewhere; those jobs stay open until he answers */
   const held=awayCalls(vac);
+  if(expU){const jh=jobsBuild(vac);
+    if(jh)jh.forEach(id=>held.add(id));
+    else{const {ug,t,ten}=expU,rc=gmRecord(ug,t.id);ug.firedY=G.year;ug.lastTid=t.id;ug.tid=null;ug.idle=0;vac.push({t,why:'exp',old:ug,ten,rec:`${t.w}–${t.l}`});   /* nobody wants you, your own owner included */
+      G.away={y0:G.year,from:t.id,rec:`${t.w}–${t.l}`,ten,tot:`${rc.w}–${rc.l}`,po:rc.po,gb:rc.gb,stage:'fired',why:'exp',calls:[],i:0,offers:[],hold:[],vac:{},cap0:capNow()};G.user=-1;}}
   if(!vac.length)return;
   /* the pool: unemployed GMs plus a fresh crop of rising executives; fired GMs can land elsewhere, never back where they were fired,
      and almost never in the same offseason they were let go (only the most respected get a call that fast) */
@@ -5387,14 +5460,14 @@ function awayCalls(vac){const held=new Set(),A=G.away,g=userGM();if(!A||!g||G.us
   if(!(A.fresh&&!(rz>=88||(rz>=80&&gmRecord(g).gb>0)))){   /* just fired: only a champion or a truly exceptional record gets a call the same offseason */shuffle(vac.slice()).forEach(v=>{if(v.t.id===g.lastTid||v.t.id===A.from||v.old===g||real.length>=4)return;
     let p=Math.max(clamp((rz-28)/55,0,.9),Math.min(.3,.05+.04*idle));   /* time heals: the longer you wait, the likelier someone takes a chance */
     if((sm[v.t.id]??.5)>.6)p*=clamp((rz-35)/40,0,1);   /* the best jobs go to the best resumes */
-    if(R()<p){real.push(v.t.id);A.vac[v.t.id]={why:v.why,old:v.old?v.old.id:null,ten:v.ten||0,rec:v.rec||''};}});}
+    if(R()<p){real.push(v.t.id);A.vac[v.t.id]={why:v.why,old:v.old?v.old.id:null,ten:v.ten||0,rec:v.rec||''};(A.terms=A.terms||{})[v.t.id]=jobTerms(rz,v.t.id,'open',seeded(v.t.id*53+G.year));}});}
   A.fresh=0;A.rz=rz;
   const ns=wpick([0,1,2],[.3,.45,.25]),sp=shuffle(SPAM.map((_,i)=>i)).slice(0,ns);
   A.calls=shuffle([...real.map(tid=>({k:'team',tid})),...sp.map(i=>({k:'spam',i}))]);A.i=0;A.offers=[];A.hold=real.slice();A.cur=null;
   real.forEach(id=>held.add(id));return held;}
 /* a job you passed on (or never heard out) goes to someone else, and that team gets on with its offseason */
-function awayRelease(tid){const A=G.away;if(A){A.hold=(A.hold||[]).filter(x=>x!==tid);A.offers=(A.offers||[]).filter(x=>x!==tid);}
-  if(!gmOf(tid)){const t=T(tid),v=(A&&A.vac&&A.vac[tid])||{};
+function awayRelease(tid,vi){const A=G.away;if(A){A.hold=(A.hold||[]).filter(x=>x!==tid);A.offers=(A.offers||[]).filter(x=>x!==tid);}
+  if(!gmOf(tid)){const t=T(tid),v=vi||(A&&A.vac&&A.vac[tid])||{};
     let pool=G.gms.filter(g=>!g.ret&&g.tid==null&&!g.user&&g.lastTid!==tid&&!(g.firedY===G.year&&g.ovr<82));
     if(!pool.length){const g=mkGM(clamp(66+gauss()*GMX.fsd,GMX.flo,GMX.fhi),ri(34,47));G.gms.push(g);pool=[g];}
     const g=pool.sort((a,b)=>b.ovr-a.ovr)[Math.min(pool.length-1,Math.floor(R()*3))];g.tid=tid;g.y0=G.year;g.idle=0;delete g.firedY;delete g.rookie;gmSync(t);
@@ -5403,15 +5476,161 @@ function awayRelease(tid){const A=G.away;if(A){A.hold=(A.hold||[]).filter(x=>x!=
 function awayTake(tid){const A=G.away,g=userGM();if(!A||!g||!(A.hold||[]).includes(tid)||gmOf(tid))return false;
   A.hold.filter(x=>x!==tid).forEach(awayRelease);
   const back=G.year>A.y0?{y0:A.y0,y1:G.year-1,from:A.from,cap0:A.cap0||null,old:(A.vac&&A.vac[tid]||{}).old??null,why:(A.vac&&A.vac[tid]||{}).why||''}:null;
-  g.tid=tid;g.y0=G.year;g.idle=0;delete g.firedY;gmSync(T(tid));G.user=tid;G.away=null;if(back)G.back=back;else delete G.back;
-  /* a clean desk: nothing from the old job follows you */
+  const tm=(A.terms&&A.terms[tid])||jobTerms(A.rz??gmResume(g),tid,'open',seeded(tid*53+G.year));
+  g.tid=tid;g.y0=G.year;g.idle=0;delete g.firedY;g.ctr={s:G.year,yrs:tm.yrs,gy:tm.gy};gmSync(T(tid));G.user=tid;G.away=null;if(back)G.back=back;else delete G.back;
+  userDesk(tid);return true;}
+/* a clean desk: nothing from the old job follows you */
+function userDesk(tid){
   Object.assign(UI,{trade:{tid:null,mine:[],theirs:[]},sheet:null,sheetStack:[],tab:'home',offMemo:[],offCache:{},live:null,cfm:null,homeTab:null});
   G.block=[];G.offers=[];G.rift=[];G.relEv=[];G.news=[];G.lastGame=null;G.draftRecap=null;
   G.players.forEach(p=>{delete p.moS;delete p.moP;delete p.moH;delete p.spurn;});
   {const sm=strengthMap();roster(tid).filter(p=>p.yrs<=0).forEach(p=>{negInit(p,tid,sm);if(moraleEnd(p)<=MOR_BAD){p.neg.leave=true;p.neg.walk=true;}});}
   addNews(`Hired as general manager of the ${T(tid).city} ${T(tid).name}.`);
-  {const n=roster(tid).filter(p=>p.yrs<=0).length;addNews(n?`${n} contracts are up. Decide who to re-sign.`:'No contracts expired this offseason.');}
-  return true;}
+  {const n=roster(tid).filter(p=>p.yrs<=0).length;addNews(n?`${n} contracts are up. Decide who to re-sign.`:'No contracts expired this offseason.');}}
+/* ===================== your contract and the job market =====================
+   Every job comes with a contract: a number of seasons, the first few of them guaranteed. While a guaranteed season is being played no owner
+   can let you go; once the last guaranteed season ends you are judged like anyone else. The team that hires you at the start of a league gives
+   five seasons, none guaranteed. When a contract runs out (and you were not let go first), the offseason opens on Job offers: your own team,
+   if it still wants you, and every team that wants you make their case, and you choose where to go. How many teams call, how hard they sell
+   and what they offer all follow from how the league rates your work (gmResume). */
+const ctrEnd=c=>c.s+c.yrs-1;
+const ctrNow=()=>G.phase==='done'?G.year+1:G.year;   /* the next season still to be played (the current one, once it has started) */
+const ctrLeft=c=>Math.max(0,ctrEnd(c)-ctrNow()+1);
+const ctrGLeft=c=>Math.max(0,Math.min(ctrEnd(c)+1,c.s+c.gy)-ctrNow());
+function userCtr(){const g=userGM();if(!g||G.user==null||G.user<0||g.tid!==G.user)return null;if(!g.ctr)g.ctr={s:G.phase==='done'?G.year+1:G.year,yrs:5,gy:0};return g.ctr;}
+const ctrLine=c=>`${c.yrs}-year contract · ${c.gy?`${c.gy} guaranteed`:'no years guaranteed'}`;
+/* how the league rates you as a candidate, 0..4 */
+const jobTier=rz=>rz>=84?4:rz>=70?3:rz>=55?2:rz>=40?1:0;
+const JOB_TIER=[['Long shot','q6'],['Question marks','q5'],['Solid candidate','q3'],['Respected','q2'],['In demand','q1']];
+/* what a team offers: length and guarantees grow with your standing; a weak roster has to buy patience to sell a rebuild, and an owner
+   asking you to replace his own GM pays for it in guarantees */
+function jobTerms(rz,tid,kind,r){const tr=jobTier(rz),need=1-((strengthMap()[tid])??.5);
+  const Y=[[2,3],[3,4],[4,5],[5,6],[6,8]][tr],Gy=[[0,0],[0,1],[0,1],[1,3],[2,4]][tr];
+  let yrs=Y[0]+Math.floor(r()*(Y[1]-Y[0]+1)),gy=Gy[0]+Math.floor(r()*(Gy[1]-Gy[0]+1));
+  if(need>.62&&tr>=2){yrs++;gy++;}else if(need<.3&&tr<=2)gy=Math.max(0,gy-1);   /* contenders can sell the roster instead */
+  if(kind==='poach')gy++;
+  yrs=clamp(yrs,2,10);gy=clamp(gy,0,yrs-(tr>=4?0:1));return {yrs,gy};}
+/* your own owner's offer, from the same job security that decides firings: secure GMs get more than the market, a warm seat gets a short
+   prove-it deal, and an owner who would have fired you does not offer at all */
+function jobStayTerms(g,rz,r){const sec=gmSecurity(g)??50,ten=Math.max(1,G.year-g.y0);
+  if(sec<34||R()<fireProb(sec,ten)*.9)return null;
+  const tr=jobTier(rz);let yrs,gy;
+  if(sec>=75){yrs=[3,3,4,5,6][tr]+Math.floor(r()*2);gy=[0,1,1,2,3][tr]+Math.floor(r()*2);}
+  else if(sec>=52){yrs=[2,3,4,4,5][tr]+Math.floor(r()*2);gy=[0,0,1,1,2][tr];}
+  else{yrs=2+Math.floor(r()*2);gy=0;}
+  yrs=clamp(yrs,2,10);gy=clamp(gy,0,yrs-1);return {yrs,gy,sec};}
+/* an owner, named the same way every time for his team */
+function teamOwner(tid){const r=seeded(tid*7717+29),F=Array.isArray(FIRST)?FIRST:String(FIRST).split(' '),L=Array.isArray(LAST)?LAST:String(LAST).split(' ');
+  return {f:F[Math.floor(r()*F.length)],l:L[Math.floor(r()*L.length)],ti:pickS(r,['Owner','Principal owner','Owner and chairman','Owner and CEO'])};}
+/* who calls when your contract is up. vac: the jobs open this offseason (fired and retired GMs). Returns the open jobs held for you, or null when
+   nobody, your own team included, wants you */
+function jobsBuild(vac){const g=userGM();if(!g)return null;const from=G.user,rz=gmResume(g),tr=jobTier(rz),sm=strengthMap(),r=seeded(g.id*131+G.year*17);
+  const want=[[0,1],[1,2],[2,3],[3,4],[4,6]][tr],n=want[0]+Math.floor(R()*(want[1]-want[0]+1));
+  const pInt=tid=>clamp((rz-22)/50,.12,.95)*((sm[tid]??.5)>.6?clamp((rz-48)/32,.05,1):1);   /* the best rosters only call the best resumes */
+  const offers=[],stay=jobStayTerms(g,rz,r);
+  if(stay)offers.push({tid:from,kind:'stay',yrs:stay.yrs,gy:stay.gy});
+  const open=shuffle(vac.filter(v=>v.t.id!==from&&v.old!==g)),taken=new Set([from]);
+  for(const v of open){if(offers.filter(o=>o.kind!=='stay').length>=n)break;if(R()<pInt(v.t.id)){taken.add(v.t.id);
+    offers.push({tid:v.t.id,kind:'open',...jobTerms(rz,v.t.id,'open',r),vac:{why:v.why,old:v.old?v.old.id:null,ten:v.ten||0,rec:v.rec||''}});}}
+  /* owners on the verge of a change will make it for the right candidate: the better you are, the more secure a GM they will move on from */
+  const lim=[26,32,42,54,62][tr],vs=new Set(vac.map(v=>v.t.id));
+  const hot=G.teams.filter(t=>!taken.has(t.id)&&!vs.has(t.id)&&gmOf(t.id)&&!gmOf(t.id).user).map(t=>({t,gm:gmOf(t.id),s:gmSecurity(gmOf(t.id))})).filter(x=>x.s!=null&&x.s<lim).sort((a,b)=>a.s-b.s);
+  for(const x of hot){if(offers.filter(o=>o.kind!=='stay').length>=n)break;if(R()<pInt(x.t.id)*.85)offers.push({tid:x.t.id,kind:'poach',gm:x.gm.id,...jobTerms(rz,x.t.id,'poach',r)});}
+  if(!offers.length)return null;
+  G.jobs={y:G.year,from,rz,tr,offers,stayNo:stay?null:1,ten:Math.max(1,G.year-g.y0),nv:vac.length,nh:hot.length};   /* the letters are written once the offseason has settled (jobsWrite) */return new Set(offers.filter(o=>o.kind==='open').map(o=>o.tid));}
+/* the letters, written after contracts have rolled over and the other teams have re-signed, so every number in them is the real one */
+function jobsWrite(){const J=G.jobs,g=userGM();if(!J||!g||J.y!==G.year)return;J.offers.forEach(o=>{if(o.reasons)return;try{Object.assign(o,jobPitch(o,J,g));}catch(e){console.error(e);o.reasons=[];o.open='';o.close='';o.eff=0;}});
+  J.offers.sort((a,b)=>(b.kind==='stay')-(a.kind==='stay')||b.eff-a.eff||b.gy-a.gy||b.yrs-a.yrs);}
+const jobHeld=tid=>!!(G.jobs&&G.jobs.offers.some(o=>o.kind==='open'&&o.tid===tid));
+/* how hard a team is selling: your standing, how badly they need you, and whether they are firing someone to make room */
+function jobEffort(o,J){const need=1-((strengthMap()[o.tid])??.5);return clamp(J.tr+(need>.6?1:0)+(o.kind==='poach'?1:0)+(o.kind==='stay'&&o.gy>=2?1:0)-(o.kind==='stay'&&!o.gy&&o.yrs<=3?1:0),0,5);}
+const JOB_EFF=['Taking a flyer','Kicking the tires','Interested','Serious interest','Full-court press','All in'];
+/* ---- the pitch: a letter from the owner, built from what is actually true about the team and about you ---- */
+function jobPitch(o,J,g){
+  const tid=o.tid,t=T(tid),r=seeded(tid*977+G.year*13+g.id),N=G.teams.length,stay=o.kind==='stay',poach=o.kind==='poach',tr=J.tr;
+  const ovr=x=>teamRatings(x).ovr,rk=1+G.teams.filter(x=>ovr(x.id)>ovr(tid)).length,ros=roster(tid);
+  const mid=p=>{try{return scout(p).mid;}catch(e){return p.pot||p.ovr;}};
+  const qb=ros.filter(p=>p.pos==='QB').sort((a,b)=>b.ovr-a.ovr)[0];
+  const young=ros.filter(p=>p.age<=25&&p.pos!=='K'&&p.pos!=='P'&&(p.ovr>=74||mid(p)>=80)).sort((a,b)=>(b.ovr+mid(b))-(a.ovr+mid(a)));
+  const stars=ros.filter(p=>p.ovr>=86&&p.pos!=='K'&&p.pos!=='P').sort((a,b)=>b.ovr-a.ovr);
+  const room=capRoom(tid),roomRk=1+G.teams.filter(x=>capRoom(x.id)>room).length,ex=ros.filter(p=>p.yrs<=0).length;
+  const ord=draftOrd(),firsts=(G.picks||[]).filter(p=>p.y===G.year&&p.rd===1&&p.own===tid).map(p=>ord.indexOf(p.orig)+1).filter(x=>x>0).sort((a,b)=>a-b);
+  const nextF=(G.picks||[]).filter(p=>p.y===G.year+1&&p.rd===1&&p.own===tid).length;
+  const L=G.lot&&G.lot.y===G.year?G.lot:null,jump=L&&firsts[0]&&L.pre.indexOf(L.ord[firsts[0]-1])>=0?L.pre.indexOf(L.ord[firsts[0]-1])+1-firsts[0]:0;
+  const div=G.teams.filter(x=>x.conf===t.conf&&x.div===t.div&&x.id!==tid),divAvg=div.reduce((a,x)=>a+ovr(x.id),0)/Math.max(1,div.length);
+  const lgAvg=G.teams.reduce((a,x)=>a+ovr(x.id),0)/N,weakDiv=div.length&&divAvg<=lgAvg-1.5;
+  const titles=wxTitles(tid),lastT=(G.history||[]).filter(h=>h.champ===tid).map(h=>h.year).pop(),hist=t.hist||[],lastPO=hist.filter(h=>h.seed>0).map(h=>h.y).pop();
+  const lg=lgAge(),rec=`${t.w}–${t.l}`,wp=pct(t),prev=hist[hist.length-2];
+  const cr=gmRecord(g),oldT=T(J.from),oc=gmRecord(g,J.from),yrs=g.yrs.slice(),pn=p=>`${p.pos} ${fname(p)}`;
+  const best=yrs.map(y=>({y,d:y.w/Math.max(1,y.w+y.l)-(y.ex??.5)})).sort((a,b)=>b.d-a.d)[0];
+  const mine=stay?ros.filter(p=>p.org&&p.org.t==='d'&&p.org.tid===tid&&p.org.y>=g.y0):[];
+  const R0=[];const add=(s,h,x)=>{if(h&&x)R0.push({s:s+r()*6,h,t:x});};
+  /* --- the team --- */
+  if(rk<=6)add(70,pickS(r,['A roster built to win now','Ready to contend on day one','The talent is already here']),`We finished the year with the ${['','best','second-best','third-best','fourth-best','fifth-best','sixth-best'][rk]} roster in the league by overall rating (${Math.round(ovr(tid))}). ${pickS(r,['You would not be rebuilding. You would be finishing the job.','The pieces are in place; we need the person to put them over the top.','Nobody has to sell you on a five-year plan.'])}`);
+  else if(rk<=12)add(48,'More talent than the record shows',`Our roster ranks ${ordn(rk)} of ${N} in overall rating, ${wp<.5?`better than a ${rec} season suggests`:'and still climbing'}. ${pickS(r,['It is closer than people think.','A couple of right moves and this team is in the playoffs.'])}`);
+  if(qb&&qb.ovr>=80&&qb.age<=31)add(64,`The quarterback is already here`,`${fname(qb)} is ${qb.age} and rated ${qb.ovr}. ${pickS(r,['Most teams spend a decade looking for that. You would start with one.','The hardest position in the sport is solved.','You would never have to wonder who is under center.'])}`);
+  else if((!qb||qb.ovr<72)&&firsts[0]&&firsts[0]<=6)add(60,'Pick your quarterback',`We have no long-term answer at quarterback, and we pick No. ${firsts[0]}. ${pickS(r,['You would choose the face of this franchise yourself.','The next great one could be your call, and yours alone.'])}`);
+  if(young.length>=3)add(58,pickS(r,['A young core on the way up','Youth on the rise','The future is already on the roster']),`${andList(young.slice(0,3).map(p=>`${pn(p)} (${p.age})`))} are all 25 or younger. ${pickS(r,['They get better every year, and so will this team.','The best years of this roster are ahead of it.','Their next contracts would be yours to write.'])}`);
+  else if(young.length===2)add(40,'Two cornerstones in place',`${andList(young.map(p=>`${pn(p)} (${p.age})`))} ${pickS(r,['are the kind of young players you build around.','give you a head start most rebuilds never get.'])}`);
+  if(stars.length&&!(qb&&stars[0]===qb&&qb.ovr>=80&&qb.age<=31))add(52,`Build around ${fname(stars[0])}`,`${pn(stars[0])} is rated ${stars[0].ovr}${stars.length>1?`, and ${pn(stars[1])} is ${stars[1].ovr}`:''}. ${pickS(r,['There are not many players like that in this league.','You would start with a star most GMs only dream of.'])}`);
+  if(firsts.length){const f=firsts[0];if(f<=5)add(66,`The No. ${f} pick is yours`,`${jump>=2?`The lottery jumped us from No. ${f+jump} to No. ${f}. `:''}${f===1?'You would make the first pick in the draft.':`You would be on the clock in the top five.`} ${firsts.length>1?`We also own No. ${firsts[1]}. `:''}${pickS(r,['A franchise player could walk in the door this spring.','That is where this turns around.'])}`);
+    else if(firsts.length>1)add(54,'Extra first-round picks',`We hold ${nWord(firsts.length)} first-rounders this spring (Nos. ${firsts.join(' and ')})${nextF>1?` and ${nWord(nextF)} more next year`:''}. ${pickS(r,['That is ammunition: draft, or trade up for whoever you want.','Capital to build it your way.'])}`);
+    else if(f<=10)add(36,`A top-ten pick`,`We pick No. ${f}. ${pickS(r,['A real starter comes in on day one.','Your first big decision would come early.'])}`);}
+  else if(nextF>=2)add(44,'Picks in the bank',`We own ${nWord(nextF)} first-round picks next year. ${pickS(r,['The future is already stocked.','Room to move when you see the right deal.'])}`);
+  if(roomRk<=6&&room>8)add(56,pickS(r,roomRk===1?['The biggest checkbook in the league','Money to spend']:['Money to spend','Cap space to burn']),`${money(room)} in cap room, ${roomRk===1?'the most in the league':`${ordn(roomRk)} in the league`}. ${pickS(r,[...(roomRk===1?['Free agency opens with you holding the biggest checkbook.']:[]),'Anyone you want on the market, you can afford.','You would not inherit somebody else\'s bad contracts.'])}`);
+  if(ex>=12&&wp<.5)add(34,'A clean slate',`${ex} contracts expire right now. ${pickS(r,['You would decide who stays and who goes, from the start.','This roster would be yours, not your predecessor\'s.'])}`);
+  if(weakDiv)add(38,'A division you can win',`Our division rivals average a ${Math.round(divAvg)} rating, one of the weaker groups in the league. ${pickS(r,['Six games a year against teams you can beat.','The road to a home playoff game runs through here.'])}`);
+  if(titles)add(30+titles*6,titles>1?`${nWord(titles)[0].toUpperCase()+nWord(titles).slice(1)} championships`:'A championship franchise',`${titles>1?`We have won ${nWord(titles)} ${CUP} titles`:`We won the ${CUP}`}${lastT?`, the last in ${lastT}`:''}. ${pickS(r,['This city knows what winning looks like and expects it.','The standard here is a parade.'])}`);
+  else if(lastPO&&G.year-lastPO>=4)add(32,'Be the one who ends the drought',`We have not made the playoffs since ${lastPO}. ${pickS(r,['The GM who changes that becomes a legend here.','Win here and they will name a street after you.'])}`);
+  else if(!lastPO&&lg>=4)add(32,'Make history',`This franchise has never been to the playoffs. ${pickS(r,['Be the first, and you will never pay for a meal in this town again.','The first one is the one they remember.'])}`);
+  if(prev&&hist.length&&wp-prev.w/Math.max(1,prev.w+prev.l)>=.15)add(34,'Momentum',`We went from ${prev.w}–${prev.l} to ${rec}. ${pickS(r,['Something is building here.','The arrow is pointing up.'])}`);
+  if(hist.length&&hist[hist.length-1].seed>0&&!stay)add(36,'A playoff team',`We made the playoffs last year at ${rec}. ${pickS(r,['We are not asking you to start over.','You would inherit a winner.'])}`);
+  if(!stay&&oldT&&t.conf===oldT.conf&&t.div===oldT.div)add(30,'You know this division',`You spent ${plz(oc.n||1,'season')} in this division with ${oldT.city}. ${pickS(r,['Nobody knows these rivals better.','You know exactly how to beat every team in it.'])}`);
+  /* --- the deal --- */
+  if(o.gy>=2)add(40+o.gy*6,pickS(r,['Real patience','Job security, in writing','Time to build it right']),`${o.gy} guaranteed seasons. ${pickS(r,['Nobody can touch your job while you build it the right way.','Build it right, not fast. I mean that.','No owner in this league will give you more security.'])}`);
+  if(o.yrs>=7)add(34,'A long runway',`${aOf(o.yrs+'')==='an'?'An':'A'} ${o.yrs}-year deal. ${pickS(r,['This is not a tryout. It is a commitment.','I want this to be the last job you ever take.'])}`);
+  if(poach){const gm0=gmById(o.gm);if(gm0)add(62,'Prepared to make a change',`${gmName(gm0)} runs our front office today. ${pickS(r,['Say yes and that changes tomorrow.','I would make that call for you, and only for you.','I have not told anyone else this.'])}`);}
+  add(14+r()*4,pickS(r,['Full control of football operations','Your call on every roster move','No one between you and me']),pickS(r,['Draft, trades, free agency: the final word is yours.','You would report to me and nobody else.','I sign the checks. You make the decisions.']));
+  /* --- you --- */
+  if(stay){if(mine.length>=3)add(50,'You built this',`${plz(mine.length,'player')} on this roster ${mine.length===1?'is':'are'} your draft picks${mine[0]?`, led by ${pn(mine.slice().sort((a,b)=>b.ovr-a.ovr)[0])}`:''}. ${pickS(r,['Nobody else should get to finish what you started.','You should be the one to see it through.'])}`);
+    add(44,'Continuity',`${plz(oc.n||1,'season')} together${oc.po?`, ${plz(oc.po,'playoff trip')}`:''}${oc.gb?` and ${plz(oc.gb,'title')}`:''}. ${pickS(r,['The players know you and trust you.','Why start over somewhere else?','We know each other. That counts for something.'])}`);
+    if(oc.po&&!oc.gb)add(40,'Unfinished business',`We have been to the playoffs ${nWord(oc.po)} time${oc.po===1?'':'s'} together. ${pickS(r,['The trophy is the only thing left.','Let us go get the one that matters.'])}`);}
+  else{if(cr.gb)add(48+cr.gb*6,'You know how to win it all',`${cr.gb>1?`${nWord(cr.gb)[0].toUpperCase()+nWord(cr.gb).slice(1)} ${CUP} titles`:`A ${CUP} title`} on your resume. ${pickS(r,['That is exactly what we are missing.','Every owner in the league wants what you have done.'])}`);
+    else if(cr.po>=2)add(42,pickS(r,['Your track record','You win everywhere you go','Proven winner']),`${plz(cr.po,'playoff trip')} in ${plz(cr.n,'season')}. ${pickS(r,['You make teams better, and we have noticed.','That kind of consistency is rare.'])}`);
+    if(best&&best.d>=.12)add(38,'What you did in '+T(best.y.tid).city,`In ${best.y.y} you went ${best.y.w}–${best.y.l} with a roster nobody expected much from. ${pickS(r,['We want that here.','That is the season that put you on our list.'])}`);
+    if(tr<=1)add(26,'A second chance',`${pickS(r,['I know the last few years did not go the way you wanted.','People around the league have their doubts.'])} ${pickS(r,['I do not. Come prove them wrong.','I think a fresh start is what you need, and what we need.'])}`);}
+  /* the strongest selling points, as many as the team's effort allows; a contender needs fewer words than a rebuild */
+  const eff=jobEffort(o,J),k=clamp(3+Math.round(eff*.8)+(stay?0:0),3,7);
+  const reasons=R0.sort((a,b)=>b.s-a.s).slice(0,k).map(({h,t})=>({h,t}));
+  /* the opening and the sign-off */
+  const bad=wp<.4,good=wp>=.6||rk<=6;
+  const open=stay?pickS(r,eff>=3?[`I am not letting another owner have you. Here is why you should stay.`,`You have done everything I asked when I hired you. I want to keep it going.`,`Before you take a single call, hear me out.`]:[`It has been a mixed run, and I will be honest about that. But I want you back, on these terms.`,`We have work left to do together, if you want it.`])
+    :poach?pickS(r,[`I will be direct: we have a general manager. For you, I am prepared to change that.`,`This call is confidential. I want you running my team.`])
+    :tr<=1?pickS(r,[`I know how the last few years went. I also know what you are capable of.`,`Plenty of owners would not make this call. I am making it.`])
+    :bad?pickS(r,[`I will not pretend we are close. We went ${rec}, and I own that. Here is why this is still the best job on the market.`,`We were ${rec}. That is why I am calling you, and not somebody cheaper.`])
+    :good?pickS(r,[`We are closer than people think, and you are the missing piece.`,`This team is ready to win. I want the right person making the calls.`])
+    :pickS(r,[`We are stuck in the middle and I am tired of it. Here is my case.`,`I have watched your work closely. Let me tell you why you belong here.`]);
+  const close=eff>=4?pickS(r,[`Name the day and the plane is yours.`,`Whatever you need to say yes, ask.`,`I will be waiting by the phone.`]):eff>=2?pickS(r,[`I hope to hear from you soon.`,`Take your time. But not too much.`,`The offer is real. I hope you take it.`]):pickS(r,[`Think it over.`,`The offer stands until you decide.`]);
+  return {reasons,open,close,eff};}
+
+/* you sign with one of the teams on Job offers */
+function jobsSign(tid){const J=G.jobs,g=userGM();if(!J||!g)return null;const o=J.offers.find(x=>x.tid===tid);if(!o)return null;
+  G.jobs=null;J.offers.filter(x=>x.kind==='open'&&x.tid!==tid).forEach(x=>awayRelease(x.tid,x.vac));
+  g.ctr={s:G.year,yrs:o.yrs,gy:o.gy};
+  if(o.kind==='stay'){addNews(`Signed a ${o.yrs}-year extension with the ${T(tid).city} ${T(tid).name}${o.gy?` (${o.gy} guaranteed)`:''}.`);return 'stay';}
+  const from=J.from,t=T(tid);let old=null;
+  if(o.kind==='poach'){const x=gmOf(tid);if(x&&!x.user){old={id:x.id,ten:Math.max(1,G.year-x.y0),rec:`${t.w}–${t.l}`};x.firedY=G.year;x.lastTid=tid;x.tid=null;x.idle=0;}}
+  g.lastTid=from;g.tid=tid;g.y0=G.year;g.idle=0;gmSync(t);G.user=tid;
+  (G.wkEv=G.wkEv||[]).push({k:'gm',tid,why:o.kind==='poach'?'fired':(o.vac&&o.vac.why)||'ret',old:o.kind==='poach'?(old&&old.id):(o.vac&&o.vac.old),ten:o.kind==='poach'?(old&&old.ten)||0:(o.vac&&o.vac.ten)||0,rec:o.kind==='poach'?(old&&old.rec)||'':(o.vac&&o.vac.rec)||'',gid:g.id,pur:J.offers.filter(x=>x.tid!==tid&&x.kind!=='stay').slice(0,3).map(x=>x.tid).filter(x=>gmOf(x)).map(x=>({tid:x,gid:gmOf(x).id}))});
+  userDesk(tid);
+  awayRelease(from,{why:'left',old:g.id,ten:J.ten||1,rec:''});   /* your old team hires your successor and gets on with its offseason */
+  return 'move';}
+/* you turn every offer down and walk away: out of work, on the beach */
+function jobsWalk(){const J=G.jobs,g=userGM();if(!J||!g)return;G.jobs=null;J.offers.filter(x=>x.kind==='open').forEach(x=>awayRelease(x.tid,x.vac));
+  const t=T(J.from),rc=gmRecord(g,t.id),ten=Math.max(1,G.year-g.y0);
+  g.firedY=G.year;g.lastTid=t.id;g.tid=null;g.idle=0;
+  G.away={y0:G.year,from:t.id,rec:`${t.w}–${t.l}`,ten,tot:`${rc.w}–${rc.l}`,po:rc.po,gb:rc.gb,stage:'fired',why:'walk',calls:[],i:0,offers:[],hold:[],vac:{},cap0:capNow()};G.user=-1;
+  awayRelease(t.id,{why:'left',old:g.id,ten,rec:`${t.w}–${t.l}`});}
 /* a year goes by without you, a piece at a time so the screen can keep up */
 let awayT=null;
 function awayStep(){const ph=G.phase;
@@ -5459,6 +5678,7 @@ function gmStory(e){
   const pur=(e.pur||[]).map(x=>({t:T(x.tid),g:gmById(x.gid)})).filter(x=>x.g);
   const F=[];
   if(fired&&old)F.push({s:40,t:pickS(r,[`${cn(t)} fired ${gmName(old)} after ${aOf(e.rec)} ${e.rec} season${ten>1?`, ending ${aOf(nWord(ten))} ${nWord(ten)}-year run`:''}.`,`The ${oL} era is over in ${t.city}. ${cn(t)} let him go after going ${e.rec}.`,`${gmName(old)} is out after ${nWord(Math.max(1,ten))} season${ten===1?'':'s'}, the last of them ${aOf(e.rec)} ${e.rec} disappointment.`])});
+  else if(old&&(e.why==='left'||e.why==='exp'))F.push({s:40,t:e.why==='exp'?`${cn(t)} chose not to renew ${gmName(old)}'s contract after ${nWord(Math.max(1,ten))} season${ten===1?'':'s'}.`:`${gmName(old)} left when his contract ran out${old.tid!=null&&old.tid!==e.tid&&G.teams[old.tid]?`, taking the job with the ${T(old.tid).city} ${T(old.tid).name}`:''}, and ${cn(t)} moved quickly to replace him.`});
   else if(old)F.push({s:40,t:`${gmName(old)} retired after ${nWord(Math.max(1,G.year-old.y0))} seasons running the ${t.name}, which left ${cn(t)} looking for a new general manager.`});
   if(oRec&&oRec.n)F.push({s:22,t:`${oL} went ${oRec.w}–${oRec.l} in ${t.city}${oRec.po?`, with ${nWord(oRec.po)} playoff trip${oRec.po===1?'':'s'}`:', without a playoff appearance'}${oRec.gb?` and ${nWord(oRec.gb)} ${CUP} title${oRec.gb===1?'':'s'}`:''}.`});
   if(cr.n&&past.length)F.push({s:30,t:`${N} has done this before: ${cr.w}–${cr.l} over ${nWord(cr.n)} season${cr.n===1?'':'s'} with ${past.map(x=>x.city).join(' and ')}${cr.gb?`, including ${nWord(cr.gb)} ${CUP} title${cr.gb===1?'':'s'}`:cr.cf?`, with a ${CUP} appearance`:''}.`});
@@ -5483,10 +5703,10 @@ function gmRetireStory(e){const g=gmById(e.gid);if(!g)return null;const t=T(e.ti
 const gmFaceObj=g=>({id:g.id,tid:g.tid!=null?g.tid:(g.tidOld??null),pos:'GM',age:g.age,look:g.look});
 function hireUserGM(tid){ensureGMs();const t=T(tid),cur=gmOf(tid);if(cur&&!cur.user){cur.tid=null;cur.idle=0;cur.lastTid=tid;}
   G.gms.forEach(g=>{if(g.user){g.user=0;g.ret=g.ret||G.year;g.tid=null;}});
-  const g=mkGM(70,UI.gmAge||38);g.f=UI.gmF||mkPerson().f;g.l=UI.gmL||mkPerson().l;g.look=UI.gmLook?{...UI.gmLook}:null;g.user=1;g.tid=tid;g.y0=G.year;G.gms.push(g);gmSync(t);}
+  const g=mkGM(70,UI.gmAge||38);g.f=UI.gmF||mkPerson().f;g.l=UI.gmL||mkPerson().l;g.look=UI.gmLook?{...UI.gmLook}:null;g.user=1;g.tid=tid;g.y0=G.year;g.ctr={s:G.phase==='done'?G.year+1:G.year,yrs:5,gy:0};G.gms.push(g);gmSync(t);}
 function gmCard(tid){const g=gmOf(tid);if(!g)return '';const s=gmSecurity(g),ten=G.year-g.y0+1,rc=gmRecLive(g),t=T(tid);
   const vu=g.vu,vs=g.user?`${rc.n?`${rc.w}–${rc.l} career`:'First season'}`:vu&&(vu[0]+vu[1])?`${vu[0]}–${vu[1]} vs you`:'Never faced you';
-  return `<button class="card gmc" data-act="gm" data-v="${g.id}" style="--tc:${t.color}"><span class="gmc-f">${faceSVG(gmFaceObj(g))}</span><span class="gmc-b"><span class="eyebrow">General manager${g.user?' · You':''}${g.user?'':` · <i class="gmc-s ${secCls(s)}">${secLabel(s)}</i>`}</span><b>${gmName(g)}</b><small>Age ${g.age} · Year ${ten} · ${vs}</small></span><span class="gmc-r">${g.user?`<span class="gmc-bar"><i style="width:${Math.max(6,s)}%;background:var(--${secCls(s)})"></i></span><span class="eyebrow">Job security</span>`:`<b class="${ovrCls(g.ovr)}">${g.ovr}</b><small>OVR</small>`}</span></button>`;}
+  return `<button class="card gmc" data-act="gm" data-v="${g.id}" style="--tc:${t.color}"><span class="gmc-f">${faceSVG(gmFaceObj(g))}</span><span class="gmc-b"><span class="eyebrow">General manager${g.user?' · You':''}${g.user?'':` · <i class="gmc-s ${secCls(s)}">${secLabel(s)}</i>`}</span><b>${gmName(g)}</b><small>Age ${g.age} · ${(()=>{const c=g.user&&g.tid===G.user?userCtr():null;return c?`Year ${clamp((G.phase==='done'?G.year:ctrNow())-c.s+1,1,c.yrs)} of ${c.yrs}`:`Year ${ten}`;})()} · ${vs}</small></span><span class="gmc-r">${g.user?`<span class="gmc-bar"><i style="width:${Math.max(6,s)}%;background:var(--${secCls(s)})"></i></span><span class="eyebrow">Job security</span>`:`<b class="${ovrCls(g.ovr)}">${g.ovr}</b><small>OVR</small>`}</span></button>`;}
 function vsUser(gm0){if(!gm0||!G.gms)return;const opp=gm0.h===G.user?gm0.a:gm0.h,g=gmOf(opp);if(!g)return;g.vu=g.vu||[0,0];if(gm0.w===G.user)g.vu[1]++;else g.vu[0]++;}
 /* tendencies shown on a GM's profile: what he is good and bad at, and his track record */
 const GM_WORDS={dr:['Finds gems','Sound evaluator','Hit or miss','Reaches early'],tr:['Shrewd dealmaker','Fair trader','Unpredictable','Overpays for veterans'],fa:['Bargain hunter','Smart shopper','Pays market price','Overspends'],cap:['Disciplined','Responsible','Stretched thin','Reckless'],rb:['Deep and balanced','Solid depth','Thin in spots','Top-heavy']};
@@ -5506,6 +5726,8 @@ function gmSheet(s){const g=gmById(s.id);if(!g)return '';const t=g.tid!=null?T(g
   return `<div style="display:flex;gap:16px;align-items:center"><span class="fw xl">${faceSVG(gmFaceObj(g))}</span><div style="min-width:0"><div class="eyebrow" style="display:flex;align-items:center;gap:6px">${t?badge(t,'sm')+t.city+' '+t.name:g.ret?'Retired':'Available'}</div><h2 style="margin-top:4px">${gmName(g)}</h2><div class="muted" style="font-size:13px">General manager${g.user?' · You':''}${(()=>{const h=gmHofOf(g.id);return h?` · <b class="hofgold">Hall of Fame, class of ${h.y}</b>`:'';})()}</div></div></div>
     <div class="bigovr gmsh"><div><span class="eyebrow">${g.user?'Reputation':'Overall'}</span><b class="${ovrCls(g.ovr)}">${g.ovr}</b></div><div><span class="eyebrow">Age</span><b>${g.age}</b></div>${g.vu&&!g.user?`<div><span class="eyebrow">Vs you</span><b>${g.vu[0]}–${g.vu[1]}</b></div>`:''}</div>
     ${t?`<div class="gms"><div class="gms-h"><span class="eyebrow">Job security</span><b class="${secCls(sec)}">${secLabel(sec)}</b></div><div class="gms-bar"><i style="width:${Math.max(4,sec)}%;background:var(--${secCls(sec)})"></i></div></div>`:''}
+    ${(()=>{const c=g.user&&t&&g.tid===G.user?userCtr():null;if(!c)return '';const left=ctrLeft(c),gl=ctrGLeft(c),end=ctrEnd(c),gEnd=Math.min(end,c.s+c.gy-1);
+      return `<div class="gmct"><div><span class="eyebrow">Contract</span><b>${left}</b><small>${left===1?'season left':'seasons left'}${left?` · through ${end}`:''}</small></div><div class="${gl?'on':''}"><span class="eyebrow">Guaranteed</span><b>${gl}</b><small>${gl?`${gl===1?'season':'seasons'} left · safe through ${gEnd}`:'No guaranteed seasons left'}</small></div></div>`;})()}
     ${g.user?`<div class="muted" style="font-size:12.5px;line-height:1.4">Your reputation moves with your results against what the roster was expected to do. It shapes how hard other GMs bargain with you, how free agents rate your front office, and who calls if you are ever out of work.</div>`:gmTendHTML(g)}
     <div class="kv" style="margin-top:6px"><div><span>Regular season</span><b>${cr.w}–${cr.l}</b></div><div><span>Playoffs</span><b>${cr.pw}–${cr.pl}</b></div><div><span>Seasons</span><b>${cr.n}</b></div><div><span>Conf. champs</span><b>${cr.cf}</b></div><div><span>Gridiron Bowls</span><b class="${cr.gb?'hofgold':''}">${cr.gb}</b></div><div><span>Playoff apps</span><b>${cr.po}</b></div></div>
     ${rows.length?`<div><div class="eyebrow" style="margin-bottom:6px">Year by year</div><div class="tw"><table class="tbl yby"><thead><tr><th>Year</th><th class="yt">Team</th><th>W–L</th><th class="yt">Finish</th></tr></thead><tbody>${rows.map(y=>`<tr class="${y.cur?'cur':''}"><td>${y.y}</td><td class="yt">${G.teams[y.tid]?T(y.tid).abbr:'—'}</td><td>${y.w}–${y.l}</td><td class="yt">${fin(y)}</td></tr>`).join('')}</tbody></table></div></div>`:'<div class="muted">No seasons yet.</div>'}`;}
@@ -7861,9 +8083,11 @@ function startOffseason(){
     if(G.user>=0)roster(G.user).filter(p=>p.yrs>0&&p.ovr>=78&&!p.req&&umd(p)<=MOR_BAD).sort((a,b)=>umd(a)-umd(b)).slice(0,1).forEach(p=>{if(R()<.6){p.req=true;
       addNews(`${p.pos} ${fname(p)} is unhappy and has asked you for a trade.`);(G.wkEv=G.wkEv||[]).push({k:'req',pid:p.id,tid:p.tid});}});}
   {let n=0;G.teams.forEach(t=>{if(t.id===G.user||n>=2)return;const rm=capRoom(t.id);if(rm<-1&&gsk(t.id,'cap')<-.25){n++;(G.wkEv=G.wkEv||[]).push({k:'captrouble',tid:t.id,room:rm});}});}
-  G.teams.forEach(t=>{if(t.id!==G.user&&!(G.away&&(G.away.hold||[]).includes(t.id))){if(ECO.opt)aiOption(t.id);aiCapCleanup(t.id);aiResign(t.id);try{aiExtend(t.id);}catch(e){}}});   /* a team waiting on your answer leaves its expiring deals for its next GM */
-  const n=roster(G.user).filter(p=>p.yrs<=0).length;
+  G.teams.forEach(t=>{if(t.id!==G.user&&!(G.away&&(G.away.hold||[]).includes(t.id))&&!jobHeld(t.id)){if(ECO.opt)aiOption(t.id);aiCapCleanup(t.id);aiResign(t.id);try{aiExtend(t.id);}catch(e){}}});   /* a team waiting on your answer leaves its expiring deals for its next GM */
+  const n=G.user>=0?roster(G.user).filter(p=>p.yrs<=0).length:0;
   addNews(n?`${n} of your contracts expired. Decide who to re-sign.`:'No contracts expired this offseason.');
+  jobsWrite();
+  {const c=userCtr();if(c&&!G.jobs&&ctrLeft(c)===1)addNews(`This is the final season of your contract. ${c.gy&&ctrGLeft(c)?'':'Your future is on the line.'}`.trim());}
 }
 /* what a player asks to re-sign. The market ask, moved by the team's strength, his morale (your players only) and, for veterans, by how much he likes the franchise.
    The organizational discount only fills the room left under the cap on discounts (12%, 7% for a loyal player who also takes a little less), and never takes back
@@ -7903,7 +8127,7 @@ function phaseCard(f,draw){const me=T(G.user),c=me?teamPop(me):'#E2B44F',ov=docu
   const quick=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{try{draw();}finally{window.scrollTo(0,0);}},quick?60:380);
   setTimeout(()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),420);},quick?500:1900);}
-function afterResign(){if(G.phase==='resign'&&!roster(G.user).some(p=>p.yrs<=0)){startFA();UI.sheet=null;if(G.user>=0&&G.phase==='fa')UI.phaseFx={k:'fa'};}}
+function afterResign(){if(G.jobs)return;if(G.phase==='resign'&&!roster(G.user).some(p=>p.yrs<=0)){startFA();UI.sheet=null;if(G.user>=0&&G.phase==='fa')UI.phaseFx={k:'fa'};}}
 /* the talks are settled: the sheet stays up long enough to show the result beside his name, then closes itself */
 let negT=null;
 function negDone(S,ok,fa,N){S.done={ok,fa,N};S.msg='';clearTimeout(negT);
@@ -9197,6 +9421,7 @@ function renderInner2(){
   applyTeamTheme();
   if(G.user==null||UI.menu){if(UI.sheet)UI.sheet=null;renderSheet();renderStart();return;}
   if(G.user<0){renderAway();return;}
+  if(G.jobs){renderJobs();return;}
   if(G.back){renderBack();return;}
   $('top').hidden=false;$('tabs').hidden=false;document.body.classList.add('hastop');
   const t=T(G.user),room=capRoom(G.user);
@@ -9303,7 +9528,8 @@ function randTeam(){if(UI.spinning)return;
 function renderWelcome(){let el=$('welc');
   if(!UI.welcome||G.user==null){if(el)el.remove();return;}
   if(el)return;const t=T(G.user);el=document.createElement('div');el.id='welc';el.className='welc';el.dataset.act='welcomeClose';
-  el.innerHTML=`<div class="welc-c" style="--tc:${t.color};--tc2:${t.c2||'#FFFFFF'}"><div class="welc-lg">${logoSVG(t)}</div><div class="welc-eb">Welcome to the front office</div><div class="welc-h">You are now the general manager of the <b>${t.city} ${t.name}</b></div><div class="welc-tap">Tap anywhere to continue</div></div>`;
+  el.innerHTML=`<div class="welc-c" style="--tc:${t.color};--tc2:${t.c2||'#FFFFFF'}"><div class="welc-lg">${logoSVG(t)}</div><div class="welc-eb">${UI.welcome==='ext'?'Contract extended':'Welcome to the front office'}</div><div class="welc-h">${UI.welcome==='ext'?'You are staying with the':'You are now the general manager of the'} <b>${t.city} ${t.name}</b></div>${(()=>{const c=userCtr();if(!c)return '';const end=ctrEnd(c),gEnd=c.s+c.gy-1;
+    return `<div class="welc-ct"><div><b>${c.yrs}</b><span>${c.yrs===1?'season':'seasons'}</span></div><div class="${c.gy?'on':''}"><b>${c.gy}</b><span>guaranteed</span></div></div><div class="welc-cx">Your contract runs through the ${end} season. ${c.gy?`Your job is safe through ${gEnd}; after that, ownership can make a change.`:'No years are guaranteed: ownership can make a change after any season.'}</div>`;})()}<div class="welc-tap">Tap anywhere to continue</div></div>`;
   document.body.appendChild(el);}
 
 /* ---------- you won the Gridiron Bowl: the celebration ----------
@@ -9530,6 +9756,9 @@ function renderBack(){
     <div class="wb-go"><button class="btn primary" data-act="backDone">Meet your team</button></div></div>`;
   renderSheet();{const w=document.getElementById('welc');if(w)w.remove();}
 }
+/* the terms a team on the phone is offering, in a few words */
+function awTerms(tid){const A=G.away,g=userGM(),tm=(A&&A.terms&&A.terms[tid])||jobTerms(A&&A.rz!=null?A.rz:gmResume(g||{yrs:[],ovr:70,age:40}),tid,'open',seeded(tid*53+G.year));if(A){(A.terms=A.terms||{})[tid]=tm;}
+  return `${tm.yrs}-year offer${tm.gy?`, ${tm.gy} guaranteed`:''}`;}
 function renderAway(){
   $('top').hidden=true;$('tabs').hidden=true;document.body.classList.remove('hastop');
   const A=G.away||(G.away={y0:G.year,from:null,stage:'beach',calls:[],i:0,offers:[],hold:[],vac:{}}),g=userGM()||{id:1,f:'',l:'',age:40,yrs:[]};if(A.y0==null)A.y0=G.year;const out=G.year-A.y0;
@@ -9538,7 +9767,11 @@ function renderAway(){
     return {t,html:`<div class="bc-facts"><div><span>Last season</span><b>${t.w}–${t.l}</b></div><div><span>Team OVR</span><b>${Math.round(rt.ovr)}<small> #${rk} of ${N}</small></b></div><div><span>Cap room</span><b>${money(capRoom(id))}</b></div><div><span>Deals expiring</span><b>${ex}</b></div></div>`,v};};
   let body;
   if(A.stage==='fired'){const t=T(A.from);
-    body=`<div class="card bc-card"><div class="eyebrow">${G.year} offseason</div><h2>The ${t.name} have let you go</h2>
+    if(A.why==='exp'||A.why==='walk')body=`<div class="card bc-card"><div class="eyebrow">${G.year} offseason</div><h2>${A.why==='walk'?'You walked away':'Your contract is up'}</h2>
+      <p class="muted">${A.why==='walk'?`You turned down every offer on the table after ${nWord(Math.max(1,A.ten))} season${A.ten===1?'':'s'} in ${t.city}.`:`After ${nWord(Math.max(1,A.ten))} season${A.ten===1?'':'s'} and ${aOf(A.rec)} ${A.rec} finish, ${t.city} ownership chose not to bring you back, and no other team called.`} You went ${A.tot} there${A.gb?`, with ${nWord(A.gb)} ${CUP} title${A.gb===1?'':'s'}`:A.po?`, with ${nWord(A.po)} playoff trip${A.po===1?'':'s'}`:''}.</p>
+      <p class="muted">${A.why==='walk'?'The phone may ring again next offseason. It may not.':'Whether anyone calls next offseason is up to the league, and what it makes of your record.'}</p>
+      <div class="btns"><button class="btn primary" data-act="awayGo">Clear out my office</button></div></div>`;
+    else body=`<div class="card bc-card"><div class="eyebrow">${G.year} offseason</div><h2>The ${t.name} have let you go</h2>
       <p class="muted">After ${nWord(Math.max(1,A.ten))} season${A.ten===1?'':'s'} and ${aOf(A.rec)} ${A.rec} finish, ${t.city} ownership decided to make a change. You went ${A.tot} there${A.gb?`, with ${nWord(A.gb)} ${CUP} title${A.gb===1?'':'s'}`:A.po?`, with ${nWord(A.po)} playoff trip${A.po===1?'':'s'}`:''}.</p>
       <p class="muted">Whether another team calls is up to the league, and what it makes of your record. It may take a while.</p>
       <div class="btns"><button class="btn primary" data-act="awayGo">Clear out my office</button></div></div>`;
@@ -9549,14 +9782,14 @@ function renderAway(){
       const q=pickS(r,bad?[`We went ${t.w}–${t.l}. I need someone who has built a team before. Are you interested?`,`This roster needs work and I won’t pretend otherwise. I think you’re the one to fix it.`,`We’ve been losing for too long. I want you running my front office.`]
         :good?[`We’re close. I need the right person to finish the job, and your name keeps coming up.`,`This team can win now. I’d like you to be the one making the calls.`]
         :[`We’re stuck in the middle and I’m tired of it. Come run the ${t.name}.`,`I’ve watched what you did before. I’d like to talk about our general manager job.`,`We have an opening and you’re on a short list. How soon can you get here?`]);
-      body=`<div class="card bc-card bc-call" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Incoming call · ${t.city} ownership</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div><p class="bc-q">“${q}”</p>${html}
+      body=`<div class="card bc-card bc-call" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Incoming call · ${awTerms(t.id)}</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div><p class="bc-q">“${q}”</p>${html}
         <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button></div>
         <div class="btns"><button class="btn" data-act="awayKeep">Let me think about it</button><button class="btn" data-act="awayPass" data-v="${t.id}">No, thank you</button></div></div>`;}
   }else if(sim){const pctv=awayPct(),lab={resign:'Teams are re-signing their players',fa:'Free agency opens without you',draft:'The draft comes and goes',final:'Training camps open',regular:`Week ${Math.min(G.week+1,(G.sched||[]).length||15)} of the season`,playoffs:'The playoffs are on TV',done:'Another champion is crowned'}[G.phase]||'Time passes';
     body=`<div class="card bc-card"><div class="eyebrow">A year goes by</div><h2 id="bcLab">${lab}…</h2><div class="bc-prog"><i id="bcBar" style="width:${pctv}%"></i></div><p class="muted">You watch from the beach.</p></div>`;
   }else{
     const offers=(A.offers||[]).filter(id=>A.hold.includes(id)).map(id=>{const {t,html}=tRow(id);
-      return `<div class="card bc-card bc-off" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Offer on the table</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div>${html}
+      return `<div class="card bc-card bc-off" style="--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}"><div class="eyebrow">Offer on the table · ${awTerms(t.id)}</div><div class="bc-tm">${badge(t,'lg')}<h2>${t.city} ${t.name}</h2></div>${html}
         <div class="btns"><button class="btn" data-act="team" data-v="${t.id}">Roster</button><button class="btn primary${UI.cfm==='tk'+t.id?' cfm':''}" data-act="awayTake" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('tk'+t.id,'Take the job')}</button><button class="btn" data-act="awayPass" data-v="${t.id}">Pass</button></div></div>`;}).join('');
     const quiet=!A.calls.length?pickS(seeded(G.year*7+3),['The phone did not ring this offseason.','No calls this year. The tide comes in, the tide goes out.','Not one call. The league has moved on, for now.']):A.i>=A.calls.length?(offers?'That was the last call. The decision is yours.':'No more calls this offseason.'):'';
     const left=A.calls.length-A.i;
@@ -9576,6 +9809,42 @@ function renderAway(){
   {const w=document.querySelector('#main .bc');if(w)w.classList.toggle('bc-many',!sim&&A.stage==='beach'&&(A.offers||[]).filter(id=>A.hold.includes(id)).length>=2);}
   renderSheet();
   {const w=document.getElementById('welc');if(w)w.remove();}
+}
+
+/* ---------- Job offers: your contract is up, and teams make their case ---------- */
+function renderJobs(){
+  $('top').hidden=true;$('tabs').hidden=true;document.body.classList.remove('hastop');
+  const J=G.jobs,g=userGM();if(!J||!g){G.jobs=null;render();return;}
+  const from=T(J.from),cr=gmRecord(g),oc=gmRecord(g,J.from),[tl,tc]=JOB_TIER[J.tr],outs=J.offers.filter(o=>o.kind!=='stay'),stay=J.offers.find(o=>o.kind==='stay');
+  const tc0=t=>`--tc:${t.color};--tp:${teamPop(t)};--tk:${gvInk(teamPop(t))}`;
+  const pick1=tid=>{const ord=draftOrd(),f=(G.picks||[]).filter(p=>p.y===G.year&&p.rd===1&&p.own===tid).map(p=>ord.indexOf(p.orig)+1).filter(x=>x>0).sort((a,b)=>a-b);return f[0]||null;};
+  const rank=tid=>1+G.teams.filter(x=>teamRatings(x.id).ovr>teamRatings(tid).ovr).length;
+  const terms=o=>`<span class="jo-tm"><span><b>${o.yrs}</b>${o.yrs===1?'year':'years'}</span><span class="${o.gy?'g':'z'}"><b>${o.gy}</b>guaranteed</span></span>`;
+  const V=UI.jobView!=null?J.offers.find(o=>o.tid===UI.jobView):null;
+  let body;
+  if(V){const t=T(V.tid),own=teamOwner(V.tid),end=G.year+V.yrs-1,gEnd=G.year+V.gy-1,pk=pick1(V.tid),gm0=V.kind==='poach'?gmById(V.gm):null;
+    body=`<button class="link jp-back" data-act="jobView" data-v="">‹ All offers</button>
+    <section class="jp-hero" style="${tc0(t)}"><span class="jp-lg">${logoSVG(t)}</span><div class="jp-ht"><span class="eyebrow">${V.kind==='stay'?'Your team wants you back':V.kind==='poach'?'A confidential offer':'An offer from'}</span><h1>${t.city} ${t.name}</h1><span class="jp-eff e${V.eff}">${JOB_EFF[V.eff]}</span></div></section>
+    <div class="jp-terms"><div><span class="eyebrow">Contract</span><b>${plz(V.yrs,'season')}</b><small>${V.yrs===1?`The ${G.year} season`:`${G.year} through ${end}`}</small></div><div class="${V.gy?'on':''}"><span class="eyebrow">Guaranteed</span><b>${V.gy?plz(V.gy,'season'):'None'}</b><small>${V.gy?`No one can let you go before the end of ${gEnd}`:'Ownership can make a change after any season'}</small></div></div>
+    <article class="card jp-let" style="${tc0(t)}"><div class="jp-from"><span class="eyebrow">From the desk of</span><b>${own.f} ${own.l}</b><small>${own.ti}, ${t.city} ${t.name}</small></div>
+      <p class="jp-open">“${V.open}”</p>
+      <ol class="jp-rs">${(V.reasons||[]).map(x=>`<li><b>${x.h}</b><span>${x.t}</span></li>`).join('')}</ol>
+      <p class="jp-close">${V.close}</p><div class="jp-sig">${own.f} ${own.l}</div></article>
+    <div class="card jp-facts"><div class="bc-facts"><div><span>Last season</span><b>${t.w}–${t.l}</b></div><div><span>Team OVR</span><b>${Math.round(teamRatings(V.tid).ovr)}<small> #${rank(V.tid)} of ${G.teams.length}</small></b></div><div><span>Cap room</span><b>${money(capRoom(V.tid))}</b></div><div><span>First pick</span><b>${pk?`No. ${pk}`:'None'}</b></div></div>${gm0?`<p class="muted jp-note">${gmName(gm0)} runs the ${t.name}' front office today. Sign, and he is let go.</p>`:''}</div>
+    <div class="btns jp-go"><button class="btn" data-act="team" data-v="${t.id}">View the roster</button><button class="btn primary${UI.cfm==='js'+t.id?' cfm':''}" data-act="jobSign" data-v="${t.id}" style="--accent:${teamPop(t)};--accent-ink:${gvInk(teamPop(t))}">${cfmL('js'+t.id,V.kind==='stay'?'Sign the extension':`Sign with ${t.city}`)}</button></div>`;}
+  else{const card=o=>{const t=T(o.tid),pk=pick1(o.tid);
+      return `<button class="card jo-card" data-act="jobView" data-v="${t.id}" style="${tc0(t)}"><span class="jo-ct"><span class="jo-lg">${logoSVG(t)}</span><span class="jo-nm"><span class="eyebrow">${o.kind==='stay'?'Your current team':o.kind==='poach'?'Would replace their GM':o.vac&&o.vac.why==='ret'?'GM retired':'Open job'}</span><b>${t.city} ${t.name}</b><small>${t.w}–${t.l} last season · OVR #${rank(t.id)}${pk?` · Pick No. ${pk}`:''}</small></span></span>
+        ${o.reasons&&o.reasons.length?`<span class="jo-rd">${o.reasons.slice(0,3).map(x=>`<i>${x.h}</i>`).join('')}</span>`:''}
+        <span class="jo-cf">${terms(o)}<span class="jp-eff e${o.eff}">${JOB_EFF[o.eff]}</span><span class="jo-go">Pitch ›</span></span></button>`;};
+    const n=outs.length,N1=x=>nWord(x)[0].toUpperCase()+nWord(x).slice(1);
+    body=`<header class="jo-hd"><span class="eyebrow">${G.year} offseason</span><h1>Job offers</h1><p>Your contract with the ${from.city} ${from.name} is up. ${n?`${N1(n)} other team${n===1?' wants':'s want'} to talk.`:'No other team called.'}</p></header>
+    <section class="card jo-me"><span class="jo-fc">${faceSVG(gmFaceObj(g))}</span><div><span class="eyebrow">How the league sees you</span><b class="${tc}">${tl}</b><small>${cr.w}–${cr.l} in ${plz(cr.n,'season')} · ${plz(cr.po,'playoff trip')}${cr.gb?` · ${plz(cr.gb,'title')}`:''}</small></div></section>
+    ${stay?`<div class="jo-sec"><span class="eyebrow">Stay</span></div>${card(stay)}`:`<div class="card jo-no" style="${tc0(from)}"><span class="jo-lg">${logoSVG(from)}</span><div><span class="eyebrow">${from.city} ownership</span><b>The ${from.name} are moving on</b><small>${pickS(seeded(G.year*3+J.from),['They thanked you for your work and wished you well.','They want to go in a different direction.','The owner decided it was time for a new voice.'])}</small></div></div>`}
+    ${n?`<div class="jo-sec"><span class="eyebrow">${n===1?'One team wants you':`${N1(n)} teams want you`}</span></div>${outs.map(card).join('')}`:''}
+    <button class="btn jo-walk${UI.cfm==='jw'?' cfm':''}" data-act="jobWalk">${cfmL('jw','Turn down every offer')}</button><p class="muted jo-note">Turning everything down leaves you out of work, waiting for the phone to ring.</p>`;}
+  setHTML($('main'),`<div class="wrap jo${V?' jp':''}">${body}</div>`);
+  {const w=document.getElementById('welc');if(w)w.remove();}
+  renderSheet();renderLottery();
 }
 
 /* ---------- home ---------- */
@@ -16753,6 +17022,7 @@ function rsExit(row,dir,fin){const card=row.closest('.card');if(card)card.style.
   const nx=row.nextElementSibling;if(nx&&nx.classList.contains('rsrow')&&!row.previousElementSibling){const bc=getComputedStyle(nx).borderTopColor;nx.animate([{borderTopColor:bc},{borderTopColor:'transparent'}],{duration:330,easing:'ease-out',fill:'forwards'});}
   const slide=row.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${dir*36}%)`,opacity:0}],{duration:220,delay:110,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
   slide.onfinish=()=>{const shut=row.animate([{height:h+'px',paddingTop:pt,paddingBottom:pb,borderTopWidth:bt},{height:'0px',paddingTop:'0px',paddingBottom:'0px',borderTopWidth:'0px'}],{duration:240,easing:'cubic-bezier(.25,1,.5,1)',fill:'forwards'});shut.onfinish=fin;};}
+const JOB_ACTS=new Set(['jobView','jobSign','jobWalk','lotGo','lotSkip','lotDone','welcomeClose','gm']);
 const AWAY_ACTS=new Set(['awayGo','awayAnswer','awayHang','awayKeep','awayPass','awayTake','awayWait','team','teamTab','player','ptab','close','chip','toMenu','menuContinue','exportSave','importSave','startGo','freshYes','freshNo','gmLook','gmDone','randTeam','pickTeam']);
 /* two-tap confirm: first tap arms the button (label becomes Confirm), it disarms after 5s */
 let cfmTimer=null;
@@ -16883,7 +17153,8 @@ function act(a,v,k,el){
     return;}
   const liveWas=!!UI.live;
   if(G&&G.user===-1&&!UI.menu&&!AWAY_ACTS.has(a))return;   /* out of work: no league to look at, just the phone */
-  const id=v!=null?+v:null;if(UI.cfm&&a!=='faSubmit'&&a!=='autoDraft'&&a!=='awayTake'&&a!=='awayWait'){UI.cfm=null;clearTimeout(cfmTimer);}
+  if(G&&G.jobs&&G.user>=0&&!UI.menu&&!AWAY_ACTS.has(a)&&!JOB_ACTS.has(a))return;   /* Job offers: decide first */
+  const id=v!=null&&v!==''?+v:null;if(UI.cfm&&a!=='faSubmit'&&a!=='autoDraft'&&a!=='awayTake'&&a!=='awayWait'&&a!=='jobSign'&&a!=='jobWalk'){UI.cfm=null;clearTimeout(cfmTimer);}
   switch(a){
     case 'slotSel':slSelect(id);return;
     case 'pickTeam':if(UI.spinning)break;UI.slotWin=null;UI.slotSel=null;G.user=id;try{hireUserGM(id);}catch(e){}G.news=[];addNews(`Hired as general manager of the ${T(id).city} ${T(id).name}.`);UI.tab='home';UI.welcome=true;UI.startGo=false;break;
@@ -16894,6 +17165,9 @@ function act(a,v,k,el){
     case 'menuContinue':UI.menu=false;UI.tab='home';window.scrollTo(0,0);break;
     case 'randTeam':randTeam();return;
     case 'welcomeClose':UI.welcome=false;break;
+    case 'jobView':UI.jobView=id;UI.cfm=null;window.scrollTo(0,0);break;
+    case 'jobSign':{if(!G.jobs||!armed('js'+id))break;const k=jobsSign(id);if(!k)break;UI.jobView=null;UI.welcome=k==='stay'?'ext':true;UI.sheet=null;UI.sheetStack=[];try{ensureMock();}catch(e){console.error(e);}afterResign();UI.phaseFx=null;window.scrollTo(0,0);break;}
+    case 'jobWalk':{if(!G.jobs||!armed('jw'))break;jobsWalk();UI.jobView=null;UI.sheet=null;UI.sheetStack=[];UI.tab='home';window.scrollTo(0,0);break;}
     case 'champRaise':champBurst();return;
     case 'champClose':(G.celeb||(G.celeb={}))[G.year]=1;save();{const c=$('champ');if(c)c.remove();}window.scrollTo(0,0);break;
     case 'tab':if(v===UI.tab&&!UI.sheet){try{window.scrollTo({top:0,behavior:'smooth'});document.body.scrollTo({top:0,behavior:'smooth'});}catch(e){}return;}   /* already here: no redraw, so the story carousel keeps its place */
@@ -17075,7 +17349,8 @@ function migrateSave(){
     G.players.forEach(p=>{if(p.salary)p.salary=r2(clamp(.75+(p.salary-.75)*SAL_K,.75,capNow()*.22));if(p.ask)p.ask=askSalary(p);});
     G.teams.forEach(t=>{if(payroll(t.id)>capNow())fitCap(t.id,capNow()-2);});
     if(G.phase==='resign')G.teams.forEach(t=>roster(t.id).filter(p=>p.yrs<=0).forEach(p=>negInit(p,t.id)));}
-  const ex=expandLeague();ensurePicks();try{ensureGMs();}catch(e){}G.block=G.block||[];G.offers=G.offers||[];G.tx=G.tx||[];
+  const ex=expandLeague();ensurePicks();try{ensureGMs();}catch(e){}
+  try{if(G.jobs&&G.jobs.y!==G.year)delete G.jobs;userCtr();}catch(e){}G.block=G.block||[];G.offers=G.offers||[];G.tx=G.tx||[];
   G.players.forEach(p=>{ensureDev(p);if(!p.org)guessOrigin(p,p.tid);});if(G.draft)G.draft.pros.forEach(ensureDev);if(G.dclass&&G.dclass.pros)G.dclass.pros.forEach(ensureDev);
   return ex;
 }
