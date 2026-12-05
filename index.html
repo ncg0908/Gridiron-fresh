@@ -4097,16 +4097,18 @@ function genFA(pos,base,sd){
   const p=mkPlayer(pos||posWeighted(),(base||52)+gauss()*(sd||6),ri(23,32));
   p.tid=null;p.yrs=0;p.ask=askSalary(p);p.askY=contractYears(p);guessOrigin(p,null);G.players.push(p);return p;
 }
+const TRW={off:{QB:.40,OL:.18,WR:.17,RB:.17,TE:.08},def:{DL:.33,CB:.32,LB:.19,S:.16},st:{K:.65,P:.35},side:{off:.55,def:.38,st:.07}};
+/* one starter's share of the team overall (and so of winning): the group's weight over the number who start there */
+const posImp=pos=>{for(const k of ['off','def','st'])if(TRW[k][pos]!=null)return TRW[k][pos]*TRW.side[k]/POS[pos].start;return 0;};
 function teamRatings(tid){
   if(RC&&!RC.noT&&RC.t.has(tid))return RC.t.get(tid);
   const r=roster(tid).filter(p=>!out(p)),st1={};
   POS_ORDER.forEach(pos=>{const a=r.filter(p=>p.pos===pos).sort((x,y)=>y.ovr-x.ovr).slice(0,POS[pos].start);
     while(a.length<POS[pos].start)a.push({id:-1,f:'Practice',l:'Squad',pos,ovr:35});st1[pos]=a;});
   const o=pos=>avg(st1[pos].map(p=>p.ovr));
-  const off=o('QB')*.34+o('OL')*.22+o('WR')*.22+o('RB')*.12+o('TE')*.10;
-  const def=o('DL')*.30+o('LB')*.22+o('CB')*.28+o('S')*.20;
-  const st=o('K')*.6+o('P')*.4;
-  const res={off,def,st,ovr:off*.46+def*.44+st*.10,st1};if(RC&&!RC.noT)RC.t.set(tid,res);return res;
+  /* the weights are each position group's measured share of winning (see GD_POS): the overall is what the games reward */
+  const W=TRW,sum=k=>Object.entries(W[k]).reduce((a,[pos,w])=>a+o(pos)*w,0),off=sum('off'),def=sum('def'),st=sum('st');
+  const res={off,def,st,ovr:off*W.side.off+def*W.side.def+st*W.side.st,st1};if(RC&&!RC.noT)RC.t.set(tid,res);return res;
 }
 const starterIds=tid=>{const s=teamRatings(tid).st1;return Object.values(s).flat().map(p=>p.id).filter(id=>id>=0);};
 function fitCap(tid,target){
@@ -4673,8 +4675,14 @@ const coachAgg=tid=>{const h=Math.sin((tid+1)*12.9898+(G&&G.year||0)*78.233)*437
    since attributes are derived from the overall). Ratings are restored as soon as the game is played; nothing is saved, and every stored or
    displayed rating stays the real one. At c = .70 the engine gives about .16 of logit per OVR point (six seeds x 25 seasons): the best team beats the worst about .87 of the time
    on a gap of about 12 points, and margins, scoring and per-team score spread are unchanged from the previous engine.
-   c = 1 is the previous engine exactly. */
-const GAMEDAY={c:.70};
+   c = 1 is the previous engine exactly.
+   Since the per-position retune (GD_POS, and team OVR re-weighted to each group's measured share of winning) the OVR is a sharper
+   predictor, and c = .52 holds the same calibration: over four generated leagues a 12-point favourite wins about .885, as before. */
+const GAMEDAY={c:.52};
+/* how much each position's talent shows on game day, on top of GAMEDAY.c. Tuned by measurement (a +10 to one position
+   group's starters, thousands of paired games between average teams) so the win value of each position is football-logical:
+   the quarterback first by a distance; then the lines, the back and the receivers; the secondary; linebackers; tight end; kicker */
+let GD_POS={QB:1.9,RB:1.1,WR:1.05,TE:1.65,OL:2.3,DL:1.6,LB:1.15,CB:.9,S:.85,K:.95,P:1};
 let _gdC=null;
 function gdCentre(){const k=G.year+'|'+G.week+'|'+G.phase;if(_gdC&&_gdC.k===k)return _gdC.v;const v={};
   POS_ORDER.forEach(pos=>{let s=0,n=0;G.teams.forEach(t=>{(teamRatings(t.id).st1[pos]||[]).forEach(p=>{if(p.id>=0){s+=p.ovr;n++;}});});v[pos]=n?s/n:70;});
@@ -4683,7 +4691,7 @@ function simGame(g,playoff){
   const c=GAMEDAY.c;if(c>=1)return simGameCore(g,playoff);
   if(g.fv==null)try{fanVote(g);}catch(e){}   /* the fans' pick is made on the real ratings (it is display only and draws no random numbers) */
   const real=[teamRatings(g.h).ovr,teamRatings(g.a).ovr],C=gdCentre(),L=G.players.filter(p=>p.tid===g.h||p.tid===g.a),sv=L.map(p=>p.ovr);
-  L.forEach(p=>{const m=C[p.pos]??70;p.ovr=clamp(Math.round(m+c*(p.ovr-m)),35,99);});
+  L.forEach(p=>{const m=C[p.pos]??70;p.ovr=clamp(Math.round(m+c*(GD_POS[p.pos]??1)*(p.ovr-m)),35,99);});
   try{return simGameCore(g,playoff);}
   finally{L.forEach((p,i)=>{p.ovr=sv[i];});if(g.ovr)g.ovr=real.map(Math.round);}   /* the game record shows the real team ratings */
 }
@@ -11189,7 +11197,7 @@ function mockStory(){
   const qbs=picks.filter(x=>x.p.pos==='QB'),qb10=qbs.filter(x=>x.n<=10).length,blue=picks.filter(x=>['Icon','Generational','Franchise'].includes(lab(x.p))).length,strong=blue>=14,weak=blue<=8;
   /* the user's picks, every round */
   const myNums=(G.picks||[]).filter(p=>p.y===G.year&&p.own===me).map(p=>(p.rd-1)*NT+ord.indexOf(p.orig)+1).filter(n=>n>0).sort((a,b)=>a-b);
-  const mine=picks.find(x=>x.tid===me)||null,needs=teamNeeds(me).slice(0,4).map(x=>x.pos);
+  const mine=picks.find(x=>x.tid===me)||null,needs=winNeeds(me).slice(0,4).map(x=>x.pos);
   let proj=mine?mine.p.id:null,alts=mine?mine.alts:[],first=myNums[0]||null;
   if(!mine&&first){const left=pool.slice().sort((a,b)=>val(b)-val(a)),off=Math.max(0,first-NT-1),win=left.slice(off,off+10).map(p=>({p,v:val(p)+(needs.includes(p.pos)?5-needs.indexOf(p.pos):0)})).sort((a,b)=>b.v-a.v);
     if(win[0]){proj=win[0].p.id;alts=win.slice(1,4).map(x=>x.p.id);}}
@@ -11740,7 +11748,7 @@ function faPreviewStory(){
   const last=p=>{const h=(p.hist||[]).slice(-1)[0];return h&&G.teams.find(t=>t.abbr===h.t);};
   const byPos=POS_ORDER.filter(k=>k!=='K'&&k!=='P').map(k=>skill.find(p=>p.pos===k)).filter(Boolean);
   const cnt={};skill.slice(0,40).forEach(p=>{cnt[p.pos]=(cnt[p.pos]||0)+1;});const deep=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];
-  const needs=teamNeeds(me).slice(0,4).map(n=>n.pos),room=capRoom(me);
+  const needs=winNeeds(me).slice(0,4).map(n=>n.pos),room=capRoom(me);
   const fits=needs.map(pos=>{const c=pool.filter(p=>p.pos===pos),aff=c.find(p=>ask(p)<=room)||c[0];return aff?[pos,aff.id]:null;}).filter(Boolean);
   const bargain=skill.slice(0,60).filter(p=>p.age<=29&&!top.slice(0,5).includes(p)).map(p=>({p,v:(p.ovr-70)/Math.max(.8,ask(p))})).sort((x,y)=>y.v-x.v).slice(0,3).map(z=>z.p);
   const risk=skill.slice(0,30).filter(p=>p.age>=31).sort((x,y)=>ask(y)-ask(x)).slice(0,3),young=skill.filter(p=>p.age<=25).slice(0,3);
@@ -12056,6 +12064,21 @@ function bracketTint(t){const c2=t.c2||'#FFFFFF',base=lumi(c2)>.06?c2:t.color;re
 function bracketGame(g){
   const line=(tid,s)=>{const t=T(tid);const lose=g.played&&g.w!==tid;return `<div class="t ${lose?'lose':''}">${badge(t,'sm')}${t.city} ${t.name}${tid===G.user?' <span class="pill" style="margin-left:4px">You</span>':''}</div><div class="s ${lose?'lose':''}">${g.played?s:''}</div>`;};
   return `<button class="bkg" ${g.played?`data-act="game" data-v="${g.id}"`:''}>${isGotw(g)?`<span class="gw-tag gw-bk">${gwIc('star')}Game of the Week</span>`:''}${line(g.a,g.as)}${line(g.h,g.hs)}</button>`;
+}
+/* the user's positions of need, by what an upgrade is worth in wins: for each position, the gap between the weakest starter and a
+   good starter there (the league's top quarter of starters at that position), weighed by how much one starter there moves the team.
+   An empty starting spot or missing depth always comes first. w is the estimated extra wins over a season */
+let _NREF=null;
+function needRef(){const k=G.year+'|'+G.week+'|'+G.phase+'|'+G.players.length;if(_NREF&&_NREF.k===k)return _NREF.v;const v={};
+  POS_ORDER.forEach(pos=>{const a=[];G.teams.forEach(t=>(teamRatings(t.id).st1[pos]||[]).forEach(p=>{if(p.id>=0)a.push(p.ovr);}));a.sort((x,y)=>x-y);v[pos]=a.length?a[Math.floor(a.length*.75)]:75;});
+  _NREF={k,v};return v;}
+function winNeeds(tid){
+  const r=roster(tid),ref=needRef(),games=(G.sched&&G.sched.length)||15,res=[];
+  POS_ORDER.forEach(pos=>{const L=r.filter(p=>p.pos===pos&&!out(p)).sort((a,b)=>b.ovr-a.ovr),st=POS[pos].start;
+    const low=L.length<st?null:L[st-1].ovr,short=Math.max(0,REQ[pos]-L.length),gap=Math.max(0,ref[pos]-(low==null?40:low));
+    const aging=L.slice(0,st).filter(p=>p.age>=31||p.yrs<=1).length/st,dO=posImp(pos)*gap,w=games*.039*dO;   /* about .039 of a win per game for each point of team OVR */
+    res.push({pos,v:dO+aging*posImp(pos)*1.5+short*40+(low==null?25:0),low,short,w});});
+  return res.sort((a,b)=>b.v-a.v);
 }
 function teamNeeds(tid){
   const r=roster(tid),res=[];
@@ -12391,7 +12414,7 @@ function renderHistory(){
       <div class="tt-t">${a.titles?`<b>${a.titles}</b><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v3M8 21h8M9 17h6"/></svg>`:'<span class="muted">—</span>'}</div></button>`;}).join('')}</div>`;
 }
 function needsHTML(key){
-  return `<div class="needs"><span class="eyebrow">${key==='rosterPos'?'Positions of need':'Your biggest needs'}</span><div class="needs-r">${teamNeeds(G.user).slice(0,4).map(n=>`<button class="need ${UI[key]===n.pos?'on':''}" data-act="chip" data-k="${key}" data-v="${n.pos}"><b>${n.pos}</b><span class="${n.short?'loss':''}">${n.short?`+${n.short} needed`:n.low==null?'no starter':`lowest<br>${n.low} OVR`}</span></button>`).join('')}</div></div>`;
+  return `<div class="needs"><span class="eyebrow">${key==='rosterPos'?'Positions of need':'Your biggest needs'}</span><div class="needs-r">${winNeeds(G.user).slice(0,4).map(n=>`<button class="need ${UI[key]===n.pos?'on':''}" data-act="chip" data-k="${key}" data-v="${n.pos}"><b>${n.pos}</b><span class="${n.short?'loss':''}">${n.short?`+${n.short} needed`:n.low==null?'no starter':`${n.low} OVR<br>${n.w>=.05?`+${n.w.toFixed(1)} wins`:'set'}`}</span></button>`).join('')}</div></div>`;
 }
 const offNews=()=>(offseasonStories()||'<div class="card"><div class="empty">No major news yet this offseason.</div></div>');
 function faTabs(first){if(UI.faTab!=='news')UI.faTab=first[1];return `<div class="seg">${[first,['Offseason news','news']].map(([l,k])=>`<button class="${UI.faTab===k?'on':''}" data-act="faTab" data-v="${k}">${l}</button>`).join('')}</div>`;}
@@ -13014,7 +13037,7 @@ function tickLive(){
   if(s.ko>0&&L.koDone!==n){const was=L.ph==='ko';L.koDone=n;L.ph=null;renderLive(false);if(was&&!(s.pre>0)){L.ph='pre';schedLive(L.speed===1?700:L.speed===2?240:420);return;}}
   if(!L.ph&&s.pre>0){L.ph='pre';if(s.card||(p.type==='note'&&(p.pen||p.decl)&&p.pos!=null&&!p.kor&&!p.inj))liveCard(s.card,p);FV.idle=performance.now()+s.pre;fvKick();schedLive(s.pre);return;}
   if(L.ph!=='fly'&&s.fly>0&&!liveCalm()){L.ph='fly';const ms=liveFly(g,n,s);schedLive(ms);return;}
-  if(L.ph==='pre'&&p.type==='note'&&p.acc&&penInPlay(g,n)&&!liveCalm()){const D=L.speed===2?700:L.speed===3?1000:1350;
+  if(L.ph==='pre'&&p.type==='note'&&((p.acc&&penInPlay(g,n))||penPre(g,n))&&!liveCalm()){const D=L.speed===2?700:L.speed===3?1000:1350;
     if(fvSpotStart(g,n,D)){L.ph='spot';const c=document.querySelector('#lvMo .lv-card');if(c)c.classList.add('out');schedLive(D+(L.speed===2?120:260));return;}}
   {const mo=$('lvMo');if(mo&&mo.querySelector('.lv-card'))mo.innerHTML='';}
   L.ph=null;L.sum=null;L.idx++;if(L.idx>=P.length)L.playing=false;
@@ -13024,6 +13047,16 @@ function tickLive(){
 }
 const fldX=v=>8.33+v*.8333;   /* field yards to % across the field graphic, end zones included */
 /* a flag that was thrown during a snap: the play is acted out first, then the penalty card, then the ball is re-spotted */
+/* a foul before the snap (false start, offside...): yards from the spot the teams lined up on to the enforced spot the next
+   snap is played from (0 if there is nothing to move) */
+function penPre(g,n){const P=g.plays,p=P[n];if(!p||p.type!=='note'||!p.pen||p.decl||p.pos==null||p.kor||p.inj||isKickFoul(p)||penInPlay(g,n))return 0;
+  let k=n-1;while(k>=0&&!P[k].post)k--;if(k<0)return 0;const q=P[k].post;if(q[0]!==p.pos)return 0;return physAbs(q[0],q[1])-physAbs(p.pos,p.yl);}
+/* the next snap's line-up moved dx yards down the field (a copy: the cached script is untouched) */
+function fvShift(S,dx){const o=Object.assign(Object.create(Object.getPrototypeOf(S)),S),M=new Map();
+  o.act=S.act.map(a=>{const c={...a,k:a.k.map(q=>({...q,x:q.x+dx}))};M.set(a,c);return c;});
+  const sh=v=>Array.isArray(v)?[v[0]+dx,v[1]]:v;
+  o.ball=(S.ball||[]).map(b=>({...b,A:sh(b.A),B:sh(b.B),...(b.a?{a:M.get(b.a)||b.a}:{}),...(b.from?{from:M.get(b.from)||b.from}:{}),...(b.to?{to:M.get(b.to)||b.to}:{})}));
+  o.P0=S.P0+dx;o.fx=[];o.flag=null;return o;}
 function penInPlay(g,i){const P=g.plays,p=P[i],v=P[i-1];return !!(p&&v&&p.type==='note'&&(p.pen||p.decl)&&p.pos!=null&&!p.kor&&!p.inj&&!isKickFoul(p)&&(v.nul||(v.m&&v.m.fl)));}
 /* the penalty card: who fouled, what it was, how far, and the call: accepted (or enforced before the snap) or declined */
 function penCard(g,p){
@@ -16381,7 +16414,7 @@ function fvDraw(now){
     if(c.core){ctx.fillStyle=c.core;ctx.beginPath();ctx.arc(x,y,r*.3,0,6.283);ctx.fill();}};
   FV.ghost=FV.ghost.filter(gh=>now-gh.t0<260);
   FV.ghost.forEach(gh=>{dot(px(gh.x),py(gh.y),gh.tm,1-(now-gh.t0)/260);more=true;});
-  if(S&&sc&&sc.set){const g0=liveGame(),P0=g0?g0.plays:[],ok=j=>{const x=P0[j],v=P0[j-1];return x&&x.type==='note'&&x.pen&&x.pid!=null&&!x.kor&&!(v&&v.m&&v.m.fl)&&!(v&&v.nul);},jn=ok(L.idx)?L.idx:ok(L.idx-1)?L.idx-1:-1,pn=jn>=0?P0[jn]:null;
+  if(S&&sc&&sc.set){const g0=liveGame(),P0=g0?g0.plays:[],ok=j=>{const x=P0[j],v=P0[j-1];return x&&x.type==='note'&&x.pen&&x.pid!=null&&!x.kor&&!(v&&v.m&&v.m.fl)&&!(v&&v.nul);},jn=ok(L.idx)?L.idx:ok(L.idx-1)&&(liveCalm()||!penPre(g0,L.idx-1))?L.idx-1:-1,pn=jn>=0?P0[jn]:null;
     if(pn){const a=S.act.find(x=>{const q=fvActPl(S,x);return q&&q.id===pn.pid;});
       if(a){const q=fvAt(a.k,0),f=clamp((bt-250)/560,0,1),e=1-(1-f)*(1-f),x0=q[0]+4.5*S.dir*(a.tm===S.ot?1:-1),y0=q[1]+(q[1]<FV_FW/2?4:-4),fx=x0+(q[0]+.7-x0)*e,fy=y0+(q[1]+.8-y0)*e;
         if(bt>250){fvFlagDraw(ctx,px(fx),py(fy),r,1.1+(1-f)*7,f>=1,Math.sin(Math.PI*f)*r*3.4);if(f<1)more=true;}}}}
@@ -16618,6 +16651,7 @@ function fvSync(g,L,done,half){
       if(j<P.length){
         const pl=livePlan(g,L),ko=!onsideOf(P[j])&&pl[j].ko>0&&L.koDone!==j&&!liveCalm();
         key=g.id+':'+j+':set'+(ko?'k':'');S=fvScript(g,j,ko?1:0);
+        {const dx=!ko&&j===n+1&&!liveCalm()?penPre(g,n):0;if(dx){key+=':pre';S=fvShift(S,dx);}}   /* (a foul before the snap: they line up where they were, the flag flies, then the ball is moved) */
       }
     }
   }
