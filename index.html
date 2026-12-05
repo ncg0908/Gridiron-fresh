@@ -2013,11 +2013,6 @@ to{opacity:1;transform:none}}
 .txr .txt{font-size:14px}
 .plab{display:inline-block;font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;vertical-align:1px;background:var(--surface2);color:var(--muted)}
 .plab.generational{background:var(--q1);color:#FFFFFF}
-.plab.icon{color:#2A1B02;background:linear-gradient(105deg,#B8892B 0%,#F6DC8A 22%,#FFF6CF 34%,#E3BC62 46%,#B8892B 60%,#F3D57A 82%,#B8892B 100%);background-size:240% 100%;animation:iconshine 2.4s linear infinite;box-shadow:0 0 0 1px rgba(255,236,170,.6),0 0 10px rgba(240,200,90,.55);letter-spacing:.14em}
-@keyframes iconshine{from{background-position:120% 0}to{background-position:-120% 0}}
-@keyframes iconglow{50%{box-shadow:0 0 0 2px rgba(246,220,138,1) inset,0 0 26px rgba(240,200,90,.5),0 12px 24px -16px #000}}
-.sc-card.icon{box-shadow:0 0 0 2px rgba(240,200,90,.85) inset,0 0 14px rgba(240,200,90,.25),0 12px 24px -16px #000;animation:iconglow 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.plab.icon,.sc-card.icon{animation:none}}
 /* ---- Gridiron Bowl preview: the show around the game ---- */
 
 
@@ -2218,44 +2213,7 @@ to{opacity:1;transform:none}}
 .gbx-most{display:flex;flex-wrap:wrap;gap:8px}
 .gbx-most button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--surface);border-radius:999px;padding:4px 10px 4px 5px;color:inherit}
 .gbx-most b{font:800 16px var(--display);color:var(--gold)}
-/* ---- the Icon in the mock draft ---- */
-.icx{position:relative;overflow:hidden;border-radius:18px;margin:4px 0 16px;padding:14px 14px 12px;color:#FFF7E0;background:radial-gradient(120% 90% at 50% -10%,#4A3A12 0,#1B1508 55%,#0C0A05 100%);box-shadow:0 0 0 2px rgba(240,200,90,.85) inset,0 0 24px rgba(240,200,90,.22),0 16px 30px -18px #000;animation:iconglow 2.4s ease-in-out infinite}
-.icx-sh{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.2),transparent);transform:skewX(-18deg);animation:icxsweep 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes icxsweep{0%,35%{left:-60%}75%,100%{left:130%}}
-.icx-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.icx-top .plab{font-size:13px;padding:3px 10px}
 
-.icx-main{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;width:100%;margin-top:12px;padding:0;border:0;background:none;color:inherit;text-align:left}
-.icx-face{width:104px;height:104px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #E3BC62,0 0 20px rgba(240,200,90,.45);display:block}
-.icx-face svg{width:100%;height:100%;display:block}
-.icx-id b{display:block;font:800 30px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(180deg,#FFF3C4,#E3BC62 55%,#B8892B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;overflow-wrap:anywhere}
-.icx-id small{display:block;margin-top:5px;font-size:13px;color:#D9C48A}
-.icx-ovr{display:block;margin-top:8px;font-size:13px;color:#D9C48A}
-.icx-ovr i{font:800 24px var(--display);font-style:normal;color:#FFFFFF;margin-right:6px;font-variant-numeric:tabular-nums}
-.icx-to{position:relative;display:flex;align-items:center;gap:8px;width:100%;margin-top:14px;padding:10px 0 0;border:0;border-top:1px solid rgba(240,200,90,.35);background:none;color:inherit;text-align:left}
-.icx-to small{font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#D9C48A;margin-right:auto}
-.icx-to b{font:800 16px var(--display);letter-spacing:.03em;text-transform:uppercase}
-.icx-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
-.icx-vs>button,.icx-vs>div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:0;border-radius:12px;background:var(--surface);color:inherit;padding:10px 6px;min-width:0}
-.icx-vs b{font-weight:700;font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.icx-vs small{font-size:12px;color:var(--muted)}
-.icx-vs i{font:800 28px/1 var(--display);font-style:normal;margin-top:2px}
-.icx-vs .new{box-shadow:0 0 0 2px rgba(240,200,90,.8) inset}
-.icx-vs .new i{color:var(--gold)}
-.icx-vs em{align-self:center;font:800 22px var(--display);font-style:normal;color:var(--gold)}
-.icx-kv{margin-top:10px;grid-template-columns:1fr 1fr 1fr}
-.icx-kv b{font-size:19px;line-height:1.15}
-.icx-tl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.icx-tl div{border-radius:12px;background:var(--surface);padding:10px 8px;text-align:center}
-.icx-tl b{display:block;font:800 26px/1 var(--display);color:var(--gold)}
-.icx-tl span{display:block;margin-top:5px;font-size:11.5px;line-height:1.25;color:var(--muted)}
-.icx-pv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 8px;padding:7px 0;border-top:1px solid var(--line)}
-.icx-pv i{grid-row:1/3;font:800 15px var(--display);font-style:normal;color:var(--gold);align-self:center}
-.icx-pv b{font-weight:700;font-size:14.5px}
-.icx-pv small{color:var(--muted);font-size:12.5px}
-.seg button.iconnews{color:#F6DC8A;animation:iconnews .55s ease-in-out infinite alternate}
-@keyframes iconnews{from{color:#B8892B;text-shadow:none}to{color:#FFF3C4;text-shadow:0 0 6px rgba(246,220,138,.95),0 0 16px rgba(240,200,90,.7)}}
-@media (prefers-reduced-motion: reduce){.icx,.icx-sh,.seg button.iconnews{animation:none}}
 .plab.franchise{background:var(--q2);color:#FFFFFF}
 .plab.elite{background:var(--q3);color:#FFFFFF}
 .plab.starter{background:var(--q4);color:#1A1405}
@@ -4039,7 +3997,7 @@ const blankStats=()=>({gp:0,sa:0,att:0,cmp:0,car:0,pY:0,pT:0,pI:0,rY:0,rT:0,c:0,
 /* the salary cap grows every offseason in step with league payrolls (see capGrow) */
 const capNow=()=>G&&G.cap||CAP0;
 const SAL_K=2.0;
-function askSalary(p){const t=Math.max(0,(p.ovr-55-salDrift())/44);let s=Math.pow(t,2.2)*POS[p.pos].max*SAL_K;if(p.age>=32)s*=0.8;if(p.age>=34)s*=0.8;return r2(clamp(0.75+s,0.75,capNow()*.22));}
+function askSalary(p){const t=Math.max(0,(p.ovr-55-salDrift())/44);let s=Math.pow(t,2.2)*POS[p.pos].max*SAL_K;if(p.age>=33)s*=0.8;if(p.age>=35)s*=0.8;return r2(clamp(0.75+s,0.75,capNow()*.22));}
 /* salaries follow a player's standing in the league, not raw OVR, so the cap keeps the same buying power if ratings drift */
 const salDrift=()=>G&&G.ovrBase?clamp((G.ovrNow??G.ovrBase+2.5)-(G.ovrBase+2.5),0,14):0;
 /* Competitive-balance overhaul: prime-age players sign longer (26-and-under 4-5y, 27-29 3-4y). Measured: shorter terms fed ~1/3 of every lineup back into the market each year, which equalised teams faster than any other single cause. */
@@ -4050,40 +4008,18 @@ const PEAK_BASE={QB:29,RB:25,WR:27,TE:27,OL:28,DL:27,LB:27,CB:26,S:27,K:30,P:30}
    Development and every valuation read the same factor, so the market prices a 33-year-old quarterback and a 29-year-old back for what they will become. */
 const AGE_DN={QB:.55,K:.6,P:.6,RB:1.35};
 const posDn=p=>AGE_DN[p.pos]||1;
-/* ---- Icons ----
-   Icons arrive on a schedule (G.iconNext, the draft year of the next one): the first within the league's first 15 seasons, and each one
-   after that 10 to 20 years after the last. So no two are ever within 10 years of each other, and the wait is never longer than 20.
-   Every Icon is a quarterback. He is tagged ICON in gold, ranked first on the board, and
-   comes in at 80-85 overall. He ends his first season at 90-93, reaches 99 by about his third, holds his prime for 12-15 seasons, and lifts his team in the
-   playoffs and late in close games by playing at another level himself (see simGame); his team gets no lift of its own. AI teams keep him and price him out of any trade unless he asks out or chooses to leave, and while he
-   is still on the board the pick that would take him is priced the same way. Nothing protects him from injuries. The flag is p.gx. */
-let GEN_DN=1,ICON_PO=150,ICON_CL=165,ICON_PEAK=200,ICON_DP=.15,ICON_K=.4;   /* ICON_K: how much of that gap shows up on the field */
-const ICON_FIRST=15,ICON_MIN=10,ICON_MAX=20;
-/* make one prospect in a class the Icon: always a quarterback, one of the four best-ranked in the class */
-function iconCrown(pros){const ok=p=>!p.bust&&!p.gem&&iconOK(p)&&!p.gx,top=(f,n)=>pros.filter(p=>ok(p)&&f(p)).sort((a,b)=>a.brk-b.brk).slice(0,n);
-  const alt=top(()=>true,4),p=alt.length?pick(alt):null;
-  if(!p)return null;p.gx=1;p.pk=PEAK_BASE[p.pos]+ri(0,2);p.pot=99;p.ovr=ri(80,85);p.lo=p.ovr-2;p.hi=p.ovr+2;const was=p.brk||1;pros.forEach(x=>{if(x!==p&&x.brk<was)x.brk++;});p.brk=1;return p;}
-/* only a quarterback can be an Icon */
-const iconOK=p=>p.pos==='QB';
-/* the draft year of the next Icon. A new league draws it from its first 15 seasons. A save from before the schedule works it out from
-   the Icons it has already had: 10-20 years after the last one, or, with none yet, by season 15 (next draft if that has passed). */
-function iconPlan(){
-  if(G.iconNext!=null)return G.iconNext;
-  const y0=G.recStart||G.year,pend=G.dclass&&G.dclass.pros&&G.dclass.pros.some(p=>p.gx)?G.dclass.y:(G.draft&&G.draft.pros&&G.draft.pros.some(p=>p.gx)?G.year:null);
-  const last=Math.max(-1,...(G.icons||[]).map(x=>x.y),pend==null?-1:pend);
-  /* the next class not yet built: this year's until it exists, next year's after */
-  const built=(G.dclass&&G.dclass.y===G.year)||['draft','final','regular','playoffs','done'].includes(G.phase),nxt=built?G.year+1:G.year;
-  if(last>=0){G.iconMade=last;G.iconNext=Math.max(nxt,last+ri(ICON_MIN,ICON_MAX));}
-  else{const end=y0+ICON_FIRST-1;G.iconNext=nxt>=end?nxt:ri(Math.max(nxt,y0+1),end);}
-  return G.iconNext;}
-/* true when this year's class holds the Icon (also true if this year's class is ever built a second time) */
-const iconDue=()=>{const nx=iconPlan();return G.iconMade===G.year||G.year>=nx;};
-const genLock=p=>!!p&&!!p.gx&&p.tid!=null&&p.tid!==G.user&&!p.req;   /* once he asks out, he is priced like anyone else */
-/* his own team prices him far beyond any package: you can ask, but the cost is all but impossible to meet */
-const genTV=(p,v)=>genLock(p)?Math.max(v,1500)*25:v;
-let ICONC={k:'',p:null};
-function iconInDraft(){const inD=G.phase==='draft'&&G.draft&&G.draft.pros,k=G.year+G.phase+(inD?G.draft.idx:'')+(G.dclass?1:0);if(ICONC.k===k)return ICONC.p;
-  const L=inD?G.draft.pros:(G.dclass&&G.dclass.y===G.year&&['resign','fa','draft'].includes(G.phase)?G.dclass.pros:null);ICONC={k,p:L?L.find(p=>p.gx)||null:null};return ICONC.p;}
+/* ---- the development curve ----
+   Young players grow fast and early: each season a player still short of his peak age closes a share of the gap to his ceiling
+   (at least DEV.f, more as the peak nears), so most of a career's growth comes in its first three seasons and a player is at or near
+   his prime by his fourth or fifth. He then holds it: decline starts only DEV.plat seasons after his peak age, gently at first
+   (DEV.d0 + DEV.ds a season, growing by DEV.ds each year), so the good ones have primes of six or seven seasons.
+   Draft prospects come in closer to what they will be: the better the prospect, the more of his game is already there
+   (DEV.ent of every point above DEV.e0, at most DEV.eMax). Ceilings carry part of the raw growth, because the fast curve realizes far
+   more of a ceiling than the old slow one did: the best prospects keep nearly all of it (DEV.gkHi at a raw rating of DEV.gr1), the
+   depth of the class less (DEV.gkLo at DEV.gr0), so the league's overall talent stays where it was while the top of the draft arrives ready. Weekly development, projections and valuations all read these. */
+const DEV={f:.36,plat:2,d0:1,ds:.55,ent:.4,e0:62,eMax:6.5,gkLo:.42,gkHi:1,gr0:50,gr1:66};
+const devUp=tp=>tp>0?Math.max(1/(tp+.6),DEV.f):0;   /* share of the gap to his ceiling a player closes this season, tp seasons before his peak age */
+const devDn=tp=>{const y=-tp-DEV.plat;return y>0?Math.min(8,DEV.d0+y*DEV.ds):0;};   /* points a season lost past the plateau */
 function ensureDev(p){if(p.pk==null)p.pk=PEAK_BASE[p.pos]+ri(-1,2);if(p.age>p.pk+1&&p.pot>p.ovr)p.pot=p.ovr;}
 function mkPlayer(pos,ovr,age){
   let f=pick(FIRST),l=pick(LAST);for(let k=0;k<6&&G.players.some(q=>q.l===l&&(q.f===f||k<2));k++){f=pick(FIRST);l=pick(LAST);}
@@ -4121,8 +4057,9 @@ const teamFields=d=>({city:d[0],name:d[1],abbr:d[2],color:d[3],conf:d[4],c2:d[5]
 const mkTeam=i=>({id:i,...teamFields(TEAMS[i]),w:0,l:0,pf:0,pa:0,dead:0,hist:[],pw:0,pl:0,titles:0,finl:0});
 /* starting rosters are drawn from real players in settled leagues (two leagues after 12 simulated seasons): for each
    position and depth slot, a pool of (rating, age, room to grow) taken together, so young players are rated like young
-   players and veterans like veterans. A new league then plays like a league in its tenth year, not its first. */
-const SS_RAW="QB:1NApIDxLAsQAmQAkQApMAyOAsNApOA_NAqMAsEKoJAtJAzLA5JAmGIqKHoLAtMA3MA2LAvMA1JAqKFzGCmKCuIExKB0JEnEJjQA2OAwMDuRAwNA4KAyNAoOA_OAzIFrOAoNAlOAwNAgJD1MA2MAiNAqFHkNAqIAxLAzMAsNAxHAmKApHDuJBuIGtIEoICjEE,hOAoRAkOApMAlPAiLAcOAeOAmCHeEQiERmFArNAiNASOAcFAmNAgNAlENbHGZKArKAmJBhKAfMAgFFdJBeKEeJBhCMcEGiNAeHClIIbFBhOAlOAjOAlFHpEANRAhIDeNAeKFpJAgKAlDIbLAeFClMAkIIpNAbGBfKGjLBjLEkLAaEKjIKdHGZEE,dESoIBgHEiHElJBcEPYICbEOaDNaECeLAfDRgIFZEGZHHbGFfFPfNAZLAXENnJEgGFcFGZFFbHEbJJbEAbEAgJChLAeOAaFBWGGlEOcHAeDbWDPaEFfNAcNAcEFfFLeOAkHFZEIdCDgLEjLFgIBYFFbFN|RB:pOA6GEuOAvNAkLA0IAlNAkLAoNAmJAjHClHAnKAgKAvJA1HAiLAlLAvKAtJAjIAjJAjIAtIAhHAnIAwGEzGA1GByGDkDLnFKnGAmOAbOAoDNzOA0FKnJAjOAjMAqIAjMApEBhNAjLA5FAoHAlGFqJAlFQxJAoKA0HFkIAoHAzJApHAqHAmHAjGAoHAjFEmDM,eIAhOAcHAeIAdKAdNAiGGeHAeGBlICfNAiKAcFNfKAkFJdKAeENdGJeHAiEFZIAfHAYERhGAgCBkGBuHAjGJdFDiDAjEUUCQmGAnDAiFDfOAcNAgIDfNAbDMdMAbCFfNAdMAiMAdMApHAeKAhJAiKAlFCgIAmJAgHAgFGiGAeFCiCEfFQcEF,YLAYMAPOARNAXFRaGAaFATCTdLAdCDbKAdLAcCJYFCfIAdFAdDLeGGlFSgOAZMAQPAiOAjGDgPAbFGWLAdJAVCCXEGeHCaHAfGJdGAgJAcFUhFCcIAkEQgFAcEDcEfdHAeENdEW|WR:4JAvHMuKAoEIuPA4OAmOAkLAsIAzJByMArEArLAmMAoKAgOAkLApNAlNAuKAwLAzKArIDyKAmNAqJFwKBmLApIGrHA8JBhFOyJD4PAvJLvFOmGEpIAtOAtOAsNAzHA1KAjFAxHAmKAqMAqJBoMAmMAlFFzKAuMAyMAnLAtKAxGFlEB2HJtHKuMA2KAsIAxJA,uQAmFFrIAmLAiFJrNAlGHfNAoJAvJAoLAmNAiKAkHBhKAgMAjNAnHAkFGnJCmJFvMApMAkLAjMAmJInJAkLAlHAqKAjIAgJAlRAsHDjOAmOAhEJjNAsLApMAoDWvIEpKAePAuKAlNAlHGmFIoIHmIAjDFyKApMAlJAnJAlLArHElFFiLAqKClCLtKBrHBlJA,mGIiKAlQAlJBhKAqNAkHGdOAgOAlNAnKAjNAgHDiJAfFKgEDhJAfHFjJIhNAdKAsIIpIBkHBjFUjHAhJAkIAkGRjGAgHFeFKhKAhFPgOAiOAgNAhIAiMAnIAmPAuGAhOAeDUjOAlEPjKAlOAiIAkNAfEKhMAfHDiGEjFSkKAoMAiDKbGAkFCiIKnEHpLAlIA,gGAcOAhLAkPAeMAeLAhMAbHAcGMlIAiEWgECfNAdNAfFUfDPhFAfICfIDgFFZEWmKEpCQgEUfIAgJFWEVjIDfDVdICdENaMATCRZCPgEKdQAhDDZKAhPAmIFcRAbFDbFKfFEeLAdIAUDKeFFcCSeHCcNAbMAfLAiLAkDSlIBdLAZIAbKAfFIjFGeJClEB,dLAcEZWKAkMAZLAXKBcMAbEFdEIdNAdMAeFIXGGeNAeMAgKAfEHdIBdENYDaYDRcEWeMAWCQfGCdDKaFFXGGaIDTCMYGMfHIbMAeOAeLAjPAWFKbGNZDHQOAcMASOAcEQYFReDRbMAZNAdHLhINcDSbGGYMAUDIaJAdDSWFNeIA|TE:oOAtKAtLAmOApHBkKAmLAsMAzMAtLApLAoLAlMAdLAxLAjLAhKAtHPsKA3IAxKAmJAwIAjIAiHNuHAwIAzGDqHDqFMjGDjFQyJApPArOAnNAmIGoNAwMAeNArJGfEHnNAvHH0LAyLAzLAqLApGP0GAoKAjICsLAiKAmJAiKA0HCrHFtIAlJAxIApGFjGEjHI,lNAnPAlPAYFFnNAiLAZGBmGPkLAZEBeGJfMAiHMeGFeMAbJAkLAmFSXEFgGLiJAbIAfIBhGAiHPfFLVCBeFVcFASCQcQAlMAbEPeJDgMAiKAcGAiMAeOAbCOdMAoIAnLAgKAiKAXFNeKAWDGeKCbCXdJAXDQiHAfEChFKaDBiDb,kQAmPAgFBgNAiKAXEBeFBbIATERdMAdJBbCTdIAcFOaEUdGJbDPdCNeFDaHCaHERDOSELXGCkOAYEGUOAbOAgICZMAWFJeFOYDPYCNdFObDLWDScIAbECRETbFAfGMZEChES|OL:qIAzOA0MA6JBrOAxOAtOAuNA2NAsOAvOAzNA0OAuKAwMA0NAsIIqMArLAuMAvIMrHLfCCtJFpCC0JAsHLpHK0HMoKBqKEqFNnHL1HGsJAqNAsJB0JAuMAoLAzOAzOAuNAkOAuOApKFuGI2JAuJA6KAqFVzJAtJIpLArJAuIG8KAwKAvKApICtLAzJAxIA1FJ,oMAvIAxILyQApNAtHCnFCrFTpOAoOAmKAqNAvMAqMAqMAsFUqOAnNAhNAuJCsJApMAdFAsLAjNApMApLAnGHnLAmJBmIAqEAmFRvJAqHApIDrOA0IBuNAmLAkLApJHuGQkJCrJAoJGrJAyLAmMAtMAmMAuIAoIAnENnIAsMAuLAlGFuKAoKAtKAvMAuIJzJA,gPAuRAsKBnKDpNArMAjKAnOAkPAhMAkHBmMAqLAmMAiJAkMAkMAmFOhJDsLApKCiNAdEBqMAjKBlNAoGPmHImFIkLAlHAmEFeGJtMAoHDkHEmLAkOApLAjJAiOAlKAoNAjNAnMAmNAmNAsOAlMApHAmCHuFHiFFmDBjGBsMAsJDjMAtMAoGOlLAkIBoLAtGK,fPAuOAkJBmKCjMApNAiNAnOAkOAgHHhIBiKCpKAkOAhEGiDAkEClLAfEHsLAlNAgIDXEMpJGhIAlLAjLAjHAjLAkIGgJAjICaOAqPAnOAkGIlHJiJAlHPjJAiEYlJAjGGiDOhIAiLAiICqGBjJAkNAkJAsJAhOAjNAjGFsKAoNAhEAqLAmLDdJBkGAnKBrGO,fDRpPAfPAlGBhKBiGEgLAmEUkKAgFOgGEiHOlNAjHEfOAeNAjDPjLAfEBpMAkFHgFJWOApKAgFIiMAgKAhMAgICiGDfDCjHBXCTjGMnCLiKChGIeQAhHJgOAhIEgIDiCLgGBgKAhJAhNAoMAiHBiMAkIAhEPhKAjGMiJBmGRjHRfGDkKDfMAdIIjHAgKDgIA,dDCeICeFAcFOdNAdFKeNAkHMiHCcKAbHDbERgJAYEDeGAeFRiJAhLAdKBaFWfIAdCESDQdMAfGEhIDdMAfMAcLAeGHcFIhHPVEAfGKhGIcQAdLEbGAeICfGJgIIfMAgJAeJCfKFfHOdEGdEEbNAfLAkHBdNAeJAeMAfNAdKAhJAeNAfHCdEDcHDiDEeGLgFI,cMAbFCdOAWDMcGLZEJeIAaOAeGMcDbYNAeIAdMAdEWdEAdENbGAaCHeIGcNAaCCfFEbGTbKBdEFbICeGEbFEeHAUCEcMAhFAZECbEAXDCdFIeGLaFDfFAfHKdGAdMAdDGcFAbEDTHAWDJeDCZEDcDOcPAfNAcHHgKFdEAdOAaHAYEJWKBaDKfFQ,cDHaIDZMAVEDbDDYGPdOAYHCeGBbNASCLdNAcEMaGAbGFbNAaIBeEMaEIYFCbMAaKBaIFZLAWFNXKAdCBaGAgGXbCQUEDaOAXHAXFEYCJcGNdLAbNAZOATDSWCJdPAXELcELcOAeFUXNAfLAdCFbJEZDWXFCQDUZFXcET|DL:vKAyPAjOA-OAvGGuLAsJA1OAvHAsLAvPArOAkNAxGJqNAuKAyMAxIBsNAuMAqHD4KBvLAvJApFQxLA-JA7KA2KApEN3IAlGI3OAhJA0KAsLAmMAzIJuIAwHAwKAwOArPAoIApLAlKArNAsHFxIFqEKuHH_KAsLAlKA1HBrLApNAzLAvKDoKAvHCyFKwJAsFK,iKClOAjNAiPAlFLqJEpLAuHAqKCqJApIAoJAiNAoMAnKArLAoEJoKAlLAqMAlLApHKoHAkKAjFAiGDrGDwHBpHAkJE1JAjIIoNAgPAqPArIAjOAxLAoKAnNAvLArKArKAmMAkPAlDNpHAnJCnOAnIAlDDmMAqHAiLAuEJkOAmJArLAqEMmLAuKLmLAuKAiJA,hPAkFHiPAiNAgQAnNAlOAsLAjLAnHCjMAmEDgHAkMAmIAhLAnJAjNAiJAoKAlHBlJAgFIfHBiLAiEOnKJpJAjLAgLAoKAjGGlDPgNAjEAlOAjLAlQAoIJkOAsOAhLAqJAlNAjGAjKAgHAjNAjKAhIAjGJkOAnJAgIDsMAjMAjGKjKApKAjIEkDNhKAkFSgGD,hFcjIAfMAgGMgOAlOAgEGkIAcOAbNAhOAeLAdJAhEViHCcOAkGDcHAdGMkJAlDBkJAcEDcKAgIBdMAdEOgEHdJAfDTmGLhJAkRAgJAeFHcKAiMAgKAlJGhESfGQhNAnOAhEDdFOiNAeNAfFSeKAgHEhNAiDLjGLgGMnMAhKBbDXmEFhIAiEPeIAkCFcDA,gIAhEHaELbDFeRAiEIfFFjHBaQAhICcLAeHAfCDcLAfKAcICZGEeLAiFGiGJXDNYCOgCBcDFcGKeHIWLAfECkHCeCacGAfOAdFPbMAgGGfHFbETgQAbEFeNAZFIhFUbMAYKAeFBeKAdGHeHAfFFeOAhGBgGAgGScHXYDBcGAdDDfDeaESZFF,gHAfHAXDQaFPePAbMAeIAeGHhGJWCMeLAdHIcEGeHAdKAhGOSCQXCCdFDaFHaGBdGCUDRbDOkGAdEEaFNfJAXDRVESeCCfETaGLgGAaEBaEDYELfFFbFMZGMdOAcJAcOAcEHZEIgICgIAfCbWESXCCcDScGE,eDSeGJVEYZDLZMAdJAYGEhFLVNAdDJbKAXEUbFBfDbSDGXDIYEJZGAcDDWCPeFKeOAXCCSDPYGBYFAURAfGMZGGRCTbOAaFDWCOYFESERcDZaFCVFSeNAfGAZDMPCTZEAXGO|LB:xLAoJAxEF6OArHAwIApPApHOnLAvNAuMAlFLqLAvLAxJClKAqJBtMApLAqLAoMAtIByLAlLAzGCxGIvLApIBuKBtHKtGGnEKuOAuOAjEQvKAxFE9IAqOAtHFwMAuNAxHDmHApDDoEYnLA2MAvGCsLApHHwJA7KAzJApFHuKAsKAvKApHA1HEkJFgIAjHAlGC,rIAgLAoHAjOApDXmGInDNmNAnEDqGGtLAkMAjJAoHHvJAkNAoLApNAoGHoLAmIAsKAtLAiGAwJAoMAjLAmLAoKAtEBnGHjGBsJArHFhIAmKAkLAkKAoKAtGAsKApMAwMAkOAnNAfNAiMApILkFGoGBmFKtHGkIEwKAgLApKAnKAmIFlJDqKBiFFgFCiHAiGJ,oIBeJAgOAfFMkFHkOAkQAjOAiNAiGOmJAkEBiMAhIHnIEgKAmGIpLAlHIkIEjKAkNAeGDfGHnMAmHBgMAkJAlEFeLAjFEjGOhKAoJBeHAmJCjMAiNAmLArNAhNAoJAgOAkFEkGIdEEiGCiIEiNAnLAdEClLAiLAeGGbLAhHFnGRfGHjKAqHGiGIeGKhEJgHE,kHCeIBgMAaESiOAaMAjFLiHAiFAZHHgJAfIAbEDfMAXOAfHBeNAfMAhMAcNAfHFeEVcJAfFReEMaKAbEDbCGYFCfFDjDCgIClIDcOAeERhHJeJAfGAhHEdDMfHAfHFdGCiDDcHEZEFcNAcFQjKAdEGfHAbFGeENZFJiIAaDGfHAmJBgEPcENaEAfCS,cPAdNAZGIaDCiLAWDJeNAcJEhJAYFOeJDYEKYEPeHEaDRfEIaGAaKASEHcICaNAbLAZFMeHOcEKYIKlIAcICcOAdNAYMAXDFaDMaFKcEOfFKXGDYCOWEKZFJaFMbCLeFaZFNYMAiGIbHAeCPaCTZDAbGO|CB:7HA3MAwMAmIAlHAgHAmLAuHA3MAsIB0KA0MAuKAoJAqHKxLAyJAhOA3LAyNAwLAuNAqFDqJAsHGzKAhMAoKAlFR4JFkHAoFEuJAyHArGKjIAlIClEMlKAqFAhOAvJBqKA2IBxJAvHGtOAxLA6KAnJAoKAmIAoMAjMAqNAsHAuJAhJAmKAtJAtJAxHCgFRrEK,pMArKApMAjOAkIAfIAmHAmFG1IApNArMAmKAkOAoIGqHAsLAkKAeEAzJAnGJmJAmMApIAqIAmHDqFMgFAoEUkFBoIAkCUlEKpMAuGMfOAiLAfIAkOAiHDjOAgKAuLAqHOsNAqGRrNAjNAoIBuIAnJAoHAhFOjDQiLAjGInHJnJCfLAmEHpECnGAdJAcJAmGG,gPAlJAjOAiHAiLAeQAmFNkMAwLAgMAiHBiKAfCGoFSkJAeHKhOAeECyLAkNAfIDiJAnNAlJAeMAmNAeJAmLAeERmJAjKAfEAjNAjQAdLAhPAdKAhPAhEKhIFeJAmLAgOAmMApNAnFJiNAiLAqMAgOAfEQhEBiJCcFSjENlLAhMAcMAlGHhGEmKAdJAYFSlIA,dHAZCMbDBfGEaGEdDOlNAjKAeIAdKAZGMgIAdFRgFNiHGUMAdIAdEBYDRgKAcKAdGGdEFjLAeMAiFIdGDgGBZKAkFMjHGeIAcGEXCIgLAbHDgGCeOAaNAZHCmICdEUhKAiLAiNAdHBbGIbFHfMAcCDeMAeKAbDRZCPfLAhLAcHBdEAfMAkEDdCXfCQ,aFEVOAXNASPAYMAcIAeOAcFOVNAbFEVIAfENbFYdIAbLAREQbFLYDVVDYjFRZDGdIAcEIeFAZKAYFHeDIaQAaMAgGHaLAcJAZEQYOAYOAiDXTDTYFMfKAgHCbMAaNAJOAbHBbKAdGDXKAZEPWDCZEGcMAYFMaGAbHBiGQdCN|S:lOA2KEpGOjEBkPAkNAnNA1IBrKAmLAtNAnOAwOA7NAmKAvLAhKA1LAqKAoMAoHAzHBoFDqKCoKAzKA5IAtHAvHBuIAkELkEKyLA5ICyPA1LAmPA2EAvNAmGCkOA0OAmMAkKAuJA0IAwNAzJAyJAoMA5KAsLAyKAhMAlHAwHDsLAnHAmCHoIA2HAmIDkIBkDO,lMAqNAiGBfMAjHAkLAhNAqKAgOAlNAhHBjMAmLAkIAmJAjGAgNApJBmDIfEJjHJmFMiHApHCmLAsIDsIBpIBiFQnIDiGHhFGuJAkHCqKAoOAlJAhPAgHClNAhICoJAjLAgMAqMAeNAnKAiNApMAnIAhEAoKAgIFgGCkEAlHJkFBmKAlJCnJDnFHgJAhGDjFQ,eGLmGMfHBfGAfERfDIcGcePAfMAaDJfELeHCXFAjJCdOAdFKcGCaMAhFAeHFiKAlKAdKAiJAfGAhJAdEGlJAfDQbHAfECgGBdOAcHGjJBgDBhJAdFPaEIePAeMAeGJjIBfEQoJLeNAXESeLAdHBjKBdEInHAeGHeHAaCBjKAjHGeJAlIAkGLeHAdDKaFHhEZ,cKAlOAZGBeMAcEBYGIXHAcFGaCCRCTdEJfFHdKAWKAdGIcJAiHAcGLbGFdHFaFNdGIbEQeHRcGAcFOaOAcJAWOAXOAZGAbEWaGGjIDbLATEJaNATDVWGKUHMbHAZCRiGGdHCWDQYKAZFJfFJcHQZEBiDJXCHYFBVFFbCK|K:vKAtQA6OAjCPcEB3OAwMBkEBkNAfNA8MExLBoMAsEE3LAmLEvIKqICkIAmIGtIAlHHmIElGAhHHhFHdFBhGBjFLoDAgDCkDLgRAkOA5OAmNArEQiNAYOAgMAmNAjCcsNA2KEkLAmHAyKAwKC2KFeLAqIDjJIjJCkJAiGCqGKrINcIBvFNgFGkHCgFLmGLiFE|P:0QA4PAyRAxNAhNAtMA3OAhMB4LAmNAgLArMCkGLqFKwKAvJAlJBeLBlKAhIFrJGnHCbHGpIFqFBfGIqGNdGMpELbEadCIDEVwOAoNAlOAkOAjOArNA-NAuJFvLAtMAwIDlLCoJAxLAfKEoKApJBlKBiJDrJElHDjJAsFKqHMoFBmGDuFOpFKlCNcHApGJnDH";
+   players and veterans like veterans. A new league then plays like a league in its tenth year, not its first.
+   (Redrawn for the fast development curve, DEV: two leagues, preseason rosters from their 12th season on.) */
+const SS_RAW="QB:yLBwIAtLA0MA8NAmOAoDBvMAzFAzLAsKAtKApHFvEAqOApFCxSArJAoPAxOAoIFzNAiHIvJEwLBvUAnNA0MEuIB7FFxLBvRAyLAwFA4NA9QAvHCrFC1JApNAsNAuGB4RAxNAzDKuJBlPAnOA1KAhDB1KAoGGvDE7OArGIuIAsMAqRAoOAqOA9HApIA0NA6QA,nDEpJCeOAoGAlLBjFHcKAoNAgEHoJCZFEvKApPAjCBmMAYKBiHGpCLeHFhIAmHKcFAeJAfPAXIAeHEfFFqKAgPAmPAlPAfNAmKBoFEkGBhGAaPAlOAnGAbEFfQAhNAhKAiPAnJBgOAgIAfNAlGAfHCgEDfEDdIAoJDiJAZHAeEEfOAlKBnHAfNAhEBhEAeIA,ZFAiECcHJWEFdKAeCCkGAbCDRDDZDHhHAiGEYDGWEFiCCdHBaEImDGfPASFEeHAiGEYDEbENYJBXPAbMAsHEOEGcKBdIAgLFiGCeHFWHAdIAjNAlMBZLAbNAdRAaMAaIATFBnMAYJAcPAmKBUEEbHFYECgMFbCMbGKPCLbEAYGAWFFkHMfLAZMAlLATFAaIA|RB:vKAhNAvIAkMAlIAcFTuGNjPAlGAiNAmJAmDFrHAnHAjIAoDDkJAqLArEGoKAhKAqHAxFFlIAkKAjJA1JAlHEhEExNAjLAhKAtHArEFtIA2JApKAqIAvGCnNAnKAiJAvHDiMAgLAzIAsOAtKAoJAmKAwIAvNA3IEnIAzLAyHAqHCyIAjKAiJAsKAmIBaKA1IA,bJATHATJAeGBcENUNAeEFjDIhJAgIAhFScDKeEEXGAhLAhIAfFCZEAbIAjGAeGAeEDcHAcGFZJAgHAnGGgGEbOAbEAVDMYDDpFApGCiJAePAVHAeFAqKAjEEfICgLAjEElHAaKAcDEiHAaGFfMAdGBkMAeHAfGGXHAgOAeGAfHAaKAREAcLAbHBYEMcEGcJA,MIAbMAiFHVJAUOAaHAdGBkKAUECZCIbJAeHAXEEbCDcIASEGbFHeIATPAYJAcFCVLAZDAUCHXHEZDDYDEhKAYGAaKAXGAYIAYDGbOAYDCWKAXLAcMATEBXDDSOAWKAVNAWDHdHAjLAXECaLARLAbJAeIAdNAXJAXMAXNAeGAaIAbFAWHAWLAZJAVDCZFAVFC|WR:yFAyJAnLAqOA4JByNAzLAsNA1MAzMA6MAlOArKArJAiNAnJAxKAkIJzKA6LApFExKAvPA-MAyLAlMAqKAzJA4JBpHAvHDnEApOAwQAhNAxLAqJAsFDuLAyLA2MAhDGyGFjNAyMArKA2HI8MAeLAxMAwMA6NAuGBnMAwQAuNAnFGtKAmMAxKAxOArJAqLAtGA,pEMnKAtHDiFKjEAiLAcGCuIDpFFjIAmOAnFArLAuMAmJDgJApDNpDBhOAmEImKAvMAtKAvMAqOAqMAmJAyOAoLAjNAkOAdOAlJAlIGeFAlPAqDEgDApCJnOAoGAlJAyKBzNAtHAoOAnDBlGErJCzKAoIBjFAkMApLAhIGjPAqLAuLAvJAlKAzGBkDHpCImMA,jFEgDAhGOmLAmOArFCsPAcMAkLAdPAmKAiKAuJGeEFhIAkNAgNAeGBoIBkIAlFIfPApIAjOAoJAlPAfPAgEApRAkJEhHAnDDkKAgNAVLAbEGiFAhIAdEOtOAqHEfLAkMAfDHjPAjMArICfNAgFBmLAdOAjELdLAiEAeOAXEDhJAdGDvOAmJApKAeEAmMAgHJ,VMAaMAfGAbGAaKAcOAjICbKAiLAZEJeHDbEOdPAcPAdNAbFJgFEeNAkGDmIAdJAgHAaHFeDMeMAbGAfFAaKAeEHfIFiEIfLAYDCkLAdMAYNAeKAiMAbDIlMAbIAeHAmEDXFAaPAbDJYGAkDAeDAdIDeGAWFLbHAeGEVFEfNAhFEgPAiLAeIAPPAdJBeNAiNA,bEHYFAaJBaFBUMAVCCaFGVCGiFFaEAXGBdKAUELUJAZPAZEBWFAYEFcQAdEIfEObGCeLAQIDWHAZCLbLAYOAaLAcHEVGGZIEbJDWCYaEBSCCWDNdGEQKAXLAkNATHAcLAZECZCOZGFpHAWCBaNAeEAaGAXDGYCSfIAbGAbOAbERYCFWEDbFAfNAjNAdHAaOA|TE:uKApOAtKAwQAoEGqKAoMA2MAnDErKAmNAqNAnIBeLArICoLAtOAtLAkLAsIAiCOlIDqKAqCCrPAoMAjFBqOAoOAuPApKAsKA0QAwRAmKAnJAqIAmRA0GCsHClMArLAiDCpGBzLAoHDsIBqIBiFAnNAvLArHCpKAnQAmLAsHKrMAkPAnHAuJDwMAqNAjNAwOA,WMAbGArGDbGPhGDlOAdNAeMAjMAhCEmLAZMAhMAbFDZRAcGDfLAdOAcDGdDDeEAgKAaEAfFAmGEoHArMAnPAYGAZNAfLAWGAfNAcFAjEIrFPhEFdOAeHAbHAiFISFCkOAcMAjMAdFIbGAlCCkFBcJAoDJmJAmEHUGAcDDlHFkOAcIAZCHlFHfDTaEGbFAoIA,aHAYDKfIAUDEcDAWNAeFDbCJcFCaMAgLAXDCWDKiGAYFDcLAgFFaIAhLAcJAcOAdLAfNAXDAhJBZMAeOAbECZGAjFOcDIfGIdEAdGBYPAVFBjIGaPAcDAaNAbFDVOATNAWEGlMAdFBbJAgLAbEAbDEjMAZDEYDChEAfDAUFBiNAXEDbGCVDAbEAhHGaFAeKD|OL:zPA3KA0MAyHAnDHtKAyLAtEK1KA0KA5KAqHAqLAwIA0QA8LAwJArEA1MA1KAwHE2MA6MArGG5KBqFDtMA7KAzNAqGCwFBvNA1MA4IE3JCtNAzHEpPA1OAvLAtFHwMA4OAzPA1GDtOA0HCqICqKEtGCzEAvNAtDD0KBxFAwPA1HFrIAqGAsMAsDAwGEwNAsHG,oNAvLBlKCrMAzNAqKAoGGtPAlIAnOAmEAoNAlKAlJA0JBpPAwMAqKA2LBvOArGAvKA0ICoEAtMAqIAtNAvQAtIA1PAzHCmPAtLAlJAnFEzEFrNA3HAoIAoMAtJBqPAmJB1MAkOAwNAwJAwIEnJAoEEuIAtGLsJCjGAoFDvFFzMA0JEtIFrRAfOAtPAuIApIA,vKAlFFlPAmFHaHAnOAmJCvHDnLAnHDmNAlHAhFAqJClLBmOArHDkJAqFBqGCkMAlFCsOAtPAiDGsIAlKAhIAkPAuJAjHAuLAmMAmMAnEGvLAfOArNAmHCxJBlIBkFAnKAjIAjKBoJAmOAlFAnKAlDAnJAmNAkKAtMAuFDiFErOAqOAjGAeGCpMAqPAlLAlOA,jKAhDKkGFgFBcOAnECiMAeHFmNAjJAfGDdIDfDDjIFfPAdMAiIDmGDnNAlGFeHDlPAgKAgFCkDCZEDfNAlKAlFQpHFsHBoFHmIAiDDgJAwKAkOAjHAmQApOAlNAmNAiEBnJApFGnPApFDqKAgJBfKAcMAkECmLAnHBwLAnLArIEnNAjLAqLAhGEkMAeKBiIA,lFAhLBZEDlGAhJAeNAaFEiIEgEAhJAjEAePAZFHbOAmJHcECWDIiIAeKAbFAjECZECbNAeOAeNAjLAgICkGEfLAeMAhNAnGAeJBfKAcMAjFAlMAlGFgGFhDAcPAfOAmGCnKCjMAhLAhFAlFCjOAeMAeGGeKAhOAgGAgLAjEKlOAlICiIDjJAbKBiOAnGDlJD,dHNfDHcNAcOAfEAbFHiHAbMAeFMlCMaEChMAcLCdFIgJAfEAeDXhHAdGJgGFdMAeGLfLCcGHhDBfFAfFHfDBfKAbMAgHBaLAhMAbHCfFGdJBhCCYHHbMAaCBeEAkJCeHFbHCYIFaHMeJAbGEZIAmFBbEAbDDjNAaFAaNAbECcKAdIAeGBaEJdHBcNAeKAfDN,bGAdJCZDLXFAfQAeFHbNAcJAZGEbDGbIEbEBXDCeNAaELcKDaKAcEKfECeEDbCBgJBeEAaKCZELbFAUEMbKASDIfOAbGGfNAXFAUEDbDDcHBaIAbEBbPAZOAXFIbFGZIAeGEaFNbGAZMAhGCcEAbIAWEHXEAbEDTMAZKCbNAaQAYGLeDPXGAdGAcJAdMAZHA,aFAaJAZDJYDKSHAXDLOCDYHCRHAaCBaFBXDGbJEdNAYDBZKAWFFXCJeEBfGIUDFXEFdJAYGCZKCaNAYJAdGCYFJUEFZFAcFIXGEXHAXHAYHDTFFaHAeIAXIAXCFZDAPCKaHAaHAaMAdGBTQAQEFYHBTDGdGAbFPaCKYKAXFASGFeOAYCIYFEVEBeGASCDYDE|DL:1IArKAwGAwLAsNA5MAmGAqMAvPAwMAzLAmLAtIAsNAtKAxOAuKDtKAuLAsLAvOAyIA5FD8LAmFBxLAvNAxKAyFAuFBtNA7JDxLA3KArIAzQAuKAwDB1NAoJAyJBzOAvHBsQAsFDkJAxOAwFAtNApLArLAlJBrIAnIEqJEqEFpKBrGAuIAyGD0OAuJC-JAmOA,oNAsGAvHAiGAmIAhNAjDAnQAtNAhNAsLAoQAmOAlIAuPAiJAtEImFGkJAvNApDCmOAuMAgOArGAmIAwMAzLAlKAtHAmOAmHBoFAnHAjFAkOAlNAhEA6ICzKAtPAlDDvMAmEEnKAmHAkJAtICwQAvGDpDE3ECqJAkNApEAlIBvJAvIAlJAjJArECyHDtEHnLA,gJCkEAlNAnMAqGHnFIlCHqLAeGAmHDpLAfCCiDAfIErGEmJBoJAgQArKAlHBmHBlNAqGAoHAgJAhFGoEBlENpECiFBhLAmKBmIHwIDvIClGDfGDmEFcMAiMAoIKeNAkIDlPAtJAkNAuMArHBlHCpGGqJAoHBlHFpNAjMAuFDkFIkGEiOAcNAmKAhNAvKAmJA,fCBiFHjJAYQAeGGiKAhJAaFEiKAqIAgLAdJAkOAkNAfDGeLAiDChIAcKAhEAkEAhIChLAhFBbJAiGIfCDhERjJLnMAcHBdFClEHgLAmJAhGAdESlFGoDAVEIZFCjIAlNAiNAeKCbGEfEKjLAaMAeMAgICcJAfLAhHAiFBhEBcPAeKBgDAkKBgIAaMAdKAoIE,ZMAcKAfOAbIAeFCPDCbFGjDBgIAiLAnIDbFCfFHhEVZEAbKBoGCcFAgLAmGJdDTiCKcDBXEKbGDXFAWGAiEIkEJgECYCThGDhDIcHDWEBfGCbKAiCBdKAZCYiMAbECdGAcJAfOAeJAjFElJAjKAaLAeLAgEOYFCYEChHLZEFbOAcGJaMAXCJcIAeCQiPAeOA,dFEaEDaHIdLAaGCXMAYDIXDDWEMVEBbEKWFBcFDZOAbDAbIAaMASFDgFGVFFYFCTFCTEAYGGbKAZGAhFCZOAYEGcDBfGAdHHZCEXGEbEDeCIdGAeMAWDGmCHkFLYGCaMAbGNeQAbDDcIAdFGVMAjEBfCITCBaFAcFGcMATPAgEFbOAXCHcHAcIAgGAYDAfDP,ZIAVEEXFGWEBYFFZIAdFGhDCWCMZHAWFAbOAWEDcHCUGAYGAYCKbCPdMAUOAYMAcGBWFCcDBdEAcEASGEWGAYLAXCCeKAYDBbLAVEFaLAUECWCISEEYGBbCNZFAbJAVDJTDCcNAYGKYDCaLAYLAWDIWFAbECVDDWEGZEObMAfFAcFBWMASDDaEIYFCYFBVCP|LB:sJAwKAqHAxNAlGEhJAwMAuPA4QAsNAoIAxLAuIEiHAmFArLArOAoGJrECmRAyMAsMAqFIqOAlLAiKAxIA8ICnMAvLAoMAsKAeHAlDKoDAtKAqPA5JDvEGqLAsIApMAkGEuLApMAtIGmMAoGAsFEjEEqOAfOAqEJiIAkDGjIAoFDoHAwMAoLAnMAiFOtHArOA,eHAhJArFAkJAmNAkJAjKAjOAsIGhFFkJArMApOAuNAkMAjNApGEyKBhJAkIAnIAoMAkMArIAbNAvIAoDDtNAkKAoNAmOAaJAcMAwGCuLAiKAbOAiKBhFAwHArLAoFEeJAkKAcKApDBwGAvHBpFAhKAhLAtJAtPAkNAxOAnJAzIAjOAnNAfLAvHCuNAvMAkKA,VGBcICWDCoLAjHFfHBgPAmGGhEJdHAlMAeHCeDChIAcEGlHHcJAcGAwJApLAfFDfOAgGAmOAoGAhHAmHFdOAdKAsOAbCDiKAiJAgGAdIAkRAeJAeFEhLAiHBbFHhEBgNAmGBmPAiOAeJAtMA0IAaFEcJAlMAdGAiKAzJAeHAcLAkQAfMAbPAgEAgDBeIBdHA,aFAdKEaHAaDEbJAlFEXFCaOAYHAhPAfFVVOAYGAcDFbEAQDGWFAZLAaNAVMAgIAbHJYDOVOAeIAmPAZMAeMAbEAbGAeFFbJFZMAYPAXIAWPAYEAbKAiDAbIAcLAbLAeFAaEESFEeNAYOAhFKdLAcEDiKAZECYEBeIAeLAgJAcGIeEAgGCgFGdFAaFJfKAbEA,UCEbDBaIAcINZFHcFEOIBWFDYEBWECaGAZPAdLAZNAbDCRNAYDGcGIYEeVCDiJAVIAaLAaGAaFAWCCaIAaCNRDIXFHXELbGHdFBRCHbEMXDBXDCKJAXDFfEKSFCXECTEEXFGaKAZHAdLAYEEaEDZJGYOATDBZJAZMAYDEOHAYPAWFAZFAXEDYMAbIAVEIbEE|CB:rJAmLAqMAxFLhJAmFAgLA-ICiLAqEAjDAtIAkOAvIFxHAtHAnIArKAtEAlLAyIA2KAxNAkGAkHAuIAeKAmKAuGFlFOxLArHDkKAhNAmJA7NAyLA1KAhOA3HA_GAtKAvJAoFA-LAmDImNArEB_LAqEBnOAwLA0PAtEDoOAuMA_IAkMAsLAuFAxRAsHAmDBpFA,tIAhDDmKApGAgHHiEAvJAmLAkPAnQAfOAzJAZHAwOAkHCsDSqEMnDDvFEjKAsFBrGOiJBjECwHBhKAfFEmJAcGDhNAhMAnIJiEJnICjHEiMAkLAeIAqKAuKAoEKvLAkHAsMAqEBoNAtPAnKAiJAmOAnIAqGCtMAgJApJAmMAsMAiGAlHEsJA1IAfFAbNAuHA,qJDhJAhEEmIBdFBaGAbMAcLAdMAfNAbIAhDBjHBfHAfJBgGBmCXjNAfNAXFHkHDtHHiFCcLAfGAmJAmHAmJAeEGoKAoMAcFAcKAjJAgLAaGFiIBZEBrFFcLAmGEhKAlNAXFIfIAjLAoFDcFKiJAfGHtKAkIFfGArHAcIAfJAsGAfPAoKAeGChGIlIAeJAhIA,dMAgJAYDFXEFZNAYERcMAcEDaOAXOAfFKcKAcIAZHAdIAZGAXCEcEJXOAcLAiFAVFAcOAXIAaQAaENaIAeHBkGFfMAXKAaOAkLAfGDfJAjEOaEBdLAcIAUHEeGGZFAYEHYECcGAcGHbEAYFJWMAaLAZDLcFCTNAeMAbKAbFHZHAmGHaKAWFBZIAYCCWNAbEL,eGAVDEbHAYDDbJBXDEYFBbFBYGBXHAUFCfCBeMAbJAZEEaHAVGAcDBYDIYDFaMAZEFkECgDDUCBaLAZDIZFJbFAZMAaEHREGWHAcJAUEDdLAZEIXDCUFAaIAYGAcLAbIAWKAaIAVGCXFCdEDVHAiQAbLAWEBZEAdIAREFbLAVGJaLAVGBYHARCGUEBYFBZEC|S:qDCuJA3LAoJAzMAuKA0HAqEGuEH1IG2LAuMAoOA0KA3LAuFHpHH3JGxMAzIA2GAuMAnMA2IHpMAiPArKAyQAxECxOAtICpED2JAzIAzGD0PAsQAtMAsMAoIAzKApFFuMAwIAqJAxPArMA6MAxKAqJA6MAsHA2OAwPAsHG2GAxHDgMA2IApFA1GEwLAiFDsKA,kMAiJAdJAmJErJAyJAoIAmLAjGAsHInKAhHFqPAiKAoLAlQAcFHnOAdFArIAeIAlGAwKAkFFmJA1LAlIDsLAjIAoLAmEAmKAnOAjJArNAiLAhOAkMAeOAiKBvQAmJAoDAiNAoDFpGApMA3KAfFPoIAhNArKAkHAsEClIGsEBlMAoGHiKBiCFkMAmNAhPAkKA,ZFAlKBcOAZIAbMAdMAeESeGHaGAYGFiLAbFCeMAgEBsELdFAdKBeMAbFEnHEcKAdEQaGEWOAmMAZGHfFEcHIeFFiGAZEDSHFfJAmHEhGCbGAdNAqFDgGMeJAmFJmJAbOAdEEeEDfFAdRAZCDWOAdKAdMAaLAhFIdGGdMAeLAdNAcIBdFKhCDbFFcKAhNAYEJ,sFIWEBcIAaHAeGBaGAYFBTDKdKAdGEXGDdEEZHAaOAVEAgGGWEJcOAfGCRFLaNAcDAgQAcDKWDJfKAdEBWHEYHAXKAcGAZEDcOAfGAcNAeGAZHAWHAeGQZFFZOATFDVEAXFBkHHaFBZCCfGDUDAjGHaDCbNAUDFWNAVCLbIEYFGbGAVDCfGCcGAbEGaKAQEL|K:wHAyEAxOAuQAwIAuRAhEDdHA1MA1JAqIAxFAwUAwFAjDGnQA2HAlQAtQA0KAxIEvQAlHAnGAfICqKBrLB5JAsEK4IBzECmDBwGA1EJfJCyMAyQAnKAoCCiEIkHBrNA0GGrPAvPA8JAuFAvRAxJDnOAqVAsCJ0OA3OAoQAcHAqQAnLAbRAoPAjFAmDDnQA1KA|P:vOA7MA0LAzLA3OAkMCyMAuKAwMArPAkIAnDF2SAaGAwQA2PAzEBuICwKFsHClHAvSAuSAtMA6JBgRAfFAxRAlECvDE8LAhNAuNAzJBhMAsKD0JAuGGnLA0KAvFDmDJnIAyQAzECmOAxQAtDGzPAbMBrJAuNAvRAoPAuOAxOAoHAnHAtMCzDClCBoQA1MAzKB";
 let SS_POOL=null;
 function ssPool(){if(SS_POOL)return SS_POOL;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',v=c=>A.indexOf(c);SS_POOL={};
   SS_RAW.split('|').forEach(seg=>{const [pos,rest]=seg.split(':');SS_POOL[pos]=rest.split(',').map(sl=>{const out=[];for(let i=0;i+2<sl.length+0;i+=3)out.push([35+v(sl[i]),19+v(sl[i+1]),v(sl[i+2])]);return out;});});return SS_POOL;}
@@ -4703,7 +4640,7 @@ function simGameCore(g,playoff){const RB2M={},TE2M={};let INJN=0;const RUN=[[0,0
   const plays=[],gs=new Map(),sc=[0,0],lines=[[0,0,0,0],[0,0,0,0]];
   let q=0,clk=900,pos=0,yl=25,down=1,togo=10,ot=false,otN=0,over=false,deltas=[],scoring,spikeNext=false;
   /* timeouts per half; overtime possession tracking; each team's form on the day (any given Sunday) */
-  const tmo=[3,3],otHad=[false,false],form=[gauss()*SIM_FORM,gauss()*SIM_FORM],gxq=[0,0];
+  const tmo=[3,3],otHad=[false,false],form=[gauss()*SIM_FORM,gauss()*SIM_FORM];
   const recv0=R()<.5?0:1,WX=wxFx(g);
   const add=(p,k,v)=>{if(!p||p.id<0)return;let o=gs.get(p);if(!o){o={};gs.set(p,o);}o[k]=(o[k]||0)+v;deltas.push([p.id,k,v,p.tid===sides[0].tid?0:1]);};
   const mx=(p,k,v)=>{if(!p||p.id<0)return;let o=gs.get(p);if(!o){o={};gs.set(p,o);}if(v>(o[k]||0)){MXU.push([o,k,o[k]]);o[k]=v;}};const MXU=[];
@@ -4811,10 +4748,7 @@ function simGameCore(g,playoff){const RB2M={},TE2M={};let INJN=0;const RUN=[[0,0
     const te2=()=>{const c=TE2M[O.tid];if(c&&c.k===INJN)return c.v;const v=roster(O.tid).filter(p=>p.pos==='TE'&&!out(p)).sort((a,b)=>b.ovr-a.ovr)[1]||null;TE2M[O.tid]={k:INJN,v};return v;};
     const FE=g.fe?{o:{}}:null;let SQ=null;const Bq=p=>{if(!SQ)return R()<p;const e=SQ.u<p;SQ.u=e?SQ.u/Math.max(p,1e-9):(SQ.u-p)/Math.max(1-p,1e-9);return e;};
     const qb=S.QB[0];
-    /* an Icon lifts nobody else: he alone plays at another level in the big moments. In the playoffs he throws like a 150,
-       late in a close game like a 165, and late in a close playoff game like a 200. Hurt or benched, he gives nothing */
-    const qbB=qb.gx&&iconOK(qb)?Math.max(0,(g.asg?0:endG&&Math.abs(lead)<=8?(playoff?ICON_PEAK:ICON_CL):playoff?ICON_PO:0)*qb.ovr/99-qb.ovr)*ICON_K:0;
-    const qv=k=>av(qb,k)+qbB;if(qbB)gxq[pos]++;
+    const qv=k=>av(qb,k);
     /* victory formation: the leader can run out the clock */
     if(endG&&!ot&&lead>0){const dl=5-down;if(clk<=2*dl+40*Math.max(0,dl-1-tmo[1-pos]))special='kneel';}
     if(!special&&q===1&&clk<=25&&yl<=30&&!inRng&&down<=3)special='kneel';   /* on 4th down they punt instead */
@@ -4931,11 +4865,11 @@ function simGameCore(g,playoff){const RB2M={},TE2M={};let INJN=0;const RUN=[[0,0
         else if(xr<fsR+ofR+hlR+dhR){PF={side:1-pos,pl:fpick([...DS.CB,...DS.S],(x,i)=>(i<3?1:.4)*Math.pow(Math.max(5,100-av(x,'mcv')),1.2)),yds:5,what:'defensive holding',auto:1,k:'dhold'};}
         if(fl){plays.push(fl);inPlay=false;continue;}}
       if(isPass){
-        const dP=clamp((O.r.passO+qbB*ICON_DP-D.r.passD)*SIM_K+home+fz+gb-(hurry?2.5:0),-10,10),qd=qb.ovr+qbB-72,pr=D.r.rush-O.r.pblk+(D.r.rushD-O.r.pblkD)+(D.r.rushD-O.r.pblkD+1)*.6+((D.r.dlPow-O.r.olStr)+(D.r.dlFin-O.r.olAgi))*.4-O.r.olAwr*.22-O.r.rbPro*.25,sv=avg(DS.S.map(x=>x.ovr))-72+D.r.covD*.6,toGoal=100-yl;
+        const dP=clamp((O.r.passO-D.r.passD)*SIM_K+home+fz+gb-(hurry?2.5:0),-10,10),qd=qb.ovr-72,pr=D.r.rush-O.r.pblk+(D.r.rushD-O.r.pblkD)+(D.r.rushD-O.r.pblkD+1)*.6+((D.r.dlPow-O.r.olStr)+(D.r.dlFin-O.r.olAgi))*.4-O.r.olAwr*.22-O.r.rbPro*.25,sv=avg(DS.S.map(x=>x.ovr))-72+D.r.covD*.6,toGoal=100-yl;
         /* how far downfield: a big arm and deep touch push it out, short-area accuracy keeps it underneath; the situation matters too */
         /* a big arm and deep touch (against his own overall) take more shots downfield; a weak arm checks it down. Short accuracy
            no longer pulls throws shorter (that made a more accurate passer worse): it pays off in the completions and picks below */
-        const qo=qb.ovr+qbB,dpW=clamp(.16+(qv('thp')-72)*.0025+(qv('dac')-qo)*.003+(togo>=15?.07:0)+(hurry&&clk<=40?.12:0)-(protect?.1:0)-(toGoal<25?.12:0)-WX.deep,.02,.42);
+        const qo=qb.ovr,dpW=clamp(.16+(qv('thp')-72)*.0025+(qv('dac')-qo)*.003+(togo>=15?.07:0)+(hurry&&clk<=40?.12:0)-(protect?.1:0)-(toGoal<25?.12:0)-WX.deep,.02,.42);
         const shW=clamp(.5+(qo-qv('dac'))*.0015+(qo-qv('thp'))*.0015+(togo<=4?.1:0)+(toGoal<12?.15:0),.3,.75),xr=R();
         let dp=xr<dpW?'d':xr<dpW+shW?'s':'m';if(dp==='d'&&toGoal<22)dp='m';
         /* the rush: blockers vs. pass rushers, the quarterback's feel for the pocket; a mobile quarterback can slip it */
@@ -5396,9 +5330,9 @@ const ctlF=p=>{const y=p.yrs>0?p.yrs:1;return y<=1?(G.phase==='regular'?.62:.74)
 const salDrag=p=>p.salary*6*({1:.55,2:.85,3:1,4:1.12}[p.yrs>0?p.yrs:1]||1.2);
 function tradeValueTrue(p){ensureDev(p);
   const gw=p.age<=22?.55:p.age<=24?.4:p.age<=26?.2:0,eff=p.ovr+Math.max(0,p.pot-p.ovr)*gw,base=Math.pow(Math.max(0,eff-56),2);
-  const d=p.age-p.pk;let ageF=d<=-3?1:d===-2?.97:d===-1?.93:d===0?.86:d===1?.7:d===2?.55:d===3?.42:.3;if(d>=0)ageF*=Math.pow(1/((p.dvd||1)*posDn(p)),.8);
+  const d=p.age-p.pk;let ageF=d<=-2?1:d===-1?.97:d===0?.93:d===1?.86:d===2?.7:d===3?.55:d===4?.42:.3;if(d>=0)ageF*=Math.pow(1/((p.dvd||1)*posDn(p)),.8);
   if(p.bust&&p.age<=25)ageF*=.7;
-  return genTV(p,base*clamp(ageF,.15,1)*({QB:1.35,K:.12,P:.1}[p.pos]||1)*injF(p)*ctlF(p)-salDrag(p));}
+  return base*clamp(ageF,.15,1)*({QB:1.35,K:.12,P:.1}[p.pos]||1)*injF(p)*ctlF(p)-salDrag(p);}
 /* how a GM sees a player: sharp GMs see the truth, weak ones go by reputation and fall for big-name veterans */
 function tradeValueBy(p,s){const v=tradeValue(p);if(!s)return v;
   if(s>0)return v+(tradeValueTrue(p)-v)*s;
@@ -8057,15 +7991,12 @@ function weeklyDev(){
     const toPeak=p.pk-p.age,play=st.has(p.id)?1.15:.85,sd=p.sd||0,base=p.ovr-sd;
     let up=0,dn=0;
     if(p.bust&&toPeak>-2&&p.pot<base-1)dn=Math.min(6,(base-p.pot)*.8);   /* draft busts slide back toward their true level */
-    else if(p.gx&&toPeak>0&&p.pot>base)up=!(p.hist||[]).length?0:(p.pot-base)/Math.max(1,3-(p.hist||[]).length);   /* an Icon: his rookie jump is handled below, then 99 by about his third season */
-    else if(toPeak>0&&p.pot>base)up=(p.pot-base)/(toPeak+.6)*play*clamp(1+ORG.ku*ox,.5,ORG.um);
-    else if(toPeak<-1)dn=Math.min(8,1.5+(-toPeak-1)*.5)*posDn(p)*clamp(1-ORG.kd*ox,ORG.dm,1.6);
+    else if(toPeak>0&&p.pot>base)up=(p.pot-base)*devUp(toPeak)*play*clamp(1+ORG.ku*ox,.5,ORG.um);
+    else if(toPeak<-DEV.plat)dn=devDn(toPeak)*posDn(p)*clamp(1-ORG.kd*ox,ORG.dm,1.6);
     else{up=.5;dn=.5;}
-    up*=gF*(p.gx?Math.max(1,p.dvm||1):(p.dvm||1)*(base>=90?.55:base>=86?.75:1));dn*=dF*(p.gx?GEN_DN:p.dvd||1);   /* the last steps to elite come slowest */
+    up*=gF*(p.dvm||1)*(base>=90?.55:base>=86?.75:1);dn*=dF*(p.dvd||1);   /* the last steps to elite come slowest */
     if(up&&R()<clamp(up/W,0,.6)&&p.ovr<Math.min(99,Math.max(p.pot,base+1))){p.ovr++;p.sd=(p.sd||0)+1;}
     if(dn&&R()<clamp(dn/W,0,.6)&&p.ovr>35){p.ovr--;p.sd=(p.sd||0)-1;}
-    /* an Icon arrives fast: whatever he was drafted at, he ends his first season at 90-93 */
-    if(p.gx&&toPeak>0&&p.ovr<90+p.id%4){const inc=Math.ceil((90+p.id%4-p.ovr)/Math.max(1,W-G.week));p.ovr+=inc;p.sd=(p.sd||0)+inc;}
     if(p.sd===0)delete p.sd;if(p.age>p.pk+1&&p.pot>p.ovr)p.pot=p.ovr;});
   if(typeof RC!=='undefined')RC=null;
 }
@@ -8083,7 +8014,7 @@ function progress(p){
   if(p.pk-p.age>0&&p.age<=25&&R()<.08)p.pot=clamp(p.pot+(R()<.5?-1:1)*ri(3,8),p.bust?35:p.ovr,99);   // boom or bust surprise (potential only)
   if(p.pk-p.age>0&&p.age<=26)p.pot=clamp(Math.round(p.pot+gauss()*1.8-.35+orgLift(p)),p.bust?35:p.ovr,99);   // ceilings wander year to year; coaching moves them (ORG.pk: a strong program lifts a young player's ceiling, a poor one lets it sag)
   p.dvm=Math.round(clamp(Math.exp(gauss()*.65),.25,2.8)*100)/100;p.dvd=Math.round(clamp(Math.exp(gauss()*.35-.06),.5,1.8)*100)/100;
-  p.age++;if(p.gx&&p.age<=p.pk)p.pot=99;
+  p.age++;
   p.pot=p.age>p.pk?p.ovr:p.bust?p.pot:Math.max(p.pot,p.ovr);if(p.bust&&p.age>p.pk)delete p.bust;delete p.sd;
 }
 /* the cap moves in step with league salaries. It looks ahead: payrolls drift toward what rosters are worth at today's market prices as old deals expire,
@@ -8111,7 +8042,7 @@ function startOffseason(){
   try{G.offPre={y:G.year,ovr:Object.fromEntries(G.teams.map(t=>[t.id,teamRatings(t.id).ovr])),st:Object.fromEntries(G.teams.map(t=>[t.id,starterIds(t.id)]))};}catch(e){}G.wkEv=(G.wkEv||[]).filter(e=>e.k==='capup');
   const gone=[];
   G.players.forEach(p=>{if(p.tid===null)delete p.neg;delete p.spurn;if(p.inj)delete p.inj;progress(p);
-    const retire=(p.gx&&p.ovr>=80&&p.age<41?p.age>=39&&R()<.3:retireAge(p))||(p.age>=30&&p.ovr<50&&R()<.5)||(p.tid===null&&(p.age>=retFA(p)||p.ovr<45));
+    const retire=retireAge(p)||(p.age>=30&&p.ovr<50&&R()<.5)||(p.tid===null&&(p.age>=retFA(p)||p.ovr<45));
     delete p.retPlan;
     if(retire){p.ret=true;if(p.tid===G.user)gone.push(p);}});
   G.offNews=[];G.offQuick=[];
@@ -8126,9 +8057,9 @@ function startOffseason(){
   {const sm=strengthMap();G.teams.forEach(t=>roster(t.id).filter(p=>p.yrs<=0).forEach(p=>negInit(p,t.id,sm)));}
   {const sm=strengthMap();G.players.forEach(p=>{delete p.req;});
     const umd=p=>p.tid===G.user?moraleEnd(p):0;
-    G.players.filter(p=>p.tid!=null&&p.yrs<=0&&p.neg&&(p.tid===G.user||p.ovr>=75)).forEach(p=>{const md=umd(p),base=(.1+(sm[p.tid]<.4?.18:0))*(p.gx?.15:1);if(p.tid===G.user?md<=MOR_BAD:R()<base){   /* your players: only morale decides who walks */p.neg.leave=true;p.neg.walk=true;
+    G.players.filter(p=>p.tid!=null&&p.yrs<=0&&p.neg&&(p.tid===G.user||p.ovr>=75)).forEach(p=>{const md=umd(p),base=.1+(sm[p.tid]<.4?.18:0);if(p.tid===G.user?md<=MOR_BAD:R()<base){   /* your players: only morale decides who walks */p.neg.leave=true;p.neg.walk=true;
       if(p.tid===G.user)addNews(`${p.pos} ${fname(p)} wants a change of scenery and will not re-sign.`);}});
-    G.players.filter(p=>p.tid!=null&&p.tid!==G.user&&p.yrs>0&&p.ovr>=78&&!p.req).forEach(p=>{if(R()<(.03+(sm[p.tid]<.4?.06:0))*(p.gx?.15:1)){p.req=true;
+    G.players.filter(p=>p.tid!=null&&p.tid!==G.user&&p.yrs>0&&p.ovr>=78&&!p.req).forEach(p=>{if(R()<.03+(sm[p.tid]<.4?.06:0)){p.req=true;
       addNews(`${p.pos} ${fname(p)} (${T(p.tid).abbr}) has requested a trade.`);(G.wkEv=G.wkEv||[]).push({k:'req',pid:p.id,tid:p.tid});
       }});
     /* your own unhappiest star under contract may ask you for a trade */
@@ -8211,9 +8142,9 @@ const reserve=(tid,n)=>Math.max(4,(48-n)*.85);
    rt = worth/price a neutral GM needs, rp = how much a vacancy at a starting spot forgives, rc = how much fully idle cap forgives, age = oldest player any team will re-sign.
    Tried and rejected (6 seeds x 25 seasons): shorter deals for decliners and longer deals for risers (every deal that expires early is another chance to lose the player, and long deals lock talent
    in the top teams), ordering scarce cap by surplus, a flat gate with no cap or vacancy forgiveness (bottom teams lost their stars to the best teams in free agency). */
-const RSN={on:1,rt:.86,rp:.10,rc:.16,age:34};
-function projOvr(p,t){const yu=Math.max(0,p.pk-p.age);   /* expected rating t seasons out: the young grow toward their ceiling, the rest decline after their peak */
-  return p.ovr+Math.min(Math.max(0,p.pot-p.ovr),2*Math.min(t,yu))*.55-1.2*posDn(p)*(p.age>=p.pk?t:Math.max(0,t-yu));}
+const RSN={on:1,rt:.86,rp:.10,rc:.16,age:35};
+function projOvr(p,t){   /* expected rating t seasons out, on the development curve: the young close on their ceiling fast, primes hold, then decline */
+  let v=p.ovr;for(let k=0;k<t;k++){const tp=p.pk-(p.age+k);if(tp>0)v+=Math.max(0,p.pot-v)*devUp(tp)*.85;else v-=devDn(tp)*posDn(p)*1.2;}return v;}
 function resignWorth(tid,p,L){ensureDev(p);const dr=Math.max(0,gsk(tid,'dr')),pot=Math.max(p.ovr,p.pot*dr+scout(p).mid*(1-dr)),q={...p,pot};let s=0;
   for(let t=1;t<=L;t++)s+=askSalary({...p,ovr:Math.round(projOvr(q,t))});return s/L;}   /* average price of the player he is expected to be over each year of the deal */
 function aiResign(tid){
@@ -8223,14 +8154,14 @@ function aiResign(tid){
     const dev=p.age<=25&&scout(p).mid>=70?6:0;
     const cs=gsk(tid,'cap'),w=Math.max(0,cs),b=Math.max(0,-cs);ensureDev(p);
     /* sharp GMs know who is about to decline and let him go; weak ones pay for the name */
-    const agePen=Math.max(0,p.age-30)*2*(1-w)+Math.max(0,p.age-p.pk+1)*3.2*(p.dvd||1)*posDn(p)*w;
+    const agePen=Math.max(0,p.age-31)*2*(1-w)+Math.max(0,p.age-p.pk)*3.2*(p.dvd||1)*posDn(p)*w;
     const score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
     const amt=Math.max(.75,r2(Math.max(p.neg.d*(p.neg.walk?1.1:1)*(1-.1*w+.35*b),ECO.disc&&p.neg.u?p.neg.u*(p.neg.walk?1.1:1)*.88:0)));   /* never below the league minimum; org discount and GM skill together never take more than 12% off the undiscounted price */
     const len=p.age>=30?Math.min(5,p.neg.y+Math.round(2*Math.max(0,-cs))):p.neg.y;
     const wo=RSN.on?resignWorth(tid,p,len):0,need=at.length<st?1:Math.max(0,Math.min(1,(p.ovr-bar)/6));
     return {p,score,amt,len,wo,need};
   }).sort((a,b)=>b.score-a.score).forEach(x=>{
-    const gk=!!x.p.gx&&x.p.ovr>=78&&!x.p.neg.leave&&!x.p.req,
+    const gk=false,
       ok=!RSN.on||(x.p.age<=RSN.age&&x.wo>=x.amt*(RSN.rt-RSN.rp*x.need-RSN.rc*Math.max(0,Math.min(1,(capNow()-reserve(tid,keep.length+1)-payroll(tid)-x.amt)/(.2*capNow())))+.05*cs0)),   /* idle cap has no better use: a team with room to spare forgives a modest overpay, a team up against the cap does not */
       want=gk||(!x.p.neg.leave&&x.score>0&&x.p.age<=(RSN.on?RSN.age:33)&&ok&&(!x.p.neg.walk||x.score>=8)&&!(R()<Math.max(0,-gsk(tid,'cap'))*.4));   /* weak GMs let good players walk */
     if(want&&(gk||payroll(tid)+x.amt<=capNow()-reserve(tid,keep.length+1))){x.p.salary=x.amt;x.p.yrs=x.len;
@@ -8247,7 +8178,7 @@ function aiOption(tid){
   ex.sort((a,b)=>b.ovr-a.ovr).forEach(p=>{
     const price=optPrice(p),at=keep.filter(x=>x.pos===p.pos).sort((a,b)=>b.ovr-a.ovr),st=POS[p.pos].start,bar=at.length<st?40:at[st-1].ovr;
     const dev=p.age<=25&&scout(p).mid>=70?6:0,cs=gsk(tid,'cap'),w=Math.max(0,cs),b=Math.max(0,-cs);ensureDev(p);
-    const agePen=Math.max(0,p.age-30)*2*(1-w)+Math.max(0,p.age-p.pk+1)*3.2*(p.dvd||1)*posDn(p)*w,score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
+    const agePen=Math.max(0,p.age-31)*2*(1-w)+Math.max(0,p.age-p.pk)*3.2*(p.dvd||1)*posDn(p)*w,score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
     if(score>0&&payroll(tid)+price<=capNow()-reserve(tid,keep.length+1)){optTake(p,price);keep.push(p);
       logTx({k:'sign',tid,pid:p.id,txt:`${cn(T(tid))} picked up the option on ${p.pos} ${fname(p)} (${p.ovr}): ${money(price)} for one more year.`});}
     else delete p.opt;
@@ -8292,7 +8223,7 @@ function aiExtend(tid){if(tid===G.user||!EXT.on)return;const cs=gsk(tid,'cap'),b
 function aiCapCleanup(tid){
   if(capRoom(tid)>=14+10*gsk(tid,'cap'))return;   /* disciplined GMs clear space early; reckless ones wait until it hurts */
   if(capRoom(tid)<6)try{salaryDump(tid);}catch(e){}
-  roster(tid).filter(p=>p.yrs>0&&!p.gx&&p.age>=31&&p.salary>=4&&p.salary>askSalary(p)*1.6).sort((a,b)=>(b.salary-askSalary(b))-(a.salary-askSalary(a))).slice(0,2).forEach(p=>{
+  roster(tid).filter(p=>p.yrs>0&&p.age>=31&&p.salary>=4&&p.salary>askSalary(p)*1.6).sort((a,b)=>(b.salary-askSalary(b))-(a.salary-askSalary(a))).slice(0,2).forEach(p=>{
     const best=roster(tid).filter(x=>x.pos===p.pos).sort((a,b)=>b.ovr-a.ovr)[0];if(best===p)return;
     if(cutFree(p)<4||deadLaterOf(p)>cutFree(p))return;   /* not worth it once dead money is counted */
     logTx({k:'release',tid,pid:p.id,txt:`${cn(T(tid))} released ${p.pos} ${fname(p)} (${p.ovr}) to clear cap space.`});toFA(p,.85);});
@@ -8335,7 +8266,10 @@ function genDraftClass(){
   G.dclassV={y:G.year,v:Math.round(vint*10)/10,pos:Object.fromEntries(Object.entries(pvs).map(([k,x])=>[k,Math.round(x*10)/10]))};
   const pros=[];for(let i=0;i<Math.round(G.teams.length*ROUNDS*1.45);i++){const pos=posWeighted();const sh=(pos==='K'||pos==='P'?0:vint)+(pvs[pos]||0);const p=mkPlayer(pos,(pos==='K'||pos==='P'?60:54)-dft*1.6+sh+gauss()*7,ri(21,23));
     p.ovr=clamp(p.ovr,40,77);{const z=R();let big=z>=.17&&z<.28;if(z<.17){p.bust=1;p.pot=clamp(p.ovr-ri(2,9),35,99);}else{const gn=GENX.tail?clamp(Math.round(GENX.tm*Math.exp(GENX.tail*gauss()-GENX.tail*GENX.tail/2)),2,38):(z<.28?ri(21,34):ri(4,23));if(GENX.tail)big=gn>=21;p.pot=clamp(p.ovr+gn-Math.round(dft*1.2)+Math.round(sh*.8),p.ovr,99);}p.se=Math.round((gauss()*5.5+(z<.17?4:big?-4:0))*10)/10;}
-    {const bump=ri(2,5)+clamp((p.pot-70)/8,0,3);p.ovr=clamp(Math.round(p.ovr+bump),44,80);if(p.pot<p.ovr+1)p.pot=Math.min(99,p.ovr+ri(1,3));}
+    if(!p.bust){const gk=DEV.gkLo+(DEV.gkHi-DEV.gkLo)*clamp((p.ovr-DEV.gr0)/(DEV.gr1-DEV.gr0),0,1);p.pot=Math.max(p.ovr,Math.round(p.ovr+(p.pot-p.ovr)*gk));}
+    {const bump=ri(2,5)+clamp((p.pot-70)/8,0,3);p.ovr=clamp(Math.round(p.ovr+bump),44,80);
+      p.ovr=clamp(Math.round(p.ovr+clamp((p.ovr-DEV.e0)*DEV.ent,0,DEV.eMax)),44,86);   /* the better the prospect, the more ready he is */
+      if(p.pot<p.ovr+1)p.pot=Math.min(99,p.ovr+ri(1,3));}
     /* most busts fool the scouts: on the board he looks like any other prospect with room to grow. Only the sharpest front offices see through it */
     if(p.bust&&R()<.6){const fk=clamp((p.pk-p.age)/5,.4,1);p.se=Math.round(ri(9,20)/fk*10)/10;}
     const f=ri(2,7);p.lo=clamp(p.ovr-ri(0,f),35,99);p.hi=p.lo+f;p.col=pick(COLLEGES);pros.push(p);}
@@ -8344,7 +8278,6 @@ function genDraftClass(){
      Who ends up with them depends only on who spots them. */
   {const n=G.teams.length,pool=shuffle(pros.filter(p=>p.brk>n*3&&p.brk<=n*ROUNDS&&p.pos!=='K'&&p.pos!=='P'&&!p.bust)),k=2+(R()<.5?1:0);
     pool.slice(0,k).forEach(p=>{ensureDev(p);const f=clamp((p.pk-p.age)/5,0,1),np=clamp(p.ovr+ri(24,30),p.ovr,99);if(f>.2&&np>p.pot){p.se=Math.round(((p.se||0)-(np-p.pot)/f)*10)/10;p.pot=np;p.gem=1;}});}
-  if(iconDue()&&iconCrown(pros)&&G.iconMade!==G.year){G.iconMade=G.year;G.iconNext=G.year+ri(ICON_MIN,ICON_MAX);}
   return pros;
 }
 function goToDraft(){
@@ -8362,14 +8295,14 @@ function scout(p){
   ensureDev(p);
   const r=seeded(p.id*7+13),n1=(r()+r()+r()-1.5)*2;
   const yrs=Math.max(0,p.pk-p.age),u=yrs>0?clamp(1.5+yrs*1.4,2,11):1;
-  const mid=Math.max(p.gx&&p.age<=p.pk?97:0,p.pot+n1*u*.4+(p.se||0)*clamp((p.pk-p.age)/5,0,1));
+  const mid=Math.max(0,p.pot+n1*u*.4+(p.se||0)*clamp((p.pk-p.age)/5,0,1));
   const lo=clamp(Math.max(Math.round(mid-u*.55),p.ovr),35,99),hi=clamp(Math.max(Math.round(mid+u*.55),lo),35,99);
   return {lo,hi,mid:(lo+hi)/2,yrs,u,
     conf:u<=3?'High':u<=6?'Medium':'Low',stage:yrs>0?'rising':p.age<=p.pk+1?'prime':'declining'};
 }
-const potLabel=p=>{if(p.gx)return 'Icon';const m=scout(p).mid;return m>=96?'Generational':m>=88?'Franchise':m>=80?'Elite':m>=70?'Starter':'Bench';};
+const potLabel=p=>{const m=scout(p).mid;return m>=96?'Generational':m>=88?'Franchise':m>=80?'Elite':m>=70?'Starter':'Bench';};
 const potChip=p=>{const l=potLabel(p);return `<span class="plab ${l.toLowerCase()}">${l}</span>`;};
-const potWord=p=>p.gx?'once-in-a-decade':potLabel(p).toLowerCase();   /* for prose */
+const potWord=p=>potLabel(p).toLowerCase();   /* for prose */
 function originText(p){const o=p.org;if(!o)return '';
   if(o.t==='d')return `Drafted ${o.y} · Round ${o.rd}, pick ${o.pk} by ${G.teams[o.tid]?T(o.tid).city+' '+T(o.tid).name:'—'}`;
   return `Undrafted free agent · ${o.y}`;}
@@ -8383,7 +8316,6 @@ const potStr=p=>{const e=scout(p);return e.lo===e.hi?`${e.lo}`:`${e.lo}–${e.hi
 const rookieSal=i=>r2(i<32?4.6-i*.1:i<64?1.3:i<96?.95:.8);
 function draftPlayer(tid,pid){
   const D=G.draft,i=D.pros.findIndex(p=>p.id===pid);if(i<0)return;
-  if(D.pros[i].gx){const q=D.pros[i];(G.icons=G.icons||[]).push({id:q.id,n:`${q.f} ${q.l}`,pos:q.pos,y:G.year,tid});}
   {const n=G.teams.length,ui=G.picks.findIndex(q=>q.y===G.year&&q.rd===Math.floor(D.idx/n)+1&&q.orig===D.orig[D.idx]);if(ui>=0)G.picks.splice(ui,1);}
   const need0=teamNeeds(tid).slice(0,4).some(n=>n.pos===D.pros[i].pos);
   const p=D.pros.splice(i,1)[0];p.org={t:'d',y:G.year,rd:Math.floor(D.idx/G.teams.length)+1,pk:D.idx+1,tid};p.tid=tid;p.salary=rookieSal(D.idx);p.yrs=4;if(ECO.opt&&D.idx<G.teams.length)p.opt=1;p.s=blankStats();delete p.lo;delete p.hi;p.rk=G.year;
@@ -8519,7 +8451,7 @@ function aiManage(tid,splurge){
   }
   guard=0;
   while(roster(tid).length<42&&capRoom(tid)<.75&&guard++<10){const top=new Set(roster(tid).slice().sort((a,b)=>b.ovr-a.ovr).slice(0,12).map(p=>p.id));
-    const c=roster(tid).filter(p=>!top.has(p.id)&&!p.gx).sort((a,b)=>(b.salary-askSalary(b)*.5)-(a.salary-askSalary(a)*.5))[0];if(!c)break;toFA(c,.9);
+    const c=roster(tid).filter(p=>!top.has(p.id)).sort((a,b)=>(b.salary-askSalary(b)*.5)-(a.salary-askSalary(a)*.5))[0];if(!c)break;toFA(c,.9);
     for(let i=0;i<3&&capRoom(tid)>=.75;i++){let fa=bestFA(c.pos,.75)||genFA(c.pos,48);fa.ask=.75;fa.askY=1;sign(fa,tid);}}
   while(roster(tid).length<46){let fa=bestFA(null,capRoom(tid));if(!fa&&capRoom(tid)>=.75){fa=genFA(null,48);fa.ask=.75;fa.askY=1;}if(!fa)break;sign(fa,tid);}
   r=roster(tid);while(r.length>RMAX){const st=new Set(starterIds(tid));const p=r.filter(x=>!st.has(x.id)&&(out(x)||healthyAt(tid,x.pos)>REQ[x.pos])).sort((a,b)=>a.ovr-b.ovr)[0]||r.slice().sort((a,b)=>a.ovr-b.ovr)[0];toFA(p,.9);r=roster(tid);}
@@ -8604,7 +8536,7 @@ function startFA(){
   G.players.filter(p=>p.tid===null).forEach(p=>{p.ask=r2(Math.max(.75,askSalary(p)));p.askY=contractYears(p);});
   G.phase='fa';ensurePicks();
   /* stars who want out are shopped, never simply cut: their teams take the best offer they can find, and anyone left stays on the trade block */
-  try{const sm=strengthMap(),cands=shuffle(G.players.filter(p=>p.tid!=null&&p.tid!==G.user&&p.yrs>0&&p.ovr>=80&&p.age>=26&&!out(p)&&!tradedNow(p)&&(p.req||(!p.gx&&sm[p.tid]<.45)))).sort((a,b)=>(b.req?1:0)-(a.req?1:0)).slice(0,4);
+  try{const sm=strengthMap(),cands=shuffle(G.players.filter(p=>p.tid!=null&&p.tid!==G.user&&p.yrs>0&&p.ovr>=80&&p.age>=26&&!out(p)&&!tradedNow(p)&&(p.req||sm[p.tid]<.45))).sort((a,b)=>(b.req?1:0)-(a.req?1:0)).slice(0,4);
     cands.forEach(p=>{if(!p.req){p.req=true;addNews(`${p.pos} ${fname(p)} (${T(p.tid).abbr}) has requested a trade.`);(G.wkEv=G.wkEv||[]).push({k:'req',pid:p.id,tid:p.tid});}shopPlayer(p);});}catch(e){console.error(e);}
   aiTradeTick(10);refreshOffers();
   G.fae={stage:'offer',offers:[],results:null,str:strengthMap(),pre:Object.fromEntries(G.teams.map(t=>[t.id,teamRatings(t.id).ovr]))};_faF=new Map();
@@ -8692,9 +8624,9 @@ function tradeValue(p){
   /* projected rating: young players get partial credit for their ceiling */
   const pot=scout(p).mid,gw=p.age<=22?.55:p.age<=24?.4:p.age<=26?.2:0,eff=p.ovr+Math.max(0,pot-p.ovr)*gw;
   const base=Math.pow(Math.max(0,eff-56),2);
-  const a=ageAdj(p),ageF=a<=26?1:a<=28?.92:a===29?.75:a===30?.6:a===31?.48:a===32?.36:.25;
+  const a=ageAdj(p),ageF=a<=27?1:a<=29?.92:a===30?.75:a===31?.6:a===32?.48:a===33?.36:.25;
   const posF={QB:1.35,K:.12,P:.1}[p.pos]||1;
-  return genTV(p,base*ageF*posF*injF(p)*ctlF(p)-salDrag(p));
+  return base*ageF*posF*injF(p)*ctlF(p)-salDrag(p);
 }
 /* hurt in season: out for the year costs ~45% of his value, a shorter injury a little per week missed */
 function injF(p){if(!inSeason())return p.sus&&p.sus.g>0?clamp(1-.025*p.sus.g,.75,1):1;   /* an offseason suspension is served next season */
@@ -8773,11 +8705,9 @@ function pickSlot(pk){const N=G.teams.length,D=G.draft;
   {const ks=knownSlot(pk);if(ks)return ks;}
   const s=leagueCtx().sm[pk.orig]??.5,f=pk.y>draftYear()?.5+(s-.5)*.5:s;return (pk.rd-1)*N+1+f*(N-1);}
 /* one smooth curve across the whole draft: every earlier pick is worth more than every later one */
-const slotValue=n=>8+414*Math.exp(-n/3)+540*Math.exp(-n/46);   /* fit to measured career value by draft slot (v136 draft model) */
+const slotValue=n=>8+530*Math.exp(-n/3.4)+680*Math.exp(-n/38);   /* fit to measured value by draft slot under the fast development curve (DEV): first-rounders now help at once, so a top pick is worth about a quarter more than it was, a second-rounder the same, and a late pick (a depth player) a little less */
 function pickValue(pk,tid){
   let v=slotValue(pickSlot(pk))*(pk.y>draftYear()?.9:1);
-  /* the pick that lands the Icon is worth what he is: no one trades up for it */
-  if(pk.own!==G.user&&pk.y===draftYear()&&iconInDraft()&&Math.round(pickSlot(pk))===(G.phase==='draft'&&G.draft?G.draft.idx+1:1))v=Math.max(v,1500)*25;
   if(tid!=null){const m=aiTradeMode(tid);v*=m==='rebuild'?1.25:m==='contend'?.85:1;const s=gsk(tid,'tr');v*=s>=0?1+.08*s:1+.35*s;}return v;   /* weak GMs treat picks as throw-ins */
 }
 function evalTrade(){
@@ -9184,7 +9114,7 @@ function mainTeam(p){const c={};(p.hist||[]).forEach(h=>{c[h.t]=(c[h.t]||0)+1;})
 function hofConsider(ret){
   G.hof=G.hof||[];const cm=champAbbrs();
   ret.filter(p=>(p.hist||[]).length).map(p=>({p,sc:hofScore(p,cm)})).filter(x=>x.sc>=HOF_LINE).sort((a,b)=>b.sc-a.sc).forEach(({p,sc})=>{
-    const tid=mainTeam(p),snap=JSON.parse(JSON.stringify({id:p.id,f:p.f,l:p.l,pos:p.pos,age:p.age,ovr:p.ovr,hist:p.hist,car:p.car,aw:p.aw||[],org:p.org,gx:p.gx}));
+    const tid=mainTeam(p),snap=JSON.parse(JSON.stringify({id:p.id,f:p.f,l:p.l,pos:p.pos,age:p.age,ovr:p.ovr,hist:p.hist,car:p.car,aw:p.aw||[],org:p.org}));
     snap.tid=tid;G.hof.push({p:snap,y:G.year,sc:Math.round(sc),rings:ringsOf(p,cm),peak:Math.max(...p.hist.map(h=>h.o)),y0:p.hist[0].y,y1:p.hist[p.hist.length-1].y,unv:false});
     addNews(`${p.pos} ${fname(p)} retired as a future Hall of Famer.`);});
 }
@@ -9999,8 +9929,8 @@ function renderHome(){
     h+=poStories();
   }else if(G.phase==='resign'){
     const ot=UI.offTab==='news'?'news':'resign';
-    {let glow=false;try{ensureMock();glow=!!iconInDraft()&&G.iconSeen!==G.year;if(glow&&ot==='news'){G.iconSeen=G.year;glow=false;}}catch(e){}
-    h+=`<div class="seg">${[['resign','Re-sign'],['news','Offseason news']].map(([k,l])=>`<button class="${ot===k?'on':''}${k==='news'&&glow?' iconnews':''}" data-act="offTab" data-v="${k}">${l}</button>`).join('')}</div>`;}
+    {try{ensureMock();}catch(e){}
+    h+=`<div class="seg">${[['resign','Re-sign'],['news','Offseason news']].map(([k,l])=>`<button class="${ot===k?'on':''}" data-act="offTab" data-v="${k}">${l}</button>`).join('')}</div>`;}
     if(ot==='news')h+=offseasonStories()||'<div class="card"><div class="empty">No offseason news yet.</div></div>';
     else{
     const exp=roster(G.user).filter(p=>p.yrs<=0).sort((a,b)=>b.ovr-a.ovr);
@@ -10094,7 +10024,6 @@ const gwLast=t=>(t.hist||[]).filter(h=>h.y===G.year-1).slice(-1)[0]||null;
 const gwPct=t=>t.w+t.l?t.w/(t.w+t.l):0;
 const gwDivRank=t=>G.teams.filter(x=>x.conf===t.conf&&x.div===t.div).sort((a,b)=>gwPct(b)-gwPct(a)||(b.pf-b.pa)-(a.pf-a.pa)).indexOf(t)+1;
 const gwGB=(t,lead)=>((lead.w-t.w)+(t.l-lead.l))/2;
-function gwIcons(tid){const st=new Set(starterIds(tid));return roster(tid).filter(p=>p.gx&&st.has(p.id)&&iconOK(p));}
 /* how much a game matters, and why. Higher is better. */
 function gotwRate(g,wk,C){
   const H=T(g.h),A=T(g.a),gp=wk-1,hooks=[],add=(k,w,o)=>hooks.push({k,w,...o}),has0=k=>hooks.some(x=>x.k===k);
@@ -10114,7 +10043,6 @@ function gotwRate(g,wk,C){
   const lb=C.bowl;if(lb&&[lb.champ,lb.ru].includes(g.h)&&[lb.champ,lb.ru].includes(g.a)&&!C.seenRematch){v+=wk===1?12:7;add('rematch',97,{no:C.bowlNo,sc:lb.sc,champ:lb.champ,ru:lb.ru});}
   else if(lb&&(g.h===lb.champ||g.a===lb.champ)){v+=wk===1?6:1;add('champ',wk===1?75:28,{t:lb.champ});}
   const qh=C.stars[g.h].qb,qa=C.stars[g.a].qb;if(qh&&qa&&qh.ovr>=86&&qa.ovr>=86){v+=4+(qh.ovr+qa.ovr-172)*.3;add('qbduel',58+(qh.ovr+qa.ovr-172),{});}
-  const ic=gwIcons(g.h).concat(gwIcons(g.a));if(ic.length){v+=5*ic.length;add('icon',74,{pid:ic[0].id,t:ic[0].tid});}
   [H,A].forEach(t=>{const s=gwStreak(t.id),o=t===H?A:H;if(s>=4&&gwPct(o)>=.55&&!(!t.l&&has0('unb1')))add('streak',50+s*3,{t:t.id,n:s,best:s>=C.maxStreak});});
   if(gp>=3){const ro=C.rk.o,rd=C.rk.d;if(ro(g.a)<=3&&rd(g.h)<=3)add('offdef',57,{o:g.a,d:g.h});else if(ro(g.h)<=3&&rd(g.a)<=3)add('offdef',57,{o:g.h,d:g.a});}
   if(Math.abs(wp-.5)<.06&&q>-1)add('coin',44,{});
@@ -10199,7 +10127,6 @@ function gotwStory(wk,P){
       case 'rematch':return ['cup',`${CUP} rematch`,`${cn(T(x.champ))} beat ${cn(T(x.ru))} ${x.sc||''} in ${CUP} ${roman(Math.max(1,x.no||1))}.`];
       case 'champ':return ['cup','The defending champions',`${cn(t)} won it all last season.`];
       case 'qbduel':return ['qb','Quarterback duel',`${SA.qb.l} (${SA.qb.ovr}) vs. ${SH.qb.l} (${SH.qb.ovr}).`];
-      case 'icon':{const p=anyP(x.pid);return ['icon','An Icon on the field',p?`${fname(p)}, ${cn(T(p.tid))} ${p.pos}.`:''];}
       case 'streak':return ['fire',`${cap1(nWord(x.n))} straight wins`,gp-x.n>=1?`${cn(t)} ${vb(t,'has','have')} not lost since Week ${gp-x.n}.`:`${cn(t)} ${vb(t,'has','have')} not lost all season.`];
       case 'offdef':return ['shield','Offense vs. defense',`No. ${rk.o(x.o)} scoring offense (${T(x.o).abbr}) vs. No. ${rk.d(x.d)} defense (${T(x.d).abbr}).`];
       case 'coin':return ['coin','A true coin flip',`Our model: ${fxPct(1-wpH)} to ${fxPct(wpH)}.`];
@@ -11178,13 +11105,13 @@ function mockStory(){
   const pros=prosNow();if(!pros.length)return null;try{ensurePicks();}catch(e){}
   const ord=draftOrd(),NT=G.teams.length,r=seeded(G.year*523+11),Pk=a=>pickS(r,a.filter(Boolean)),rot=fxRot(r),L=fxLay(),me=G.user,meT=T(me);
   const own=(rd,orig)=>{const pk=(G.picks||[]).find(p=>p.y===G.year&&p.rd===rd&&p.orig===orig);return pk?pk.own:orig;};
-  const val=p=>(p.lo+p.hi)/2*.55+scout(p).mid*.45-((p.pos==='K'||p.pos==='P')?40:0)+(p.gx?200:0);   /* nobody passes on an Icon */
+  const val=p=>(p.lo+p.hi)/2*.55+scout(p).mid*.45-((p.pos==='K'||p.pos==='P')?40:0);
   const pool=pros.slice(),taken={},picks=[];
   ord.forEach((orig,i)=>{const tid=own(1,orig),nd=teamNeeds(tid).slice(0,4).map(x=>x.pos),got=taken[tid]||[];
     const sc=pool.map(p=>({p,v:val(p)+(nd.includes(p.pos)?5-nd.indexOf(p.pos):0)-(got.includes(p.pos)?8:0)+r()*4})).sort((a,b)=>b.v-a.v),best=sc[0].p;
     pool.splice(pool.indexOf(best),1);(taken[tid]=got).push(best.pos);
     picks.push({n:i+1,tid,p:best,need:nd.indexOf(best.pos),alts:tid===me?sc.slice(1,4).map(x=>x.p.id):null});});
-  const lab=p=>potLabel(p),note=x=>{const p=x.p,t=T(x.tid),brk=p.brk||x.n,top=lab(p)==='Icon'?`An Icon. `:lab(p)==='Generational'?`Generational ceiling. `:'';
+  const lab=p=>potLabel(p),note=x=>{const p=x.p,t=T(x.tid),brk=p.brk||x.n,top=lab(p)==='Generational'?`Generational ceiling. `:'';
     if(brk<=x.n-6)return top+rot('sl',[`Our board has him ${ordn(brk)}. Real value here.`,`A slide stops here. ${ordn(brk)} on our board.`,`He should not be available this late.`]);
     if(brk>=x.n+8)return top+rot('re',[`Earlier than our board (${ordn(brk)}), but the need is real.`,`A reach on paper. ${t.abbr} will not care if he starts.`]);
     if(x.need===0)return top+rot('n0',[`${t.abbr}'s biggest hole is ${p.pos}. Easy match.`,`Day-one starter at the top need.`,`The need and the board line up.`]);
@@ -11194,7 +11121,7 @@ function mockStory(){
   const p1=picks[0].p,t1=T(picks[0].tid),board=pros.slice().sort((a,b)=>(a.brk||999)-(b.brk||999)),top50=board.slice(0,50);
   const cnt={};top50.forEach(p=>{cnt[p.pos]=(cnt[p.pos]||0)+1;});
   const posL=POS_ORDER.filter(k=>k!=='K'&&k!=='P').map(k=>[k,cnt[k]||0]).sort((a,b)=>b[1]-a[1]),deep=posL[0],thin=posL.filter(x=>x[1]<=1).map(x=>x[0]);
-  const qbs=picks.filter(x=>x.p.pos==='QB'),qb10=qbs.filter(x=>x.n<=10).length,blue=picks.filter(x=>['Icon','Generational','Franchise'].includes(lab(x.p))).length,strong=blue>=14,weak=blue<=8;
+  const qbs=picks.filter(x=>x.p.pos==='QB'),qb10=qbs.filter(x=>x.n<=10).length,blue=picks.filter(x=>['Generational','Franchise'].includes(lab(x.p))).length,strong=blue>=14,weak=blue<=8;
   /* the user's picks, every round */
   const myNums=(G.picks||[]).filter(p=>p.y===G.year&&p.own===me).map(p=>(p.rd-1)*NT+ord.indexOf(p.orig)+1).filter(n=>n>0).sort((a,b)=>a-b);
   const mine=picks.find(x=>x.tid===me)||null,needs=winNeeds(me).slice(0,4).map(x=>x.pos);
@@ -11204,7 +11131,6 @@ function mockStory(){
   const rest=pool.filter(p=>p.pos!=='K'&&p.pos!=='P').sort((a,b)=>val(b)-val(a)).slice(0,6);
   const slide=picks.filter(x=>(x.p.brk||x.n)<=x.n-6).sort((a,b)=>(b.n-b.p.brk)-(a.n-a.p.brk))[0],reach=picks.filter(x=>(x.p.brk||x.n)>=x.n+8).sort((a,b)=>(b.p.brk-b.n)-(a.p.brk-a.n))[0];
   const H=[];
-  if(lab(p1)==='Icon')H.unshift(`${fname(p1)} is the Icon of this class, and ${cn(t1)} ${vb(t1,'has','have')} him`);
   if(lab(p1)==='Generational')H.push(`${fname(p1)} is a generational prize, and ${cn(t1)} ${vb(t1,'holds','hold')} the ticket`);
   {const Lt=G.lot&&G.lot.y===G.year?G.lot:null,f=Lt?Lt.pre.indexOf(Lt.ord[0])+1:0;if(f>=5)H.unshift(`a lottery stunner sends No. 1 to ${T(lotOwn(Lt.ord[0])).city}`);}
   if(p1.pos==='QB')H.push(`${cn(t1)} ${vb(t1,'gets','get')} a quarterback at No. 1`);
@@ -11214,22 +11140,8 @@ function mockStory(){
   if(weak)H.push(`a thin class puts scouts to work`);
   if(mine&&mine.n<=6)H.push(`what ${cn(meT)} should do at No. ${mine.n}`);
   H.push(`${fname(p1)} goes first to ${cn(t1)}`,`${cn(t1)} ${vb(t1,'is','are')} on the clock`);
-  const ic=p1.gx?p1:null,IC=ic?(()=>{const cur=roster(t1.id).filter(p=>p.pos===ic.pos).sort((a,b)=>b.ovr-a.ovr)[0]||null,ls=wxLastSeason(t1),tt=wxTitles(t1.id),old=(G.icons||[]).filter(x=>x.id!==ic.id).slice(-3).reverse();
-      const prev=old.map(o=>{const p=G.players.find(q=>q.id===o.id),hh=(G.hof||[]).find(q=>q.p&&q.p.id===o.id),rg=p?ringsOf(p):hh?hh.rings:0;return [o.n,o.pos,o.y,G.teams[o.tid]?T(o.tid).abbr:'',p?`${p.ovr} overall${rg?`, ${rg} title${rg===1?'':'s'}`:''}`:hh?`Hall of Fame${rg?`, ${rg} title${rg===1?'':'s'}`:''}`:'retired'];});
-      return {pid:ic.id,tid:t1.id,cur:cur?cur.id:null,rec:ls?`${ls.w}–${ls.l}`:'',titles:tt,needs:teamNeeds(t1.id).slice(0,3).map(x=>x.pos),prev,n:(G.icons||[]).filter(x=>x.id!==ic.id).length+1};})():null;
-  const h=ic?`Mock draft: ${Pk([`${fname(ic)} is the Icon, and ${cn(t1)} ${vb(t1,'is','are')} on the clock`,`an Icon is coming, and he is headed to ${t1.city}`,`the ${G.year} draft belongs to ${fname(ic)}`,`${t1.city} is about to change, because ${fname(ic)} is an Icon`])}`:`Mock draft: ${Pk(H)}`;
-  if(ic){const cur=anyP(IC.cur),last=IC.prev[0],mineP=t1.id===me;
-    L.b('icon');
-    L.p(`${Pk([`It happens once every ten to twenty years.`,`Every scout in the league agrees, and that almost never happens.`,`There is no debate at the top of this draft.`])} ${fname(ic)}, the ${ic.pos} from ${ic.col}, is an Icon: a prospect who is among the best players on the field from his first snap and stays there for a decade. ${last?`The last one was ${last[0]}, who went to ${last[3]||'the league'} in ${last[2]} (${last[4]}).`:`This league has never seen one before.`} ${Pk([`He grades at ${ic.lo}–${ic.hi} overall today, before he has played a down.`,`He is ${ic.lo}–${ic.hi} overall right now, which would start for most teams tomorrow.`])}`);
-    L.h(Pk([`Where he is going`,`${t1.city} is on the clock`,`The team that gets him`]));
-    L.p(`${cn(t1)} ${vb(t1,'holds','hold')} the first pick${IC.rec?` after going ${IC.rec}`:''}. ${cur?`${fname(cur)} (${cur.ovr} overall, age ${cur.age}) is the ${ic.pos} there now. ${Pk([`He will not be for long.`,`That changes on draft night.`,`He knows what is coming.`])}`:`They do not have a real answer at ${ic.pos} today.`} ${IC.titles?`${cn(t1)} ${vb(t1,'has','have')} won ${IC.titles===1?'one title':nWord(IC.titles)+' titles'}, and this is how a franchise wins the next one.`:lgAge()>=3?`${cn(t1)} ${vb(t1,'has','have')} never won a title. This is the kind of pick that ends that.`:`This is the kind of pick a franchise builds ten years around.`} ${mineP?Pk([`You hold the pick. There is no decision to make.`,`The pick is yours. Do not overthink it.`]):Pk([`Do not bother calling about the pick. Every team that has asked got the same answer: it is not for sale.`,`Teams have called about trading up. ${cn(t1)} stopped answering.`,`The pick is not available at any price worth paying, and everyone knows it.`])}`);
-    L.b('iconteam');
-    L.h(Pk([`What comes with it`,`The expectations`,`No pressure`]));
-    L.p(`${Pk([`The expectations are not fair, and they come anyway.`,`Nobody gets to ease into being an Icon.`])} Scouts expect him to be a 90 overall by the end of his first season and among the very best at his position by his third. ${ic.pos==='QB'?`Icon quarterbacks win MVPs, and they win in January.`:`Players like this make All-Pro teams for a decade, and they decide playoff games.`} ${Pk([`Anything short of a title window in ${t1.city} within three years will be called a disappointment.`,`In ${t1.city}, the conversation is already about championships, plural.`,`The jersey will be the best seller in the league before he signs.`])}`);
-    L.b('iconx');L.b('q0');
-    L.h(Pk([`Everybody else`,`The draft starts at No. 2`,`After the Icon`]));
-    L.p(`${Pk([`For the other ${NT-1} teams, the draft starts at No. 2.`,`The rest of the first round is a normal draft. It just starts one pick late.`])} ${strong?`It is a strong class behind him, with ${nWord(blue-1)} more prospects we grade as franchise players or better.`:weak?`It is a thin class behind him, which makes the gap at the top look even bigger.`:`Behind him it is a solid class, with ${nWord(Math.max(1,blue-1))} more blue-chip prospect${blue-1===1?'':'s'}.`} Here are all ${NT} picks, with the order now final.`);
-  }else L.p(Pk([`The season just ended, which means draft season just started. Here is our projection of the ${G.year} first round, all ${NT} picks, with the order now final.`,
+  const h=`Mock draft: ${Pk(H)}`;
+  L.p(Pk([`The season just ended, which means draft season just started. Here is our projection of the ${G.year} first round, all ${NT} picks, with the order now final.`,
     `The confetti is barely swept up and the scouts are already back on the road. With the draft order set, here is how we see the ${G.year} first round.`,
     `It is never too early. The order is locked, the tape is in, and this is how we see the first ${NT} picks of the ${G.year} draft going.`])+' '+
     (strong?Pk([`It is a strong year to be picking early: we count ${nWord(blue)} first-round prospects with franchise-level ceilings.`,`The top of this class is loaded, with ${nWord(blue)} prospects we grade as franchise players or better.`])
@@ -11241,10 +11153,10 @@ function mockStory(){
         mi=Lt.pre.includes(me)||Lt.pre.some(t=>lotOwn(t)===me),myT=Lt.ord.find(t=>lotOwn(t)===me);
       L.p(`${from===1?`The lottery held to form at the top: ${nm(w)} kept the first pick.`:`The lottery delivered a jolt: ${nm(w)} jumped from No. ${from} to No. 1 on ${pc}% odds.`}${ups.length?` ${ups.length>1?ups.slice(0,-1).map(nm).join(', ')+' and '+nm(ups[ups.length-1]):nm(ups[0])} also climbed into the top ${LOT_DRAWS}.`:''}${fall&&fall.d>0?` ${nm(fall.t)} ${vb(T(lotOwn(fall.t)),'was','were')} the big loser, sliding from No. ${Lt.pre.indexOf(fall.t)+1} to No. ${Lt.ord.indexOf(fall.t)+1}.`:''}${mi&&myT!=null?` ${(()=>{const a=Lt.pre.indexOf(myT)+1,b2=Lt.ord.indexOf(myT)+1;return b2<a?`You moved up from No. ${a} to No. ${b2}.`:b2>a?`You slipped from No. ${a} to No. ${b2}.`:`You stayed at No. ${b2}.`;})()}`:''}`);}}
   L.b('room');
-  L.h(ic?Pk([`Picks two through five`,`The next four`]):Pk([`The top of the board`,`No. 1, and what follows`,`Where it starts`]));
-  if(!ic)L.p(`${Pk([`${cn(t1)} ${vb(t1,'holds','hold')} the first pick after going ${wxLastSeason(t1)?`${wxLastSeason(t1).w}–${wxLastSeason(t1).l}`:'through a rough year'}, and we have them taking ${p1.pos} ${fname(p1)} out of ${p1.col}.`,`At No. 1, we have ${cn(t1)} taking ${fname(p1)}, the ${p1.pos} from ${p1.col}.`])} ${Pk([`Scouts see ${aOf(lab(p1)[0]==='E'?8:1)} ${lab(p1).toLowerCase()}-level ceiling and a player who is ${p1.lo}–${p1.hi} overall right now.`,`He grades out at ${p1.lo}–${p1.hi} overall today with ${aOf(lab(p1)[0]==='E'?8:1)} ${lab(p1).toLowerCase()} ceiling.`])} ${picks[0].need>=0?`It also happens to be a position ${cn(t1)} ${vb(t1,'needs','need')}.`:`It is not their biggest need. He is too good for that to matter.`}`);
+  L.h(Pk([`The top of the board`,`No. 1, and what follows`,`Where it starts`]));
+  L.p(`${Pk([`${cn(t1)} ${vb(t1,'holds','hold')} the first pick after going ${wxLastSeason(t1)?`${wxLastSeason(t1).w}–${wxLastSeason(t1).l}`:'through a rough year'}, and we have them taking ${p1.pos} ${fname(p1)} out of ${p1.col}.`,`At No. 1, we have ${cn(t1)} taking ${fname(p1)}, the ${p1.pos} from ${p1.col}.`])} ${Pk([`Scouts see ${aOf(lab(p1)[0]==='E'?8:1)} ${lab(p1).toLowerCase()}-level ceiling and a player who is ${p1.lo}–${p1.hi} overall right now.`,`He grades out at ${p1.lo}–${p1.hi} overall today with ${aOf(lab(p1)[0]==='E'?8:1)} ${lab(p1).toLowerCase()} ceiling.`])} ${picks[0].need>=0?`It also happens to be a position ${cn(t1)} ${vb(t1,'needs','need')}.`:`It is not their biggest need. He is too good for that to matter.`}`);
   L.p(`${Pk(['After that:','Behind him:','The next four:'])} ${picks.slice(1,5).map(x=>`${fname(x.p)} (${x.p.pos}, ${x.p.col}) to ${cn(T(x.tid))} at No. ${x.n}`).join('; ')}.`);
-  L.b('board');if(!ic)L.b('q0');
+  L.b('board');L.b('q0');
   L.h(Pk([`The shape of the class`,`Where the talent is`,`Strengths and holes`]));
   L.p(`${Pk([`This is ${aOf(deep[0])} ${deep[0]} class: ${nWord(deep[1])} of our top 50 play the position.`,`If you need ${aOf(deep[0])} ${deep[0]}, this is your year. ${cap1(nWord(deep[1]))} of them are in our top 50.`])} ${thin.length?`It is thin at ${thin.slice(0,3).join(' and ')}, so teams with holes there may have to look to free agency.`:`There is no position without at least a couple of top-50 names.`} ${qbs.length?`${qbs.length===1?`Only one quarterback, ${fname(qbs[0].p)} at No. ${qbs[0].n}, goes in our first round.`:`We have ${nWord(qbs.length)} quarterbacks going in round one, starting with ${fname(qbs[0].p)} at No. ${qbs[0].n}.`}`:`We do not have a single quarterback going in the first round, which tells you what scouts think of the group.`}`);
   L.b('pos');
@@ -11260,13 +11172,12 @@ function mockStory(){
     else L.p(`${cn(meT)} ${vb(meT,'does','do')} not hold a pick in this draft yet. Tap any prospect to open his scouting report anyway.`);}
   L.p(Pk([`One warning: free agency comes first. Needs will change, and so will the real board.`,`Remember that rosters will change before draft night. Treat this as a projection, not a promise.`,`A lot happens between now and draft night. Free agency alone will rewrite half of these needs.`]));
   const quotes=[[Pk(['A veteran scout','An AGC scout','An NGC scout','A longtime evaluator','A college scouting director']),`on ${fname(p1)}`,qpick(r,[`You can find things he doesn't do well. You have to look pretty hard.`,`He's the cleanest prospect in this class. That doesn't mean he's a sure thing.`,`If he's there, you take him and you go home happy.`,`I've seen him three times in person. He was the best player on the field all three.`,`Everybody loves him in January. Ask me again in three years.`])]];
-  if(ic)quotes.unshift([coachN(t1),`${cn(t1)} general manager`,qpick(r,[`We know who we like. Everybody knows who we like.`,`You wait your whole career to be in this spot. We are not going to get cute.`,`I have slept very well since the season ended.`,`People keep asking what it would take. I keep saying there is no number.`])]);
   
-  return mkStory({k:'mock',tag:'Mock draft',s:140,h,dek:Pk([`All ${NT} first-round picks, the best fits for ${cn(meT)}, and where this class is strong.`,`Every first-round pick projected, plus scouting reports on the whole class.`,`Round one projected, your pick, and the names to know.`].concat(ic?[`An Icon at No. 1, the team that gets him, and all ${NT} first-round picks.`,`Everything on ${fname(ic)}, where he is headed, and the rest of round one.`,`The once-a-decade prospect, the franchise he changes, and the full first round.`]:[]).slice(ic?3:0)),
+  return mkStory({k:'mock',tag:'Mock draft',s:140,h,dek:Pk([`All ${NT} first-round picks, the best fits for ${cn(meT)}, and where this class is strong.`,`Every first-round pick projected, plus scouting reports on the whole class.`,`Round one projected, your pick, and the names to know.`]),
     body:L.body,lay:L.lay,quotes,
-    fx:{icon:IC,picks:picks.map(x=>[x.n,x.tid,x.p.id,x.note]),room:{nums:myNums,first,proj,alts,needs,in1:!!mine},pos:posL,rest:rest.map(p=>p.id),top3:picks.slice(0,3).map(x=>[x.p.id,x.tid]),av:Math.floor(r()*3)},
+    fx:{picks:picks.map(x=>[x.n,x.tid,x.p.id,x.note]),room:{nums:myNums,first,proj,alts,needs,in1:!!mine},pos:posL,rest:rest.map(p=>p.id),top3:picks.slice(0,3).map(x=>[x.p.id,x.tid]),av:Math.floor(r()*3)},
     
-    facts:[[ic?'The Icon':'No. 1',p1.l],['Your first pick',first?`#${first}`:'—'],['Deepest position',deep[0]],['Blue chips',blue]],tids:[t1.id],act:null});
+    facts:[['No. 1',p1.l],['Your first pick',first?`#${first}`:'—'],['Deepest position',deep[0]],['Blue chips',blue]],tids:[t1.id],act:null});
 }
 
 /* ---------- rendering: layouts and visual blocks ---------- */
@@ -11322,17 +11233,6 @@ function fxBlock(x,k){
         <div class="fx-wp"><i style="width:${ap}%;background:var(--ca)"></i><i style="width:${100-ap}%;background:var(--cn)"></i></div><div class="fx-wl"><b>${ap}%</b><span>Win probability</span><b>${100-ap}%</b></div></div>`;}
   }
   if(x.k==='mock'){
-    if(k==='icon'&&F.icon){const I=F.icon,p=anyP(I.pid),t=T(I.tid);if(!p)return '';
-      return `<div class="icx" style="--tc:${fxCol(t)}"><i class="icx-sh"></i><div class="icx-top"><span class="plab icon">Icon</span></div>
-        <button class="icx-main" data-act="player" data-v="${p.id}"><span class="icx-face">${faceSVG(p)}</span><span class="icx-id"><b>${fname(p)}</b><small>${p.pos} · ${p.col||''} · Age ${p.age}</small><span class="icx-ovr"><i>${p.lo!=null?`${p.lo}–${p.hi}`:p.ovr}</i> overall today</span></span></button>
-        <button class="icx-to" data-act="team" data-v="${t.id}"><small>Headed to</small>${badge(t,'sm')}<b>${t.city} ${t.name}</b></button></div>`;}
-    if(k==='iconteam'&&F.icon){const I=F.icon,p=anyP(I.pid),c=anyP(I.cur),t=T(I.tid);if(!p)return '';
-      return `<div class="fx-card icx-tm" style="--tc:${fxCol(t)}"><div class="fx-eb"><span>${cn(t)} at ${p.pos}</span></div>
-        <div class="icx-vs">${c?`<button data-act="player" data-v="${c.id}">${ph(c,'sm')}<b>${fname(c)}</b><small>Now · age ${c.age}</small><i>${c.ovr}</i></button>`:`<div><b>Nobody</b><small>Now</small><i>—</i></div>`}<em>→</em><button class="new" data-act="player" data-v="${p.id}">${ph(p,'sm')}<b>${fname(p)}</b><small>Draft night</small><i>${p.lo!=null?p.hi:p.ovr}</i></button></div>
-        <div class="kv icx-kv"><div><b>${I.rec||'—'}</b><span>Last season</span></div><div><b>${I.titles}</b><span>Titles</span></div><div><b>${(I.needs||[]).join(' · ')||'—'}</b><span>Biggest needs</span></div></div></div>`;}
-    if(k==='iconx'&&F.icon){const I=F.icon;
-      return `<div class="fx-card icx-ex"><div class="fx-eb"><span>What scouts expect</span></div><div class="icx-tl"><div><b>90+</b><span>Overall by the end of year one</span></div><div><b>99</b><span>Ceiling, by about year three</span></div><div><b>12–15</b><span>Seasons in his prime</span></div></div>
-        ${I.prev&&I.prev.length?`<div class="fx-sub">The Icons before him</div>${I.prev.map(([n,ps,y,ab,ln])=>`<div class="icx-pv"><i>${y}</i><b>${ps} ${n}</b><small>${ab?ab+' · ':''}${ln}</small></div>`).join('')}`:`<div class="fx-sub">The first Icon this league has seen</div>`}</div>`;}
     if(k==='room'&&F.room){const R=F.room,t=T(G.user),pp=anyP(R.proj);
       return `<div class="fx-card fx-room" style="--tc:${fxCol(t)}"><div class="fx-eb"><span>${cn(t)} war room</span></div>
         <div class="fx-rm"><div><small>Your picks</small><div class="fx-nums">${R.nums.length?R.nums.map(n=>`<i>#${n}</i>`).join(''):'<i>None</i>'}</div></div><div><small>Biggest needs</small><div class="fx-nums">${R.needs.map(n=>`<i class="nd">${n}</i>`).join('')}</div></div></div>
@@ -11872,7 +11772,7 @@ function frBlock(x,k){const F=x.fx||{};if(x.k!=='farecap'||!F.rows)return null;
 /* ===================== Draft night recap ===================== */
 function draftGradesStory(){
   const R0=G.draftRecap;if(!R0)return null;const pm=new Map(G.players.map(p=>[p.id,p])),r=seeded(G.year*17+3),Pk=a=>pickS(r,a.filter(Boolean)),rot=fxRot(r),L=fxLay(),NT=G.teams.length,me=G.user,meT=T(me);
-  const sc=l=>{const p=pm.get(l.pid);if(!p)return 0;const brk=l.brk||p.brk||l.n,v=clamp((l.n-brk)/7,-2,2);return v+(l.need?.5:-.25)-((p.pos==='K'||p.pos==='P')&&l.n<=NT*2?1.6:0)+(['Icon','Generational'].includes(potLabel(p))?.4:0);};
+  const sc=l=>{const p=pm.get(l.pid);if(!p)return 0;const brk=l.brk||p.brk||l.n,v=clamp((l.n-brk)/7,-2,2);return v+(l.need?.5:-.25)-((p.pos==='K'||p.pos==='P')&&l.n<=NT*2?1.6:0)+(['Generational'].includes(potLabel(p))?.4:0);};
   const note=(l,p)=>{const brk=l.brk||p.brk||l.n;return l.n-brk>=8?rot('v',[`Value pick. Our board had him ${ordn(brk)}.`,`He should have gone earlier. ${ordn(brk)} on our board.`]):brk-l.n>=10?rot('r',[`A reach. We had him ${ordn(brk)}.`,`Early for a player we ranked ${ordn(brk)}.`]):p.pos==='K'||p.pos==='P'?`A specialist this early is hard to defend.`:l.need?rot('n',[`Fills a real need at ${p.pos}.`,`Need and board lined up.`,`${p.pos} was the hole. Not anymore.`]):rot('b',[`Best player available.`,`Took the talent.`,`No need, no problem.`]);};
   const r1=R0.log.slice(0,NT).map(l=>{const p=pm.get(l.pid);return p?[l.n,l.tid,p.id,gradeOf(sc(l)),note(l,p)]:null;}).filter(Boolean);
   const team={};R0.log.forEach(l=>{(team[l.tid]=team[l.tid]||[]).push(sc(l));});
@@ -12134,14 +12034,14 @@ function nextPickAct(){const D=G.draft;if(G.phase!=='draft'||!D||D.order[D.idx]=
 function draftLiveToggle(){clearTimeout(draftTimer);draftTimer=null;if(UI.dLive){UI.dLive=false;if(UI.dReveal!=null){UI.dRevT=setTimeout(()=>{UI.dReveal=null;if(G.phase==='draft')render();},1200);}return;}
   if(G.phase!=='draft')return;if(G.draft.order[G.draft.idx]===G.user){return;}
   UI.dLive=true;draftTimer=setTimeout(draftLiveTick,UI.dReveal!=null?1200:2000);if(UI.dReveal==null)UI.dTm={at:Date.now(),dur:2000};}
-const SCOUT_TAKE={Icon:['Once-in-a-generation talent','An era starts here','Build the next decade on him','The one everybody wants','No debate at the top','Ready to star on day one','A franchise changes tonight','You do not pass on this'],Generational:['Rare, rare talent','Franchise-changer','Can\'t-miss prospect','Generational upside','Once-a-decade player','Hall of Fame tools','Instant game-changer','Best in the class','Scouts are drooling','Built in a lab','Elite in every trait','True difference-maker','Face-of-the-league type','No real weaknesses','Freak athlete, polished','Day-one superstar','The prize of the draft','Worth trading up for'],
+const SCOUT_TAKE={Generational:['Rare, rare talent','Franchise-changer','Can\'t-miss prospect','Generational upside','Once-a-decade player','Hall of Fame tools','Instant game-changer','Best in the class','Scouts are drooling','Built in a lab','Elite in every trait','True difference-maker','Face-of-the-league type','No real weaknesses','Freak athlete, polished','Day-one superstar','The prize of the draft','Worth trading up for'],
   Franchise:['Day-one starter','Pro-ready','High floor, high ceiling','Plug-and-play star','Future Pro Bowler','Polished and productive','Big-game performer','Rare instincts','Elite athlete','Scheme-proof talent','Ready for Week 1','Tone-setter','Leader in the locker room','Explosive playmaker','Smooth, natural mover','Plays faster than he times','Instant upgrade','Cornerstone piece'],
   Starter:['Solid contributor','Upside if he develops','Reliable starter','Smart, tough, coachable','High motor','Good bones, needs polish','Steady and dependable','Starter by Year 2','Scheme fit matters','Plays with an edge','Quietly productive','Good instincts','Workhorse mentality','Ascending prospect','Sneaky value','Technically sound','Plus athlete, still raw','Solid all-around'],
   Bench:['Developmental project','Raw, needs time','Special-teams value','Late-round flier','Camp body with upside','Practice-squad stash','Toolsy but raw','Depth piece','Needs a year or two','Long shot','Small-school sleeper','One trait to build on','Rotational upside','All effort, all the time','Backup ceiling','Worth a flier','Needs a pro weight room','Situational player']};
 const SCOUT_POS={QB:['Big arm','Pinpoint accuracy','Reads it fast','Calm in the pocket','Extends plays','Throws with anticipation'],RB:['Breaks tackles','Home-run speed','Patient runner','Three-down back','Hard to bring down'],WR:['Separates easily','Strong hands','Deep threat','Crisp routes','Wins contested balls'],TE:['Mismatch weapon','Plus blocker','Reliable hands','Red-zone target'],
   OL:['Road grader','Anchor in pass pro','Nasty finisher','Quick feet','Plays with leverage'],DL:['Wins off the snap','Heavy hands','Real pass-rush plan','Collapses the pocket','Hard to block one-on-one'],LB:['Sideline to sideline','Downhill thumper','Coverage linebacker','Always around the ball'],CB:['Sticky in man','Ball hawk','Press specialist','Mirrors receivers'],S:['Rangy center fielder','Big hitter','Disguises coverages','Instinctive in space'],K:['Big leg','Ice in his veins','Automatic inside 50'],P:['Booming leg','Pins it deep','Great hang time']};
 /* scouting blurbs: hashed per player, and never repeated within the same draft board */
-const scoutTake=(p,used)=>{const r=seeded((p.id*2654435761+G.year*97)%1000003);r();r();if(p.gx)return SCOUT_TAKE.Icon[Math.floor(r()*SCOUT_TAKE.Icon.length)];const lab=potLabel(p),pos=SCOUT_POS[p.pos]||[],gen=SCOUT_TAKE[lab]||(lab==='Elite'?SCOUT_TAKE.Franchise:SCOUT_TAKE.Bench);
+const scoutTake=(p,used)=>{const r=seeded((p.id*2654435761+G.year*97)%1000003);r();r();const lab=potLabel(p),pos=SCOUT_POS[p.pos]||[],gen=SCOUT_TAKE[lab]||(lab==='Elite'?SCOUT_TAKE.Franchise:SCOUT_TAKE.Bench);
   const L=r()<.4&&lab!=='Bench'&&pos.length?[...pos,...gen]:[...gen,...pos];const st=Math.floor(r()*L.length);
   for(let k=0;k<L.length;k++){const t=L[(st+k)%L.length];if(!used||!used.has(t)){if(used)used.add(t);return t;}}return L[st];};
 function renderDraft(){
@@ -12170,7 +12070,7 @@ function renderDraft(){
   if(dt==='pros'){const rng=(lo,hi)=>{const a=clamp((lo-40)/55*100,0,100),b=clamp((hi-40)/55*100,0,100);return `<span class="dn-rng"><i class="qb${tierP((lo+hi)/2)}" style="left:${a}%;width:${Math.max(4,b-a)}%"></i></span>`;};
     h+=`<div class="dn-pros">${chips('draftPos')}
     ${(()=>{UI._tkU=new Set();return '';})()}${pros.slice(0,UI.prosAll?120:25).map(p=>{const tk=scoutTake(p,UI._tkU),top=(p.brk||99)<=10;
-      return `<div class="sc-card ${top?'t10':''}${p.gx?' icon':''}" data-act="player" data-v="${p.id}" role="button"><div class="sc-rk"><small>Rank</small><b>${p.brk||'—'}</b></div><button class="sc-face" data-act="player" data-v="${p.id}">${faceSVG(p)}<span class="sc-pos">${p.pos}</span></button>
+      return `<div class="sc-card ${top?'t10':''}" data-act="player" data-v="${p.id}" role="button"><div class="sc-rk"><small>Rank</small><b>${p.brk||'—'}</b></div><button class="sc-face" data-act="player" data-v="${p.id}">${faceSVG(p)}<span class="sc-pos">${p.pos}</span></button>
         <div class="sc-b"><div class="sc-n">${fname(p)}</div><div class="sc-m">${p.col||'—'} · Age ${p.age}</div><div class="sc-l">${potChip(p)}<span class="sc-tk">“${tk}”</span></div>
           <div class="sc-r">${rng(p.lo,p.hi)}<b>${p.lo}–${p.hi}</b><small>OVR</small></div></div>
         <button class="sc-dr ${me?'on':''}" data-act="draft" data-v="${p.id}" ${me?'':'disabled'}>Draft</button></div>`;}).join('')||'<div class="empty">No prospects left at this position.</div>'}
@@ -12555,11 +12455,11 @@ function progModel(p){
   const e=scout(p),drift=talentDrift(),gF=clamp(1-drift*.12,.6,1.2),dF=clamp(1+drift*.18,.8,1.6);
   const starter=p.tid!=null&&starterIds(p.tid).includes(p.id),play=starter?1.15:.85,W=G.sched.length||15;
   const rem=G.phase==='regular'?(W-G.week)/W:['playoffs','done'].includes(G.phase)?0:1;
-  const yearly=(a,v,pot)=>{const tp=p.pk-a;if(tp>0)return Math.max(0,Math.min(pot-v,(pot-v)/(tp+.6)*play*gF));if(tp<-1)return -Math.min(9,Math.min(8,1.5+(-tp-1)*.5)*dF);return .5*gF-.5*dF;};
+  const yearly=(a,v,pot)=>{const tp=p.pk-a;if(tp>0)return Math.max(0,Math.min(pot-v,(pot-v)*devUp(tp)*play*gF));if(tp<-DEV.plat)return -Math.min(9,devDn(tp)*posDn(p)*dF);return .5*gF-.5*dF;};
   const base=p.ovr-(p.sd||0),rows=[];
   const run=pot=>{let v=p.ovr+yearly(p.age,base,pot)*rem,out=[clamp(v,35,99)];for(let a=p.age+1;a<=Math.min(p.age+6,38);a++){v+=yearly(a,v,pot);out.push(clamp(v,35,99));}return out;};
   const M=run(e.mid),Lo=run(e.lo),Hi=run(e.hi);
-  for(let k=0;k<M.length;k++){const dec=p.pk-(p.age+k)<-1,unc=(k===0?rem:k)*(dec?1.5:.8)+(dec?.6:0);rows.push({y:G.year+k,a:p.age+k,m:Math.round(M[k]),lo:clamp(Math.round(Math.min(Lo[k],M[k]-unc)),35,99),hi:clamp(Math.round(Math.max(Hi[k],M[k]+unc*(dec?.8:.6))),35,99),cur:k===0});}   /* nobody goes past 99 */
+  for(let k=0;k<M.length;k++){const dec=p.pk-(p.age+k)<-DEV.plat,unc=(k===0?rem:k)*(dec?1.5:.8)+(dec?.6:0);rows.push({y:G.year+k,a:p.age+k,m:Math.round(M[k]),lo:clamp(Math.round(Math.min(Lo[k],M[k]-unc)),35,99),hi:clamp(Math.round(Math.max(Hi[k],M[k]+unc*(dec?.8:.6))),35,99),cur:k===0});}   /* nobody goes past 99 */
   return {e,rows,starter,rem};
 }
 function potentialPanel(p){
@@ -16972,11 +16872,6 @@ function pickCover(){
   const lastChamp=G.history&&G.history[0]&&G.history[0].year===G.year-1?G.history[0].champ:null;
   const moved=new Set((G.tx||[]).filter(x=>x.y===G.year&&x.ph!=='regular').flatMap(x=>x.k==='trade'?[...x.ga.pl,...x.gb.pl].map(q=>q.id):[x.pid]));
   const recs=new Set(Object.values(G.rec.season||{}).flatMap(L=>L.filter(e=>e.y===G.year-1).map(e=>e.pid)));
-  /* an Icon is on the cover before he has played a snap */
-  {const ic=G.players.find(p=>p.gx&&p.tid!=null&&!(p.hist||[]).length&&(((G.icons||[]).find(x=>x.id===p.id)||{}).y===G.year||(p.org&&p.org.t==='d'&&p.org.y===G.year)));
-    if(ic){const n=(G.icons||[]).findIndex(x=>x.id===ic.id)+1;
-      G.cover[G.year]={pid:ic.id,tid:ic.tid,ovr:ic.ovr,age:ic.age,n:fname(ic),pos:ic.pos,why:`${fname(ic)} is an Icon, the first pick of the ${G.year} draft${n===1?' and the first Icon this league has seen':''}. He is on the cover before he has played a snap.`,seen:false,ls:''};
-      return G.cover[G.year];}}
   const cands=G.players.filter(p=>p.tid!=null&&!['K','P','OL'].includes(p.pos)).sort((a,b)=>b.ovr-a.ovr).slice(0,40).map(p=>{
     const r=[];let s=p.ovr+(p.pos==='QB'?3:0);
     const prevC=G.cover[G.year-1],times=Object.values(G.cover).filter(c=>c.pid===p.id).length;if(prevC&&prevC.pid===p.id)s-=R()<.85?30:0;s-=times*4;
@@ -17005,11 +16900,10 @@ function coverCard(){
    hero art behind the cover athlete changes each year: shattered glass, speed streaks, a storm, stadium lights, paint,
    a double exposure. MVPs and champions get a black-and-gold special edition. One SVG, sharp at any size. */
 const COVER_STYLES=['shatter','streak','storm','lights','paint','double'];
-const covTag=c=>{const w=c.why||'';return /is an Icon/.test(w)?'THE ICON':/won MVP/.test(w)?'THE MVP':/Player of the Year/.test(w)?'PLAYER OF THE YEAR':/ to the /.test(w)&&/led /.test(w)?'THE CHAMP':/league record/.test(w)?'RECORD BREAKER':/joined /.test(w)?'NEW IN TOWN':/final season/.test(w)?'ONE LAST RIDE'
+const covTag=c=>{const w=c.why||'';return /won MVP/.test(w)?'THE MVP':/Player of the Year/.test(w)?'PLAYER OF THE YEAR':/ to the /.test(w)&&/led /.test(w)?'THE CHAMP':/league record/.test(w)?'RECORD BREAKER':/joined /.test(w)?'NEW IN TOWN':/final season/.test(w)?'ONE LAST RIDE'
   :'BEST '+({QB:'QUARTERBACK',RB:'BACK',WR:'RECEIVER',TE:'TIGHT END',DL:'PASS RUSHER',LB:'LINEBACKER',CB:'CORNER',S:'SAFETY'}[c.pos]||'PLAYER')+' ALIVE';};
 function covStyle(c,yr){
-  const big=x=>x&&/^THE (MVP|CHAMP|ICON)$/.test(covTag(x));
-  if(covTag(c)==='THE ICON')return 'legend';
+  const big=x=>x&&/^THE (MVP|CHAMP)$/.test(covTag(x));
   if(big(c)&&!big(G.cover&&G.cover[yr-1]))return 'legend';
   return COVER_STYLES[(yr*5+1)%COVER_STYLES.length];
 }
@@ -17060,7 +16954,7 @@ function coverHTML(c,yr){
     <pattern id="dot${u}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="4" cy="4" r="2.1" fill="${c2}"/></pattern>
     <linearGradient id="gld${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9A6"/><stop offset=".5" stop-color="#D2A03A"/><stop offset="1" stop-color="#8A6216"/></linearGradient>`;
   const full=(c.n||'').toUpperCase(),bright=lumOf(c2)>.3?c2:'#FFD83A',rnd=(a,z)=>a+r()*(z-a);
-  const special=v==='legend',edition=special?(/CHAMP/.test(tag)?'CHAMPIONS EDITION':/ICON/.test(tag)?'ICON EDITION':'MVP EDITION'):'';
+  const special=v==='legend',edition=special?(/CHAMP/.test(tag)?'CHAMPIONS EDITION':'MVP EDITION'):'';
   /* ---- hero art, behind the athlete ---- */
   let art,tilt=-3,bx=-34,by=44,bw=368,ghost='';
   if(v==='shatter'){
@@ -17455,10 +17349,12 @@ function migrateSave(){
   /* seasons that ended in a Gridiron Bowl loss get the runner-up cup: match the season's team to that year's loser */
   if(G.ruV!==1){G.ruV=1;const ru={};(G.history||[]).forEach(x=>{if(G.teams[x.ru])ru[x.year]=T(x.ru).abbr;});
     const mark=p=>(p.hist||[]).forEach(h=>{if(!h.ch&&!h.tm&&ru[h.y]&&ru[h.y]===h.t)h.ru=1;});G.players.forEach(mark);(G.hof||[]).forEach(x=>{if(x.p)mark(x.p);});}
-  /* Icons are quarterbacks only: anyone else loses the status (his ratings and history stay) */
-  G.players.forEach(p=>{if(p.gx&&!iconOK(p)){delete p.gx;p.pot=Math.max(p.ovr,Math.min(p.pot||p.ovr,94));}});
-  /* an undrafted non-QB Icon in a class hands the honour to a quarterback in the same class */
-  [G.dclass&&G.dclass.pros,G.draft&&G.draft.pros].forEach(L=>{const b=(L||[]).find(p=>p.gx&&!iconOK(p));if(!b)return;delete b.gx;b.pot=Math.min(b.pot,90);iconCrown(L);});
+  /* Icons are gone: a player who was one keeps his ratings and history and develops like anyone else from here (his ceiling comes back
+     to a normal elite one if he is still growing) */
+  {const un=p=>{if(!p||!p.gx)return;delete p.gx;if(p.age<=p.pk)p.pot=Math.max(p.ovr,Math.min(p.pot||p.ovr,94));};
+    G.players.forEach(un);[G.dclass&&G.dclass.pros,G.draft&&G.draft.pros].forEach(L=>(L||[]).forEach(un));
+    (G.hof||[]).forEach(x=>{if(x&&x.p)delete x.p.gx;});['icons','iconNext','iconMade','iconSeen'].forEach(k=>delete G[k]);
+    if(G.offNews)G.offNews=G.offNews.filter(x=>!(x&&x.k==='mock'&&x.fx&&x.fx.icon));}   /* this year's mock draft is written again, without him */
   /* a save opened mid-season gets this week's Game of the Week straight away */
   try{if(G.phase==='regular'&&G.week>0&&G.week<G.sched.length&&G.user>=0&&!(gotwStore().g[G.week+1]!=null))gotwFeature(G.week+1);}catch(e){console.error(e);}
   if(G.moV!==2){G.moV=2;const num=x=>parseFloat(String(x).replace(/[^0-9.]/g,''))*(/K/.test(x)?.001:1);
