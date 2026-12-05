@@ -2534,12 +2534,13 @@ button,.row,.btn{touch-action:manipulation}
 /* ---- round 9 ---- */
 #lvMo .lv-card .mo-f{width:34px;height:34px;box-shadow:0 0 0 1.5px var(--tc2)}
 /* the penalty card: the player who drew it (a flag pinned to him), the foul and the call */
-#lvMo .lv-pen{padding-right:6px;pointer-events:none}
+#lvMo .lv-pen{padding-right:6px;pointer-events:none;max-width:calc(100% - 20px);box-sizing:border-box}
 #lvMo .lv-pen .mo-f{position:relative;overflow:visible}
 #lvMo .lv-pen .mo-f>svg{border-radius:50%}
 .mo-pf{position:absolute;right:-6px;bottom:-5px;width:18px;height:18px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .mo-pf svg{width:100%;height:100%;display:block}
-#lvMo .lv-pen .mo-t{max-width:calc(100vw - 190px)}
+#lvMo .lv-pen .mo-t{flex:1 1 auto;min-width:0;max-width:none}
+#lvMo .lv-pen .mo-t b{overflow:hidden;text-overflow:ellipsis}
 #lvMo .lv-pen .mo-t span.mo-r{opacity:1;font-weight:700}
 .mo-v{flex:none;align-self:center;font:800 13px/1 var(--display);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 5px;border-radius:7px}
 .mo-v.acc{background:#FFD83A;color:#1A1A1A;box-shadow:0 2px 0 rgba(0,0,0,.3)}
@@ -13027,10 +13028,10 @@ function penInPlay(g,i){const P=g.plays,p=P[i],v=P[i-1];return !!(p&&v&&p.type==
 /* the penalty card: who fouled, what it was, how far, and the call: accepted (or enforced before the snap) or declined */
 function penCard(g,p){
   const m=(p.txt||'').match(/^Flag: (.+?) on (\S+) (\S+) (.+?) — (?:accepted: )?(.*)$/);if(!m)return '';
-  const what=m[1],side=p.pt===1?1:0,t=T(side?g.h:g.a),pl=p.pid!=null?G.players.find(x=>x.id===p.pid):null,dec=!!p.decl;
+  const what=m[1].replace(/\s*\(.*?\)\s*/g,' ').trim(),side=p.pt===1?1:0,t=T(side?g.h:g.a),pl=p.pid!=null?G.players.find(x=>x.id===p.pid):null,dec=!!p.decl;
   const yd=dec?'':(m[5].match(/^(\d+) yards?/)||[])[1],res=dec?'The play stands':m[5].replace(/^\d+ yards?,\s*/,'');
   const flag=`<i class="mo-pf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 1.6v13" stroke="#2A2A2A" stroke-width="1.5" stroke-linecap="round"/><path d="M4 2.2h9.2l-2.3 3.1 2.3 3.1H4z" fill="#FFD83A" stroke="#2A2A2A" stroke-width=".8" stroke-linejoin="round"/></svg></i>`;
-  return `<div class="lv-card lv-pen" style="--tc:${t.color};--tc2:${t.c2||'#FFFFFF'}"><span class="mo-f">${pl?faceSVG(pl):logoSVG(t)}${flag}</span><div class="mo-t"><b>${what}</b><span>${m[3]} ${m[4]}${yd?` · ${yd} yard${yd==='1'?'':'s'}`:''}</span><span class="mo-r">${res.charAt(0).toUpperCase()+res.slice(1)}</span></div><em class="mo-v ${dec?'dec':'acc'}">${dec?'Declined':'Accepted'}</em></div>`;}
+  return `<div class="lv-card lv-pen" style="--tc:${t.color};--tc2:${t.c2||'#FFFFFF'}"><span class="mo-f">${pl?faceSVG(pl):logoSVG(t)}${flag}</span><div class="mo-t"><b>${what}</b><span>${m[4]} · ${m[3]}${yd?` · ${yd} yard${yd==='1'?'':'s'}`:''}</span><span class="mo-r">${res.charAt(0).toUpperCase()+res.slice(1)}</span></div><em class="mo-v ${dec?'dec':'acc'}">${dec?'Declined':'Accepted'}</em></div>`;}
 function liveCard(txt,p){const mo=$('lvMo');if(!mo)return;
   if(p&&p.type==='note'&&(p.pen||p.decl)&&!p.inj){const g0=liveGame(),h=g0?penCard(g0,p):'';if(h){mo.innerHTML=h;return;}}
   if(p&&p.type==='note'){const g0=liveGame();
@@ -14902,9 +14903,10 @@ function fvExchange(S){
     }
   }
   /* the kicker (kickoff, field goal, try) meets the ball as he strikes it: just behind it, on its line */
-  for(const c of B){if(c.k!=='a'||c.sp!=='boot')continue;const kk=S.act.find(x=>/(kK|fK)$/.test(x.key));if(!kk)continue;
+  for(const c of B){if(c.k!=='a'||c.sp!=='boot')continue;   /* (a field goal: only the strike; the later legs, a bounce short or the flight on past the posts, are the ball's alone) */
+   const kk=S.act.find(x=>/(kK|fK)$/.test(x.key));if(!kk)continue;
     const A0=c.A||(c.from?fvAt(c.from.k,c.t0):null);if(!A0)continue;const B1=c.B||A0,L=dist(A0,B1);if(L<1)continue;
-    const u=[(B1[0]-A0[0])/L,(B1[1]-A0[1])/L],to=[A0[0]-u[0]*.55,A0[1]-u[1]*.55];if(dist(fvAt(kk.k,c.t0),A0)>1.0)bring(kk,c.t0-rs(500),c.t0,to);}
+    const u=[(B1[0]-A0[0])/L,(B1[1]-A0[1])/L],to=[A0[0]-u[0]*.55,A0[1]-u[1]*.55];if(dist(fvAt(kk.k,c.t0),A0)>1.0)bring(kk,c.t0-rs(500),c.t0,to);if(/fK$/.test(kk.key))break;}
   for(let k=ins.length-1;k>=0;k--)B.splice(ins[k][0],0,ins[k][1]);
   return S;
 }
