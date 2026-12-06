@@ -522,15 +522,12 @@ body.fitpg #main>.wrap{padding-top:env(safe-area-inset-top,0px);transform-origin
 .ask-in{animation:askIn .3s cubic-bezier(.2,.8,.3,1) both}
 @keyframes askIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ask-in{animation:none}}
-.tab::after{content:'';position:absolute;top:-1px;left:50%;width:30px;height:3px;border-radius:0 0 3px 3px;background:var(--accent);transform:translateX(-50%) scaleX(0);opacity:0}
-.tab.on::after{animation:tabBar .32s cubic-bezier(.2,.8,.3,1) forwards}
 .tab.on svg{animation:tabPop .36s cubic-bezier(.3,1.6,.5,1)}
-@keyframes tabBar{to{transform:translateX(-50%) scaleX(1);opacity:1}}
 @keyframes tabPop{0%{transform:scale(1)}40%{transform:scale(1.16) translateY(-1px)}100%{transform:scale(1)}}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
 .toast.out{transition:opacity .2s,transform .2s;opacity:0;transform:translate(-50%,8px)}
 #top .num{transition:color .3s}#top .num.mo-up{color:var(--win,#2EAF5A)}#top .num.mo-dn:not(.neg){color:var(--loss,#E5484D)}
-@media (prefers-reduced-motion:reduce){.tab.on::after{animation:none;transform:translateX(-50%) scaleX(1);opacity:1}.tab.on svg,.toast{animation:none}}
+@media (prefers-reduced-motion:reduce){.tab.on svg,.toast{animation:none}}
 .tab .dot{position:absolute;top:3px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--loss)}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end}
@@ -4015,6 +4012,8 @@ const blankStats=()=>({gp:0,sa:0,att:0,cmp:0,car:0,pY:0,pT:0,pI:0,rY:0,rT:0,c:0,
 /* the salary cap grows every offseason in step with league payrolls (see capGrow) */
 const capNow=()=>G&&G.cap||CAP0;
 const SAL_K=2.0;
+/* the league's maximum contract: no deal, however it is reached (a weak GM's overpay, a walk-year premium, a max free-agent offer), pays more than 30% of the cap */
+const dealMax=x=>r2(Math.min(x,capNow()*.3));
 function askSalary(p){const t=Math.max(0,(p.ovr-55-salDrift())/44);let s=Math.pow(t,2.2)*POS[p.pos].max*SAL_K;if(p.age>=33)s*=0.8;if(p.age>=35)s*=0.8;return r2(clamp(0.75+s,0.75,capNow()*.22));}
 /* salaries follow a player's standing in the league, not raw OVR, so the cap keeps the same buying power if ratings drift */
 const salDrift=()=>G&&G.ovrBase?clamp((G.ovrNow??G.ovrBase+2.5)-(G.ovrBase+2.5),0,14):0;
@@ -4690,7 +4689,7 @@ function simGameCore(g,playoff){const RB2M={},TE2M={};let INJN=0;const RUN=[[0,0
         else{const y=Math.min(10,Math.floor((100-F)/2));
           if(F+y>at)kf={F,y,pl,what,sd,yl:F+y,run:F-c0};
           else koBuf.push({txt:`Flag declined: ${what} on ${ab(sd)} ${pl.pos} ${pname(pl)} — return stands`,x:{nko:1}});}}}
-    if(kf){ret=kf.run;at=c0+ret;koBuf.push([rt,'krY',Math.max(0,ret)],[kf.pl,'pen',1],[kf.pl,'penY',kf.y]);yl=clamp(kf.yl,1,99);pos=recv;down=1;togo=Math.min(10,100-yl);
+    if(kf){ret=kf.run;koBuf.push([rt,'krY',Math.max(0,ret)],[kf.pl,'pen',1],[kf.pl,'penY',kf.y]);yl=clamp(kf.yl,1,99);pos=recv;down=1;togo=Math.min(10,100-yl);
       koBuf.push({txt:`Flag: ${kf.what} on ${ab(kf.sd)} ${kf.pl.pos} ${pname(kf.pl)} on the return — ${kf.y} yard${kf.y===1?'':'s'} from the spot of the foul, ${ab(recv)} ball at the ${spot(recv,yl)}`,x:{pen:1,pt:kf.sd,py:kf.y,kor:1,kF:kf.F,nko:0}});return;}
     if(at>=100||(brk&&R()<clamp(.11+(rv-80)*.006-cov*.003,.03,.25))){koBuf.push([rt,'krY',100-c0],[rt,'krT',1]);retTD={s:recv,p:rt,y:100-c0,k:'kickoff'};yl=99;return;}
     at=Math.min(at,96);ret=at-c0;
@@ -5969,7 +5968,8 @@ function storyFix(t){if(typeof t!=='string')return t;
     .replace(/\b(\d+) carries for -(\d+) yards?/g,(m,n,y)=>`${n} carries for a loss of ${y}`).replace(/\b1 carry for -(\d+) yards?/g,(m,y)=>`1 carry for a loss of ${y}`)
     .replace(/\b([A-Z][a-zA-Z]+s)'s\b/g,"$1'").replace(/ {2,}/g,' ').replace(/ ([,.;:!?])/g,'$1').replace(/([^.])\.\.(?!\.)/g,'$1.');}
 function storyEdit(o){if(!o)return o;['h','dek'].forEach(k=>{if(typeof o[k]==='string')o[k]=storyFix(o[k]);});if(Array.isArray(o.body))o.body=o.body.map(storyFix);if(Array.isArray(o.quotes))o.quotes=o.quotes.map(q=>Array.isArray(q)?q.map((x,i)=>i===2?storyFix(x):x):q);return o;}
-function mkStory(o){storyEdit(o);if(o.quotes){const seen=new Set();o.quotes=o.quotes.filter(q=>!seen.has(q[0])&&seen.add(q[0]));}G.sid=(G.sid||0)+1;return {id:G.sid,by:pick(REPORTERS),y:G.year,wk:G.phase==='regular'?G.week+1:0,...o};}
+function mkStory(o){storyEdit(o);if(o.pid!=null&&o.ptid===undefined){const sp=G.players.find(q=>q.id===o.pid);if(sp)o.ptid=sp.tid;}   /* the team he was with when it was written: his card keeps it after a later move */
+if(o.quotes){const seen=new Set();o.quotes=o.quotes.filter(q=>!seen.has(q[0])&&seen.add(q[0]));}G.sid=(G.sid||0)+1;return {id:G.sid,by:pick(REPORTERS),y:G.year,wk:G.phase==='regular'?G.week+1:0,...o};}
 const read=st=>Math.max(1,Math.round(((st.body||[]).join(' ').split(' ').length+(st.quotes||[]).length*25)/200));
 
 /* ---------- trades ---------- */
@@ -6096,7 +6096,7 @@ const INC={
        vatty:[`Our client's life has been permanently altered. We will be filing a civil suit this week.`],
        atty:[`My client is devastated for the people who were hurt. He will not comment on the facts while the case is pending.`],
        ply:[`I think about her every day. I'd trade every game I ever play to undo that night.`]}},
-  speed:{sev:1,g:[2,3],w:7,why:'a reckless driving arrest at '+'triple-digit speed',
+  speed:{sev:1,g:[2,3],w:7,why:'a reckless driving arrest at triple-digit speed',
     h:V=>[`${V.N} clocked at ${V.mph2} mph, arrested for reckless driving`,`Troopers: ${V.L} hit ${V.mph2} on ${V.road}`,`${V.L} arrested after ${V.mph2}-mph run through ${V.city}`],
     b:V=>[`State troopers clocked ${V.N}'s ${V.car} at ${V.mph2} mph on ${V.road} at ${V.hr}, weaving between tractor-trailers with its headlights off.`,
       V.P2([`When he finally pulled over two miles later, he told the trooper he was "trying to see what it could do."`,`A passenger in the car was livestreaming the drive. The video, since deleted, showed the speedometer climbing past 150 as ${V.L} laughed.`,`Troopers found two loaded rifles in the trunk, legally owned, and a bag of edibles in the console, which was not.`]),
@@ -6977,7 +6977,7 @@ function rookieStory(){
   const body=[`The best rookie in the league ${wkN<=8?'so far':'at this point'} is ${fname(A)}, ${how(A)}. ${A.pos==='QB'?'A rookie quarterback leading the class is rare.':DEF_POS.includes(A.pos)?'Defenders rarely lead a rookie class this early.':''}`.trim(),
     steal&&steal.p===A?`Not one of the first-rounders has been as productive.`:'',
     steal&&steal.p!==A?`The steal of the class: ${fname(steal.p)}, ${how(steal.p)}. ${slot(steal.p)>=900?'Every team passed on him.':`${slot(steal.p)-1} players went before him.`} He has ${line(steal.p)}.`:'',
-    no1&&no1!==A&&!(steal&&steal.p===no1)?`The No. 1 pick, ${fname(no1)} (${no1.pos}, ${cn(T(no1.tid))}), ${L.some(x=>x.p.id===no1.id)?`is No. ${L.findIndex(x=>x.p.id===no1.id)+1} on the list with ${line(no1)}.`:no1.s.gp?`is not on the list yet: ${line(no1)} in ${plz(no1.s.gp,'game')}.`:'has not played a snap.'}`:'',
+    no1&&no1!==A&&!(steal&&steal.p===no1)?`The No. 1 pick, ${fname(no1)} (${no1.pos}, ${cn(T(no1.tid))}), ${L.some(x=>x.p.id===no1.id)?`is No. ${L.findIndex(x=>x.p.id===no1.id)+1} on the list with ${line(no1)}.`:no1.s.gp?(no1.pos==='OL'?`has started on the line in ${plz(no1.s.gp,'game')}, the kind of work no rookie list measures.`:`is not on the list yet: ${line(no1)} in ${plz(no1.s.gp,'game')}.`):'has not played a snap.'}`:'',
     bust&&bust!==no1?`Not every high pick is there yet. ${fname(bust)}, taken ${ordn(slot(bust))} overall, ${bust.s.gp?`has ${line(bust)} in ${plz(bust.s.gp,'game')}`:'has not played a snap'}. It is early, but ${T(bust.tid).city} is watching.`:'',
     L.some(x=>x.p.tid===G.user)?(()=>{const i=L.findIndex(x=>x.p.tid===G.user);return `Your ${L[i].p.pos} ${fname(L[i].p)} is No. ${i+1} on the list.`;})():uR&&uR.s.gp?`Your best rookie so far: ${fname(uR)} (${uR.pos}), ${line(uR)}.`:''].filter(Boolean);
   const dek=steal&&steal.p!==A?`${fname(A)} leads. ${fname(steal.p)} (${pk(steal.p)}) is the steal.`:steal?(slot(A)>=900?`Every team passed on him. He leads the class anyway.`:`${slot(A)-1} players were drafted ahead of him. He leads the class anyway.`):`${line(A)}. The rest of the class, ranked.`;
@@ -7030,7 +7030,7 @@ function mileStory(m){const p=m.p,t=T(p.tid),r=seeded(p.id*7+m.T),lab=MILE_LAB[m
     h:pickS(r,[`${N} reaches ${m.T.toLocaleString()} ${lab}`,`${m.T.toLocaleString()}: ${N} joins a short list`,`${N} passes ${m.T.toLocaleString()} ${lab.replace('career ','')} for his career`]),
     dek:`${ahead===0?`The most in league history, and he is still adding to it.`:ahead<=5?`Only ${nWord(ahead)} player${ahead===1?' has':'s have'} ever had more.`:`He did it in his ${ordn(yrs)} season.`}`,
     body:[`${N} of ${C} went over ${m.T.toLocaleString()} ${lab} this week and now has ${(m.k==='sk'?m.now:Math.round(m.now)).toLocaleString()}.`,
-      ahead===0?`That works out to about ${fmt(per)} a season over ${nWord(yrs)} seasons.`:`He trails ${nWord(ahead)} player${ahead===1?'':'s'} on the all-time list${act===0&&ahead>0?', none of them still active':act?`, ${nWord(act)} of them still playing`:''}.`,
+      ahead===0?`That works out to about ${fmt(per)} a season over ${nWord(yrs)} seasons.`:`He trails ${nWord(ahead)} player${ahead===1?'':'s'} on the all-time list${act===0&&ahead>0?', none of them still active':act===ahead?(ahead===1?', and he is still playing':ahead===2?', both still playing':`, all ${nWord(act)} still playing`):act?`, ${nWord(act)} of them still playing`:''}.`,
       `He is ${p.age}, in his ${ordn(yrs)} season since he was drafted.`,p.age>=32?`At this stage, every number he adds goes on the Hall of Fame case.`:`At ${p.age}, there is a lot more to come.`],
     quotes:[[N,`${p.pos}, ${C}`,qpick(r,[`I'll appreciate it when I'm done. Right now I want the next one.`,`That's a lot of people blocking, catching and believing in me.`,`My dad's going to frame that one.`,`Cool number. Bigger goals.`,`You don't think about it until somebody tells you. Then you think about how fast it went.`])]],
     rowsT:`All-time ${MILE_LAB[m.k].replace('career ','')}`,rows:top.map(o=>({rk:all.indexOf(o)+1,pid:o.q.id,tid:o.q.tid!=null?o.q.tid:null,pos:o.q.pos,n:fname(o.q),sub:`${o.q.pos} · ${o.q.ret?'Retired':o.q.tid!=null?cn(T(o.q.tid)):'Free agent'}`,st:[[fmt(o.v),'Career']]})),
@@ -7157,12 +7157,12 @@ function makeStories(games,events,max){
       else if(e.k==='capup'&&Math.abs(e.to-e.from)>=.5){const up=e.to>=e.from,r=seeded(Math.round(e.to*10)),pct=Math.abs((e.to/e.from-1)*100).toFixed(1),tight=G.teams.filter(t=>capRoom(t.id)<3).length;add(mkStory({k:'coach',tag:'League',lg:1,s:30,h:up?pickS(r,[`Salary cap rises to ${money(e.to)}`,`League sets the ${G.year} cap at ${money(e.to)}`,`More room: the cap climbs ${pct}%`]):pickS(r,[`Salary cap dips to ${money(e.to)}`,`League trims the ${G.year} cap to ${money(e.to)}`]),dek:`${up?'Up':'Down'} from ${money(e.from)}, ${aOf(pct)} ${pct}% ${up?'increase':'decrease'}.`,body:[up?`The cap moves in step with league payrolls, so the extra ${money(e.to-e.from)} per team is there for re-signings, free agency and trades.`:`The cap follows league payrolls, and they came down. Every team loses ${money(e.from-e.to)} of room.`,(()=>{const u=capRoom(G.user);return G.user>=0&&G.teams[G.user]?`${cn(T(G.user))} ${vb(T(G.user),'has','have')} ${money(u)} to work with, ${ordn(G.teams.filter(t=>capRoom(t.id)>u).length+1)} most in the league.`:'';})(),tight?`${cap1(nWord(tight))} team${tight===1?' is':'s are'} still within $3M of the new number.`:''].filter(Boolean),quotes:[],facts:[['New cap',money(e.to)],['Change',`${up?'+':'−'}${pct}%`]]}));}
       else if(e.k==='resigned'&&p&&tm)add(resignStory(e,p,tm));
       else if(e.k==='fapreview'){const st=faPreviewStory();if(st)add(st);}
-      else if(e.k==='farecap'){const st=faRecapStory();if(st)add(st);}
+      else if(e.k==='farecap'){if(!(G.offNews||[]).some(x=>x.k==='farecap'&&x.y===G.year)){const st=e.st||faRecapStory();if(st)add(st);}}
       else if(e.k==='gmret'){const st=gmRetireStory(e);if(st)add(st);}
-    }catch(err){}
+    }catch(err){console.error(err);}
   });
-  games.forEach(g=>{try{gameStories(g,add);}catch(err){}});
-  try{weeklyStories(add);}catch(err){}
+  games.forEach(g=>{try{gameStories(g,add);}catch(err){console.error(err);}});
+  try{weeklyStories(add);}catch(err){console.error(err);}
   try{wireWeekly(add,games);}catch(err){console.error(err);}
   res.sort((a,b)=>b.s-a.s);
   const per={},tags={},out=[];
@@ -7614,7 +7614,7 @@ function newsFeed(stories,quick,label,top){
 }
 function storySheet(s){
   const x=findStory(s.id);if(!x)return '';
-  const q=x.quotes||[];let ab='';try{ab=x.lay?fxBody(x):autoBody(x);}catch(e){console.error(e);}
+  const q=x.quotes||[];let ab='';STORY_AT=x;try{ab=x.lay?fxBody(x):autoBody(x);}catch(e){console.error(e);}finally{STORY_AT=null;}
   return `<span class="pill ${tagCls(x.tag)}" style="align-self:flex-start;justify-self:start;width:max-content">${x.tag}</span><h2 class="ar-h">${x.h}</h2><p class="ar-dek">${fxDek(x)||''}</p>
     <div class="ar-by">By <b>${x.by}</b> · Gridiron Wire · ${x.wk?`Week ${x.wk}, `:''}${x.y}</div>
     ${ab?`<div class="ar-body wfx">${ab}</div>`:''}
@@ -7650,6 +7650,8 @@ function awardLine(p,s){s=s||p.s;const z=k=>s[k]||0;
   if(p.pos==='RB')return `${z('rY').toLocaleString()} rush yds · ${z('rT')+z('cT')} TD`;
   if(p.pos==='WR'||p.pos==='TE')return `${z('c')} rec · ${z('cY').toLocaleString()} yds · ${z('cT')} TD`;
   if(DEF_POS.includes(p.pos))return `${z('tk')} tkl · ${plz(z('sk'),'sack')} · ${z('dI')} INT`;
+  if(p.pos==='OL')return `${plz(z('gp'),'game')} · ${plz(z('sa'),'sack')} allowed`;
+  if(p.pos==='P')return `${plz(z('pn'),'punt')} · ${z('pn')?(z('pnY')/z('pn')).toFixed(1):'0.0'} avg`;
   return `${z('fg')} FG`;}
 function computeAwards(){
   G.awards=G.awards||{};if(G.awards[G.year])return;
@@ -7908,13 +7910,14 @@ const inSeason=()=>G.phase==='regular'||G.phase==='playoffs';   /* the 53-man li
 function rosterIssue(final){
   const n=roster(G.user).length;
   if(n>RMAX)return `Cut down to ${RMAX} players (you have ${n}) in Roster.`;
-  const sh=posShort(G.user);if(sh)return `You need ${sh.need} healthy ${sh.pos}${sh.need===1?'':'s'} to play (you have ${sh.have}).`;
+  const sh=posShort(G.user);if(sh)return `You need ${sh.need} healthy ${sh.pos}${sh.need===1?'':'s'} to play (you have ${sh.have}).${capRoom(G.user)<.75?` The cheapest free agent costs ${money(.75)} and you have ${money(Math.max(0,capRoom(G.user)))} in cap room, so release someone first.`:''}`;
   if(final&&payroll(G.user)>capNow())return `You're ${money(payroll(G.user)-capNow())} over the cap. Release or trade players.`;
   return null;
 }
 /* a roster problem, always with the button that fixes it: the missing position in Market, or your roster */
 function issueHTML(iss){if(!iss)return '';const sh=posShort(G.user);
-  return `<p class="loss" style="margin:12px 0 0;font-weight:600">${iss}</p><div class="btns"><button class="btn danger" data-act="fixRoster" data-v="${sh?sh.pos:''}">${sh?`Find ${/^[FHLMNORSX]/.test(sh.pos)?'an':'a'} ${sh.pos} in Market`:'Go to my roster'}</button></div>`;}
+  const broke=sh&&capRoom(G.user)<.75;   /* short at a position and too tight to sign even a minimum deal: the roster comes first */
+  return `<p class="loss" style="margin:12px 0 0;font-weight:600">${iss}</p><div class="btns">${broke?`<button class="btn danger" data-act="fixRoster" data-v="">Go to my roster</button>`:''}<button class="btn ${broke?'':'danger'}" data-act="fixRoster" data-v="${sh?sh.pos:''}">${sh?`Find ${/^[FHLMNORSX]/.test(sh.pos)?'an':'a'} ${sh.pos} in Market`:'Go to my roster'}</button></div>`;}
 function playWeek(){
   if(G.phase!=='regular')return;
   const here=G.user>=0;   /* false while you are out of work: the league plays on without you */
@@ -8017,7 +8020,7 @@ function weeklyDev(){
     up*=gF*(p.dvm||1)*(base>=90?.55:base>=86?.75:1);dn*=dF*(p.dvd||1);   /* the last steps to elite come slowest */
     if(up&&R()<clamp(up/W,0,.6)&&p.ovr<Math.min(99,Math.max(p.pot,base+1))){p.ovr++;p.sd=(p.sd||0)+1;}
     if(dn&&R()<clamp(dn/W,0,.6)&&p.ovr>35){p.ovr--;p.sd=(p.sd||0)-1;}
-    if(p.sd===0)delete p.sd;if(p.age>p.pk+1&&p.pot>p.ovr)p.pot=p.ovr;});
+    if(p.sd===0)delete p.sd;if(p.age>p.pk+1)p.pot=p.ovr;});   /* past his peak, his ceiling is wherever he stands */
   if(typeof RC!=='undefined')RC=null;
 }
 /* offseason: no rating change at all (it all happened in-season); just age, potential and the season badge reset */
@@ -8101,7 +8104,7 @@ function negPrice(p,tid,sm,loyal){
   const prem=.1*(1-str)-.03+(p.ovr>=80?.05:0)-(p.age>=32?.05:0)+(rnd-.5)*.08-(tid===G.user?clamp(moraleEnd(p)+10,-60,80)/1000:0);   /* morale: happy players give up to 8% off, unhappy ones ask up to 6% more */
   let extra=0;
   if(ECO.disc&&p.age>=28){const pr=faPrefs(p),org=clamp(pr.win*(str-.5)*.12+pr.leg*orgLeg(tid)*.05,0,.08);extra=Math.max(0,Math.min(org,(loyal?.07:.12)-Math.max(0,mu)));}
-  return {d:r2(Math.max(.75,A*(1+prem-extra))),u:r2(Math.max(.75,A*(1+prem+Math.max(0,mu))))};
+  return {d:dealMax(Math.max(.75,A*(1+prem-extra))),u:dealMax(Math.max(.75,A*(1+prem+Math.max(0,mu))))};
 }
 function negInit(p,tid,sm){
   const str=(sm||strengthMap())[tid];
@@ -8176,7 +8179,7 @@ function aiResign(tid){
     /* sharp GMs know who is about to decline and let him go; weak ones pay for the name */
     const agePen=Math.max(0,p.age-31)*2*(1-w)+Math.max(0,p.age-p.pk)*3.2*(p.dvd||1)*posDn(p)*w;
     const score=Math.max(0,p.ovr-bar)*POS_W[p.pos]+dev-agePen*(1-.6*b);
-    const amt=Math.max(.75,r2(Math.max(p.neg.d*(p.neg.walk?1.1:1)*(1-.1*w+.35*b),ECO.disc&&p.neg.u?p.neg.u*(p.neg.walk?1.1:1)*.88:0)));   /* never below the league minimum; org discount and GM skill together never take more than 12% off the undiscounted price */
+    const amt=dealMax(Math.max(.75,p.neg.d*(p.neg.walk?1.1:1)*(1-.1*w+.35*b),ECO.disc&&p.neg.u?p.neg.u*(p.neg.walk?1.1:1)*.88:0));   /* never below the league minimum; org discount and GM skill together never take more than 12% off the undiscounted price */
     const len=p.age>=30?Math.min(5,p.neg.y+Math.round(2*Math.max(0,-cs))):p.neg.y;
     const wo=RSN.on?resignWorth(tid,p,len):0,need=at.length<st?1:Math.max(0,Math.min(1,(p.ovr-bar)/6));
     return {p,score,amt,len,wo,need};
@@ -8235,7 +8238,7 @@ function aiExtend(tid){if(tid===G.user||!EXT.on)return;const cs=gsk(tid,'cap'),b
   roster(tid).filter(p=>p.yrs===1&&p.age<=EXT.maxAge&&p.ovr>=EXT.minOvr&&!out(p)&&!p.req&&p.extNo!==G.year).map(p=>({p,wo:extWorth(tid,p)})).sort((x,y)=>y.wo-x.wo).forEach(({p,wo})=>{
     if(n>=EXT.max)return;
     const walk=seeded(p.id*17+G.year)()<(p.ovr>=78&&(sm[tid]??.5)<.45?.35:p.ovr>=70?.08:.03);if(walk)return;   /* he wants to see the market */
-    const q=negPrice(p,tid,sm,false),amt=r2(Math.max(.75,q.d*(1+.06*b))),add=amt-p.salary;
+    const q=negPrice(p,tid,sm,false),amt=dealMax(Math.max(.75,q.d*(1+.06*b))),add=amt-p.salary;
     if(add<=0||add>room)return;   /* already paid at or above market, or no room for the raise */
     if(wo<amt*(1+.04*cs))return;   /* only deals worth the money; sharp GMs ask for a margin, reckless ones overpay */
     room-=add;n++;p.salary=amt;p.yrs=extYears(p);delete p.opt;
@@ -8597,7 +8600,7 @@ function aiFAOffers(only){cached(()=>{
         const W=faOffers(p.id).reduce((s,o)=>s+offerWeight(o.tid,o.amt,p,o.yrs),0)+(p.ovr>=80?1.2:p.ovr>=72?.6:.2);
         /* a starter who fills a real need is worth paying for; sharp GMs bargain-hunt only for depth */
         const wk=(rt0[p.pos]||[]).reduce((m,x)=>!m||x.ovr<m.ovr?x:m,null),star=nds.includes(p.pos)&&wk&&p.ovr>=wk.ovr+3&&p.ovr>=74,over=star?.7-.4*fw:.7+.6*fw;
-        FA_LEVELS.forEach(([m,,yrs])=>{const amt=r2(p.ask*m);if(amt>budget)return;let v=pv;
+        FA_LEVELS.forEach(([m,,yrs])=>{const amt=dealMax(p.ask*m);if(amt>budget)return;let v=pv;
           if(fresh){const o=look(p,yrs);if(o.gm<RFA.gmin&&o.need<1)return;
             if(RFA.gate&&o.pm<amt*(RFA.rt-(RFA.rp+RFA.rc*Math.max(0,Math.min(1,budget/(.2*capNow()))))*o.need+.05*cs))return;   /* not worth the money, and not needed enough to forgive it */
             v=o.gm*POS_W[p.pos]*(1+(nds.includes(p.pos)?.5*fw:0));if(v<=0)return;}
@@ -8624,13 +8627,13 @@ function resolveFA(){
   F.results.filter(r=>r.tid!=null&&r.ovr>=78&&!steals.has(r.pid)).forEach(r=>(G.wkEv=G.wkEv||[]).push({k:'sign',pid:r.pid,tid:r.tid,amt:r.amt,yrs:r.yrs,offers:(r.offers||[]).map(o=>({tid:o.tid,amt:o.amt,yrs:o.yrs}))}));
   F.results.filter(r=>r.tid!=null).forEach(r=>logTx({k:'sign',tid:r.tid,pid:r.pid,txt:`${cn(T(r.tid))} signed ${r.pos} ${r.n} (${r.ovr}) for ${money(r.amt)} × ${r.yrs} yr.`}));
   F.stage='results';
-  (G.wkEv=G.wkEv||[]).push({k:'farecap'});
+  {let st=null;if(G.user>=0)try{st=faRecapStory();}catch(e){console.error(e);}(G.wkEv=G.wkEv||[]).push({k:'farecap',st});}   /* written now, while the results are on hand: the offseason news is gathered after the draft, when they are gone */
   F.results.filter(r=>r.tid!=null&&r.tid!==G.user).slice(0,3).forEach(r=>addNews(`${cn(T(r.tid))} signed ${r.pos} ${r.n} (${r.ovr} OVR).`));
   F.results.filter(r=>r.offers.some(o=>o.tid===G.user)).forEach(r=>addNews(r.tid===G.user?`Signed ${r.pos} ${r.n}: ${money(r.amt)} × ${r.yrs} yr.`:r.tid!=null?`${r.pos} ${r.n} chose ${cn(T(r.tid))} over your offer.`:`${r.pos} ${r.n} did not sign.`));
 }
 function userOffer(pid,lvl){
   const p=G.players.find(x=>x.id===pid);if(!p||p.tid!==null||G.fae.stage!=='offer')return;
-  const amt=r2(p.ask*FA_LEVELS[lvl][0]),yrs=FA_LEVELS[lvl][2],prev=G.fae.offers.find(o=>o.tid===G.user&&o.pid===pid);
+  const amt=dealMax(p.ask*FA_LEVELS[lvl][0]),yrs=FA_LEVELS[lvl][2],prev=G.fae.offers.find(o=>o.tid===G.user&&o.pid===pid);
   const others=myOffers(G.user).filter(o=>o.pid!==pid);
   const room=capRoom(G.user)-others.reduce((s,o)=>s+o.amt,0);
   if(amt>room&&!(prev&&Math.abs(prev.amt-amt)<.01&&prev.yrs===yrs)){warn(`Not enough cap room. You have ${money(room)} left for offers.`);return;}
@@ -9394,11 +9397,19 @@ function moCtl(root){const ctl=[];root.querySelectorAll('button.on[data-act]').f
 function moFadeBelow(root,prevCtl){const was=prevCtl.split(',');const pick=[...root.querySelectorAll('button.on[data-act]')].find(b=>!b.matches(MO_ROW)&&!was.includes(moKey(b)));
   const tg=[];let n=pick?pick.parentElement:null;while(n&&n!==root){let x=n.nextElementSibling;while(x){tg.push(x);x=x.nextElementSibling;}n=n.parentElement;}
   (tg.length?tg:pick?[]:[...root.children]).slice(0,14).forEach((c,i)=>moAnim(c,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,delay:Math.min(i,6)*22,easing:'ease-out',fill:'backwards'}));}
+/* the top bar's numbers count from the value the player last saw to the new one. A change made under a sheet (signing a free
+   agent in the talks sheet) waits until the sheet is going away, so the cap room is seen to drop instead of having already
+   dropped behind the sheet's backdrop */
+let MO_SEEN=null;
+function moTop(){const els=[...document.querySelectorAll('#top .num')];if(!els.length)return;const who=G.user+'|'+els.length;
+  if(!MO_SEEN||MO_SEEN.who!==who){MO_SEEN={who,v:els.map(e=>e.textContent)};return;}
+  const sh=$('sheet'),covered=(sh&&!sh.hidden&&!sh.classList.contains('closing'))||!!UI.live||[...document.querySelectorAll('#aw,#cov')].some(e=>!e.hidden);
+  if(covered){els.forEach((e,i)=>{const was=MO_SEEN.v[i];if(was&&!e.__mc&&e.textContent!==was){e.__mcTo=e.textContent;e.textContent=was;}});return;}   /* (it keeps showing what was there until it can be seen to change) */
+  els.forEach((e,i)=>{const was=MO_SEEN.v[i],now=e.__mcTo||e.textContent;e.__mcTo=null;if(was===now)e.textContent=now;if(was&&was!==now&&!e.__mc)moCount(e,was,now);MO_SEEN.v[i]=now;});}
 const moSheetSig=()=>{const pn=$('sheetPanel');if(!pn||!UI.sheet)return null;return {key:UI.sheet.type+':'+(UI.sheet.id!=null?UI.sheet.id:UI.sheet.v),ctl:moCtl(pn).join(','),first:pn.firstElementChild};};
 function moBefore(){if(!moOn())return null;const sc=document.body.scrollTop||0,rows=new Map();let n=0;
   for(const e of document.querySelectorAll('#main '+MO_ROW.split(',').join(',#main '))){if(n++>180)break;const r=e.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;rows.set(e.dataset.act+':'+e.dataset.v,r.top+sc);}
-  const nums=[...document.querySelectorAll('#top .num')].map(e=>e.textContent);
-  return {sig:MO_LAST,rows,nums,sh:moSheetSig()};}
+  return {sig:MO_LAST,rows,sh:moSheetSig()};}
 function moBusy(e){try{return e.getAnimations().some(a=>a.playState==='running');}catch(x){return true;}}
 function moAnim(e,kf,o){if(!e||!e.animate||moBusy(e))return;try{e.animate(kf,{fill:'none',...o});}catch(x){}}
 function moAfter(m0){
@@ -9406,8 +9417,7 @@ function moAfter(m0){
   if(!on||!m0||!sig)return;
   /* a sheet whose own tab or filter changed */
   {const a=m0.sh,b2=moSheetSig();if(a&&b2&&a.key===b2.key&&a.ctl!==b2.ctl&&a.first!==b2.first)moFadeBelow($('sheetPanel'),a.ctl);}
-  /* the top bar's numbers count from the old value to the new one */
-  document.querySelectorAll('#top .num').forEach((e,i)=>{const was=m0.nums[i];if(was&&was!==e.textContent)moCount(e,was,e.textContent);});
+  moTop();
   if(!MAIN_NEW)return;
   const w=document.querySelector('#main>.wrap');if(!w)return;
   if(!prev||prev.page!==sig.page){   /* (no previous page: arriving from the menu, the job market or the beach) */
@@ -9425,11 +9435,14 @@ function moAfter(m0){
   if(fresh.length){const vis=fresh.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}).slice(0,14);vis.forEach((e,i)=>moAnim(e,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,delay:fresh.length>6?i*24:0,easing:'ease-out',fill:'backwards'}));}
 }
 /* a number in text ("$12.4M", "78") counts from its old value to its new one, keeping the format */
-function moCount(e,a,b){const re=/-?\d+(?:\.\d+)?/,ma=String(a).match(re),mb=String(b).match(re);if(!ma||!mb||e.__mc)return;
-  const x0=parseFloat(ma[0]),x1=parseFloat(mb[0]);if(x0===x1)return;const dp=(mb[0].split('.')[1]||'').length,pre=b.slice(0,mb.index),post=b.slice(mb.index+mb[0].length),t0=performance.now(),D=520;
-  e.__mc=1;e.classList.add(x1>x0?'mo-up':'mo-dn');
+function moCount(e,a,b){a=String(a);b=String(b);
+  /* signed value of a figure: the sign may sit before a currency mark ("−$3.7M") and may be a true minus (money() writes one) */
+  const num=s=>{const m=s.match(/\d+(?:\.\d+)?/);if(!m)return null;return {v:(/[−-]/.test(s.slice(0,m.index))?-1:1)*parseFloat(m[0]),m};};
+  const A=num(a),B=num(b);if(!A||!B||e.__mc)return;
+  const x0=A.v,x1=B.v;if(x0===x1)return;const mb=B.m,dp=(mb[0].split('.')[1]||'').length,plus=/\+/.test(b.slice(0,mb.index)+a.slice(0,A.m.index)),pre=b.slice(0,mb.index).replace(/[−+-]/g,''),post=b.slice(mb.index+mb[0].length),t0=performance.now(),D=520;
+  e.__mc=1;e.__mcTo=b;e.classList.add(x1>x0?'mo-up':'mo-dn');
   const step=now=>{const f=Math.min(1,(now-t0)/D),k=1-Math.pow(1-f,3),v=x0+(x1-x0)*k;if(!e.isConnected){return;}
-    e.textContent=pre+v.toFixed(dp)+post;if(f<1)requestAnimationFrame(step);else{e.textContent=b;e.__mc=0;setTimeout(()=>e.classList.remove('mo-up','mo-dn'),420);}};
+    const r=+v.toFixed(dp);e.textContent=(r<0?'−':plus&&r>0?'+':'')+pre+Math.abs(r).toFixed(dp)+post;if(f<1)requestAnimationFrame(step);else{e.textContent=b;e.__mc=0;e.__mcTo=null;setTimeout(()=>e.classList.remove('mo-up','mo-dn'),420);}};
   requestAnimationFrame(step);}
 function bodyLockSync(){try{const vis=id=>{const e=$(id);return !!e&&!e.hidden;},sh=$('sheet'),sheetOpen=!!sh&&!sh.hidden&&!sh.classList.contains('closing');
   document.body.style.overflow=sheetOpen||!!UI.live||!!(sbRun&&!sbRun.closing)||vis('aw')||vis('cov')?'hidden':'';}catch(e){}}
@@ -10352,7 +10365,7 @@ function gotwStory(wk,P){
   /* the two teams, in a sentence or two each */
   const blurb=t=>{const s=C.stars[t.id],ls=gwLast(t),sk=gwStreak(t.id),lastG=wxRes(t.id).slice(-1)[0];
     if(wk1){const r0=C.rank[t.id],tr=teamRatings(t.id);return `${cn(t)} ${ls?`went ${ls.w}–${ls.l} last season${ls.seed?` and made the playoffs as the No. ${ls.seed} seed`:ls.w<=5?', and nobody in the building wants to talk about it':''}. ${vb(t,'It opens','They open')}`:vb(t,'opens','open')} the year ${r0<=8?`at No. ${r0} in our preseason rankings`:r0>=25?`at No. ${r0} in our rankings, with a lot to prove`:`at No. ${r0} in our preseason rankings`}, with ${tr.off>=tr.def+3?`an offense (${Math.round(tr.off)}) that should carry ${vb(t,'it','them')}`:tr.def>=tr.off+3?`a defense (${Math.round(tr.def)}) that should carry ${vb(t,'it','them')}`:`a balanced roster: ${Math.round(tr.off)} on offense, ${Math.round(tr.def)} on defense`}.${s.qb?` ${fname(s.qb)} (${s.qb.ovr}) is the quarterback.`:''}`;}
-    return `${cn(t)} ${vb(t,'is','are')} ${recStr(t)}${sk>=2?`, winners of ${nWord(sk)} straight`:sk<=-2?`, losers of ${nWord(-sk)} straight`:''}, scoring ${ppg(t)} a game (${ordn(rk.o(t.id))}) and allowing ${pag(t)} (${ordn(rk.d(t.id))}).${lastG?` Last time out: ${aOf(lastG.pf)} ${lastG.pf}–${lastG.pa} ${lastG.w?'win':'loss'} ${lastG.g.h===t.id?(lastG.w?'over':'to'):'at'} ${cn(T(lastG.opp))}.`:''}${s.qb&&gp?` ${fname(s.qb)}: ${fxSeas(s.qb)}.`:''}`;};
+    return `${cn(t)} ${vb(t,'is','are')} ${recStr(t)}${sk>=2?`, winners of ${nWord(sk)} straight`:sk<=-2?`, losers of ${nWord(-sk)} straight`:''}, scoring ${ppg(t)} a game (${ordn(rk.o(t.id))}) and allowing ${pag(t)} (${ordn(rk.d(t.id))}).${lastG?` Last time out: ${aOf(Math.max(lastG.pf,lastG.pa))} ${Math.max(lastG.pf,lastG.pa)}–${Math.min(lastG.pf,lastG.pa)} ${lastG.w?'win':'loss'} ${lastG.g.h===t.id?(lastG.w?'over':'to'):'at'} ${cn(T(lastG.opp))}.`:''}${s.qb&&gp?` ${fname(s.qb)}: ${fxSeas(s.qb)}.`:''}`;};
   L.h(rot('h1',[`The matchup`,`Who they are`,`Meet the teams`]));
   L.p(blurb(A));L.p(blurb(H));
   const order=r()<.5?['tape','form']:['form','tape'];
@@ -11556,8 +11569,9 @@ function axScor(g){
 }
 
 /* ---- player blocks ---- */
+let STORY_AT=null;   /* the story being drawn, while its body renders */
 function axPlayer(p,o){
-  o=o||{};const t=p.tid!=null&&G.teams[p.tid]?T(p.tid):null,pro=p.lo!=null&&prosNow().includes(p),ch=(o.chips||[]).slice();
+  o=o||{};const tid0=STORY_AT&&STORY_AT.pid===p.id&&STORY_AT.ptid!==undefined&&!p.ret?STORY_AT.ptid:p.tid,t=tid0!=null&&G.teams[tid0]?T(tid0):null,pro=p.lo!=null&&prosNow().includes(p),ch=(o.chips||[]).slice();
   if(!o.noDeal&&t&&p.salary&&p.yrs>0)ch.push(`${money(p.salary)} × ${p.yrs} yr`);
   if(p.org&&p.org.t==='d'&&ch.length<3)ch.push(`${p.org.y} draft, R${p.org.rd} #${p.org.pk}`);
   return `<button class="fx-card ax-pc${o.alt?' alt':''}" data-act="${o.act||'player'}" data-v="${o.v!=null?o.v:p.id}" style="--tc:${t?fxCol(t):'#5B6B7F'}"><span class="ax-pf">${faceSVG(p)}</span><span class="ax-pi"><small>${o.eb||'Profile'}</small><b>${o.name||fname(p)}</b><span>${o.line||[p.pos,t?cn(t):p.ret?'Retired':'Free agent',`Age ${p.age}`].join(' · ')}</span>${ch.length?`<span class="ax-chs">${ch.map(c=>`<i>${c}</i>`).join('')}</span>`:''}</span>${o.noOvr?'':`<span class="ax-ov" style="--oc:${axOvrC(p.ovr)}"><b>${pro?`${p.lo}–${p.hi}`:p.ovr}</b><small>OVR</small></span>`}${t?`<span class="ax-ptl">${logoSVG(t)}</span>`:''}</button>`;
@@ -11571,7 +11585,7 @@ function axSeason(p,ttl){
   if(!s||!s.gp){const h=(p.hist||[]).slice(-1)[0];if(h&&h.s&&h.s.gp!==0){s=h.s;lab=`${h.y} season`;live=false;}else return '';}
   const peers=live?G.players.filter(q=>q.pos===p.pos&&q.tid!=null&&q.s&&q.s.gp):[];
   const L=axKeys(p.pos).map(([l,k])=>{const v=s[k]||0;let sub='';if(live&&peers.length>4&&v>0&&k!=='gp'&&k!=='pI'&&k!=='sa'){const rk=peers.filter(q=>(q.s[k]||0)>v).length+1;if(rk<=10)sub=rk===1?`Most by ${aOf(p.pos)} ${p.pos}`:`${ordn(rk)} at ${p.pos}`;}return [l,wxNum(v),sub];});
-  return axCard(ttl||`${possN(p.l)} numbers`,`${lab}${s.gp?` · ${s.gp} game${s.gp===1?'':'s'}`:''}`,axTiles(L));
+  return axCard(`${ttl||`${possN(p.l)} numbers`}${live?'':` · ${lab}`}`,`${lab}${s.gp?` · ${s.gp} game${s.gp===1?'':'s'}`:''}`,axTiles(L));   /* an earlier season says so in its title */
 }
 function axLine(p,g,ttl){
   const o=((g.box||[]).find(b=>b[0]===p.id)||[])[2];if(!o)return '';const z=k=>o[k]||0;
@@ -12699,7 +12713,7 @@ function playerSheet(s){
     act=`<div class="offer"><div class="card-h" style="margin:0"><span class="eyebrow">Make an offer</span><span class="eyebrow">${offs.length} rival offer${offs.length===1?'':'s'}</span></div>
       ${offs.length?`<div class="mini" style="margin:6px 0 2px">${offs.map(o=>`<span class="rv">${badge(T(o.tid),'xs')}${T(o.tid).abbr} ${money(o.amt)} × ${o.yrs}</span>`).join('')}</div>`:''}
       ${p.spurn?`<p class="loss" style="margin:10px 0 2px;font-weight:600">${fname(p)} refuses to sign with you.</p><p class="muted" style="margin:0;font-size:13px">He left ${T(G.user).city} looking for a change of scenery.</p>`:''}
-      <div class="lv"${p.spurn?' hidden':''}>${p.spurn?'':FA_LEVELS.map(([m,l,yrs],i)=>{const amt=r2(p.ask*m),od=faOdds(G.user,p,amt,yrs),on=mineO&&Math.abs(mineO.amt-amt)<.01&&mineO.yrs===yrs;
+      <div class="lv"${p.spurn?' hidden':''}>${p.spurn?'':FA_LEVELS.map(([m,l,yrs],i)=>{const amt=dealMax(p.ask*m),od=faOdds(G.user,p,amt,yrs),on=mineO&&Math.abs(mineO.amt-amt)<.01&&mineO.yrs===yrs;
         return `<button class="lvb ${on?'on':''}" data-act="faOffer" data-v="${p.id}" data-k="${i}"><span>${l}</span><b>${money(amt)}</b><small>${plz(yrs,'year')}</small><small>${Math.round(od*100)}% chance</small></button>`;}).join('')}</div>
 </div>`;
   }
@@ -12812,7 +12826,7 @@ function negSettle(S){try{
 function negSheet(s){
   const p=G.players.find(x=>x.id===s.id),D=s.done;if(!p)return '';
   if(!D&&(!p.neg||!(p.tid===G.user||(p.tid===null&&p.neg.fa))))return '';const isFA=D?D.fa:p.tid===null;
-  const N=D?D.N:p.neg,lo=r2(Math.max(.75,N.d*.6)),hi=r2(N.d*1.5),dis=D?'disabled':'';
+  const N=D?D.N:p.neg,lo=r2(Math.max(.75,N.d*.6)),hi=Math.max(lo,dealMax(N.d*1.5)),dis=D?'disabled':'';
   return `<div style="display:flex;gap:14px;align-items:center">${ph(p,'xl')}<div style="min-width:0"><div class="eyebrow">${isFA?'Free agent':s.ext?'Extension talks':'Contract talks'} · age ${p.age} · ${p.ovr} OVR</div><h2 style="margin-top:4px">${fname(p)}</h2>
       <div class="muted" style="font-size:14px;margin-top:4px">Wants <b style="color:var(--ink)">${money(N.d)} × ${N.y} yr</b>${N.walk?' · <span class="loss">leaning toward free agency</span>':N.loyal?' · <span class="win">happy here, will take less</span>':''}</div></div></div>
     <div class="negot">
