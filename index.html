@@ -252,7 +252,9 @@ html{touch-action:manipulation}
 .btn.st-imp{position:relative;flex:none;min-height:40px;margin-top:6px;background:transparent;border:0;color:var(--muted);text-decoration:underline;font-weight:600;animation:rise .6s .9s both}
 .st-warn{position:relative;max-width:320px;margin-top:10px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 /* start screen */
-.st-splash{position:relative;min-height:calc(100svh - 16px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0}
+/* the main menu is one fixed screen: it never scrolls or rubber-bands */
+html:has(.st-splash),html:has(.st-splash) body{overflow:hidden;overscroll-behavior:none;height:100%}
+.st-splash{position:fixed;inset:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)!important;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0}
 .st-tk{position:absolute;left:-8px;right:-8px;height:52px;overflow:hidden;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);animation:rise .8s 1s both}
 .st-tk.tka{top:calc(env(safe-area-inset-top) + 14px)}.st-tk.tkb{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .st-tr{display:flex;width:max-content;gap:22px;padding-right:22px;height:100%;align-items:center}
@@ -2465,6 +2467,7 @@ html,button,[data-act]{touch-action:manipulation}
 .fl-in{position:absolute;top:0;bottom:0;left:0;width:100%;transform:translate3d(0,0,0);will-change:transform;background:repeating-linear-gradient(90deg,#2E7D48 0 4.1667%,#2A7342 4.1667% 8.3333%)}
 .fl-top{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:5;pointer-events:none;will-change:transform}
 .fl-cv{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.fl-cv.fl-wxcv{z-index:5;opacity:0}
 /* the posts are drawn to scale, in yards (--s is pixels a yard): the crossbar is 6.17 yards wide (18 ft 6 in), centred on the
    field, GP_U yards past the goal line (1.7 yards behind the end line, so even its support arm is clear of the end zone), and the uprights rise from its ends. The kick in the live view aims at this same
    crossbar (GP_U, GP_HW), so a make visibly splits it and a miss visibly goes wide of it */
@@ -3232,6 +3235,9 @@ button,.row,.btn{touch-action:manipulation}
 .ax-arc i{display:block;flex:none;width:100%;max-width:28px;min-height:4px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--ink) 30%,transparent)}
 .ax-arc span{font-size:10px;color:var(--muted);font-weight:700}
 .ax-arc small{font-size:8.5px;color:var(--muted)}
+/* long careers: narrower bars, the rating stays readable and the year labels thin out */
+.ax-arc.lg{gap:2px}.ax-arc.lg b{font-size:9.5px}.ax-arc.lg span{font-size:9px}.ax-arc.lg small{display:none}
+.ax-arc.xl{gap:1px}.ax-arc.xl b{font-size:8px;letter-spacing:-.03em}.ax-arc.xl span{font-size:8px}.ax-arc.xl small{display:none}.ax-arc.xl>div:nth-child(even) span{visibility:hidden}
 .ax-yr .po i{background:#E2B44F}
 .ax-yr .cur i{background:var(--accent)}
 .ax-yr .cur b{color:var(--accent)}
@@ -6388,7 +6394,12 @@ function injEndStory(e,p,t,X){
   const g=X.po?X.g:thisWeekGame(t.id),O=g?T(g.h===t.id?g.a:g.h):null,OC=O?cn(O):'',sc=g&&g.played?`${Math.max(g.hs,g.as)}–${Math.min(g.hs,g.as)}`:'';
   const rdN=X.po?(X.rd===3?CUP:RNAMES[X.rd].toLowerCase().replace(/s$/,'')):'',rdS=X.po?['wild card','divisional','conference title',CUP][X.rd]:'',seed=X.po?seedNo(t.id):0,inj1=cap1(an(inj));
   let h,dek,open;
-  if(X.po){
+  const fin=X.po&&X.rd===3;   /* the title game: nobody "moves on", the other side lifts the trophy, and the loser's year ends one win from a title */
+  if(fin){
+    h=P([`${L} goes down, and ${C} ${vb(t,'falls','fall')} short in the ${CUP}`,`So close: ${C} ${vb(t,'loses','lose')} the ${CUP} and ${L} with it`,`${possT(t)} title hopes end with ${L} on the sideline`,O&&`${OC} ${vb(O,'wins','win')} it all; ${C} ${vb(t,'loses','lose')} the game and ${L}`,star&&`${C} needed ${L} in the ${CUP}. They lost him, then the game`]);
+    dek=P([O&&`${OC} lifted the trophy. ${C} ${vb(t,'was','were')} left to wonder what might have been with ${L}.`,`One win from a title, and without their ${p.pos} when it mattered most.`,season?`A season-ending injury in the last game of the season.`:`The ${inj} would have cost him ${wks}. The offseason will cover it.`]);
+    open=P([`${N} went down in the ${CUP} and did not return. ${C} lost ${sc} to ${OC}, one win short of a championship.`,`The ${CUP} will be remembered in ${t.city} for the ${sc} final, and for the moment ${N} stayed down.`,`${C} reached the ${CUP} with ${N} leading the way. He left with ${an(inj)}, and ${OC} pulled away to win it ${sc}.`]);
+  }else if(X.po){
     h=P([`${possT(t)} season ends in pain: ${L} hurt in ${rdN} loss`,`Heartbreak in ${t.city}: ${L} goes down as ${C} falls`,`${L} injury caps a cruel ${rdS} exit for ${C}`,`${C} goes out with ${L} on the sideline`,star&&`A star goes down, and ${possT(t)} season goes with him`,O&&`${N} hurt, ${C} eliminated by ${OC}`,`${C} out of the playoffs, ${L} out with ${an(inj)}`,`${inj1} and ${aOf(sc)} ${sc} loss end ${possT(t)} year`,`Losing ${L} was the one thing ${C} couldn't survive`]);
     dek=P([`He left the game, and ${C} never recovered.`,season?`A season-ending injury in a season that just ended.`:`The ${inj} would have cost him ${wks}. There are no more weeks.`,`${C} needed its ${p.pos} more than ever. It didn't have him.`,O&&`${OC} moves on. ${C} is left wondering what might have been.`,`What might have been, if ${L} had stayed on the field.`,`The final snapshot of ${possT(t)} ${G.year}: ${N} on the sideline.`]);
     open=P([`${N} went down against ${OC} in the ${rdN} and did not return. ${C} lost ${sc}, and just like that the season was over.`,`The ${rdN} loss to ${OC} will be remembered for two things: the ${sc} final, and the moment ${N} stayed down.`,`${C} had hoped ${N} would carry them past ${OC}. Instead the ${p.pos} left with ${an(inj)}, and ${C} fell ${sc}.`,`There was still a game to win when ${N} was helped off. ${C} couldn't win it without him, falling ${sc} to ${OC}.`,star&&`Losing your best player hurts in any week. Losing ${N} in the ${rdN}, in a game ${C} went on to lose ${sc}, is the kind of thing that stays with a franchise.`]);
@@ -6400,7 +6411,7 @@ function injEndStory(e,p,t,X){
   const body=[open,
     sr?P([`It ends a season in which he put up ${sr} in ${p.s.gp} game${p.s.gp===1?'':'s'}.`,`He finishes ${G.year} with ${sr}. It deserved a better ending.`,`His year in numbers: ${sr}.`]):`He is ${aOf(p.ovr)} ${p.ovr}-rated ${p.pos} in his ${ordn(Math.max(1,p.age-21))} season.`,
     season?P([`It is a serious injury, and his status for ${G.year+1} is not yet clear.${p.age>=31?` At ${p.age}, the road back will not be easy.`:''}`,`The rehab will take most of the offseason.${p.age>=31?` He turns ${p.age+1} before next season.`:''}`]):P([`On a normal timeline the ${inj} would cost about ${wks}. He should be ready well before ${G.year+1}.`,`Doctors expect a full recovery long before training camp.`,`The good news, if there is any: he has the whole offseason to heal.`]),
-    X.po?P([`${C} finishes ${rec}${seed?` as the No. ${seed} seed in the ${CONF_S[t.conf]}`:''}.`,`The year ends at ${rec}, ${X.rd===0?'one and done in the playoffs':X.rd===2?'one win short of the '+CUP:'short of where they wanted to be'}.`,p.yrs<=0?`His contract is up, which makes it a complicated offseason in ${t.city}.`:`${coachN(t)} now turns to an offseason that starts sooner than anyone wanted.`])
+    X.po?P([`${C} finishes ${rec}${seed?` as the No. ${seed} seed in the ${CONF_S[t.conf]}`:''}.`,`The year ends at ${rec}, ${X.rd===0?'one and done in the playoffs':X.rd===2?'one win short of the '+CUP:X.rd===3?'one win short of a title':'short of where they wanted to be'}.`,p.yrs<=0?`His contract is up, which makes it a complicated offseason in ${t.city}.`:`${coachN(t)} now turns to an offseason that starts sooner than anyone wanted.`])
       :P([`${C} sits at ${rec}.`,p.yrs<=0?`His contract is up. This may have been his last game in ${t.city}.`:`${coachN(t)} has bigger questions to answer this offseason.`,`The focus now is next year.`])].filter(Boolean);
   const quotes=[[coachN(t),`${C} general manager`,X.po?qpick(r,[`It's a cruel game. He gave us everything this year, and it ends with him in the training room.`,`You never want it to end like that. Not for him, not for this group.`,`We'll get him healthy. Right now I just feel for him.`,`He was the first one I checked on after the game. That's who he is to us.`,`That's football. It doesn't care how much you want it.`,`This isn't how his story ends. He'll be back, and so will we.`,`We had a plan without him. It just wasn't enough tonight.`])
     :qpick(r,[`There's no reason to rush him. Get healthy, and we go again next year.`,`It's been that kind of year. We'll shut him down and do it right.`,`A full offseason matters a lot more than these last games.`,`He's too important to what we're building. We'll be careful with him.`,`Frustrating end to a frustrating year. He'll be fine.`])]];
@@ -7498,9 +7509,9 @@ function storyArt(x,big){
   {const sp=specialArt(x,big);if(sp)return uniqSVG(sp);}
   if(x.lg||x.tag==='League')return `<span class="sa-logo sa-lg">${gflLogo()}</span>`;   /* league-wide news (the salary cap) wears the league logo */
   if(x.act==='gm'&&x.v!=null){const g=gmById(x.v);if(g)return `<span class="sa-face">${faceSVG(gmFaceObj(g))}${g.tid!=null?`<span class="sa-tl">${logoSVG(T(g.tid))}</span>`:''}</span>`;}
-  const pm=x.pid!=null?G.players.find(p=>p.id===x.pid):null,tids=x.tids||[];
+  const tids=x.tids||[],gone=x.rp&&x.rp.id===x.pid?x.rp:null,pm=x.pid!=null?G.players.find(p=>p.id===x.pid)||gone:null;   /* a retired player is no longer on any roster: his story keeps a snapshot of him */
   if(x.tx){const tx=(G.tx||[]).find(t=>t.id===x.tx);if(tx)return `<span class="sa-tr"><span>${logoSVG(T(tx.a))}</span><i>⇄</i><span>${logoSVG(T(tx.b))}</span></span>`;}
-  if(pm)return `<span class="sa-face">${faceSVG(pm)}${pm.tid!=null?`<span class="sa-tl">${logoSVG(T(pm.tid))}</span>`:''}</span>`;
+  if(pm){const lt=pm===gone?(tids[0]??pm.tid):pm.tid;return `<span class="sa-face">${faceSVG(pm)}${lt!=null&&G.teams[lt]?`<span class="sa-tl">${logoSVG(T(lt))}</span>`:''}</span>`;}
   if(tids.length>1)return `<span class="sa-tr"><span>${logoSVG(T(tids[0]))}</span><i>vs</i><span>${logoSVG(T(tids[1]))}</span></span>`;
   if(tids.length)return `<span class="sa-logo">${logoSVG(T(tids[0]))}</span>`;
   if(x.gid){const g=allGames().find(q=>q.id===x.gid);if(g)return `<span class="sa-logo">${logoSVG(T(g.w))}</span>`;}
@@ -7965,7 +7976,7 @@ function playRound(){
     const ws=r.map(g=>g.w).sort((a,b)=>pct(T(b))-pct(T(a))||(T(b).pf-T(b).pa)-(T(a).pf-T(a).pa));
     P.rounds.push([mk({h:ws[0],a:ws[1],neutral:true})]);
   }else{
-    const g=r[0];G.champ=g.w;G.runnerUp=g.l;G.phase='done';refreshOffers();
+    const g=r[0];G.champ=g.w;G.runnerUp=g.l;G.phase='done';refreshOffers();try{glArchive(G.year);}catch(e){console.error(e);}
     T(g.w).titles=(T(g.w).titles||0)+1;T(g.l).finl=(T(g.l).finl||0)+1;
     const outRound=tid=>{for(let i=0;i<P.rounds.length;i++){if(P.rounds[i].find(q=>q.l===tid))return i;}return -1;};
     G.teams.forEach(t=>{const inn=P.seeds.flat().includes(t.id),ri2=outRound(t.id);
@@ -9918,7 +9929,7 @@ function renderHome(){
     const P=G.po,alive=G.phase==='playoffs'&&P.rounds[P.round].some(g=>g.h===G.user||g.a===G.user);
     if(G.phase==='done'){const me=G.champ===G.user;
       const lr=P.rounds.findIndex(r=>r.some(g=>g.played&&g.l===G.user)),how=me?'':lr>=0?` · Lost in the ${RNAMES[lr]===CUP?CUP:RNAMES[lr].toLowerCase().replace('conference championships','conference championship')}`:P.seeds.flat().includes(G.user)?'':' · Missed the playoffs';
-      h+=`<div class="card hero po-hero"><div class="poh"><div><span class="eyebrow">${me?`${G.year} ${CUP}`:`${G.year} season complete`}</span><h2 style="margin-top:6px">${me?`You won the ${CUP}!`:'Season over'}</h2>
+      h+=`<div class="card hero po-hero"><div class="poh"><div><span class="eyebrow">${me?`${G.year} ${CUP}`:`${G.year} season complete`}</span><h2 style="margin-top:6px">${me?`You won the ${CUP}`:'Season over'}</h2>
       <p class="muted" style="margin:8px 0 0">Finished ${t.w}–${t.l}${how}</p></div></div>
       <div class="btns"><button class="btn primary big" data-act="startOff" style="flex-basis:100%">Start the offseason</button></div></div>`;}
     else if(!awardsPending()&&P.round<3){if(alive)h+=muCard(P.rounds[P.round].find(g=>g.h===G.user||g.a===G.user),`${G.year} ${RNAMES[P.round].replace(/ round$/,'').replace('Conference championships','Conference championship')}`,`<div class="btns"><button class="btn primary" data-act="watchRound" style="flex-basis:100%">Watch game live</button><button class="btn" data-act="playRound">Quick sim</button></div>`);}
@@ -10017,6 +10028,21 @@ const gwDist=(a,b)=>{const x=gwHex(a),y=gwHex(b);return Math.sqrt((x[0]-y[0])**2
 /* the two sides of a cover: each team's color, unless they clash, in which case home wears its other color */
 function gwPair(A,H){let ca=gwCol(A),ch=gwCol(H);if(gwDist(ca,ch)<90){const alt=[H.color,H.c2].filter(Boolean).find(c=>gwDist(ca,c)>=90);if(alt)ch=alt;else{const aa=[A.color,A.c2].filter(Boolean).find(c=>gwDist(c,ch)>=90);if(aa)ca=aa;}}return [ca,ch];}
 function gotwStore(){if(!G.gotw||G.gotw.y!==G.year)G.gotw={y:G.year,g:{},t:{},s1:null};return G.gotw;}
+/* ---- the head-to-head archive ----
+   Every finished season's games, kept compactly in G.gl as [year, week (1-15) or 100+playoff round, home, away, home score, away score].
+   Playoff games are kept for good; regular-season games for the last GL_KEEP seasons. Game of the Week reads it for rematches,
+   series and history. A save from before the archive starts it from the season it still holds. */
+const GL_KEEP=6;
+function glArchive(y){
+  if(!G.gl)G.gl=[];if(G.glY!=null&&G.glY>=y)return;
+  (G.sched||[]).forEach((wk,i)=>wk.forEach(g=>{if(g.played&&!g.asg)G.gl.push([y,i+1,g.h,g.a,g.hs,g.as]);}));
+  if(G.po)(G.po.rounds||[]).forEach((rd,i)=>rd.forEach(g=>{if(g.played)G.gl.push([y,100+i,g.h,g.a,g.hs,g.as]);}));
+  G.gl=G.gl.filter(e=>e[1]>=100||e[0]>y-GL_KEEP);G.glY=y;}
+/* every archived meeting of two teams, oldest first, from a's side: {y, wk, po (round or -1), w (a won), pf, pa, h (a was home)} */
+function glMeets(a,b){return (G.gl||[]).filter(e=>(e[2]===a&&e[3]===b)||(e[2]===b&&e[3]===a)).map(e=>{const ah=e[2]===a,pf=ah?e[4]:e[5],pa=ah?e[5]:e[4];
+  return {y:e[0],wk:e[1]<100?e[1]:null,po:e[1]>=100?e[1]-100:-1,w:pf>pa,pf,pa,h:ah};});}
+const poRoundName=(rd,conf)=>rd===3?CUP:rd===2?`${CONF_S[conf]} Championship`:rd===1?'divisional round':'wild card round';
+const poRoundShort=(rd,conf)=>rd===3?CUP:rd===2?`${CONF_S[conf]} title game`:rd===1?'divisional round':'wild card round';
 const isGotw=g=>!!g&&Object.values((G.gotw&&G.gotw.y===G.year&&G.gotw.g)||{}).includes(g.id);
 /* longest current run of wins (+) or losses (-) */
 function gwStreak(tid){const R=wxRes(tid);if(!R.length)return 0;const w=R[R.length-1].w;let n=0;for(let i=R.length-1;i>=0&&R[i].w===w;i--)n++;return w?n:-n;}
@@ -10031,8 +10057,14 @@ function gotwRate(g,wk,C){
   let v=q*1.4+qMin*1.6+(1-lop*2)*12-Math.max(0,lop-.22)*40;   /* a mismatch is not a big game, however good the favorite is */
   const rH=C.rank[g.h],rA=C.rank[g.a];
   if(gp>=2){const lo=Math.min(gwPct(H),gwPct(A)),k=Math.min(1,gp/4);v+=(lo*26+(gwPct(H)+gwPct(A))*4)*k;if(lo>.5)v+=5;if(gp>=4&&lo<.56)v-=(.56-lo)*70*k;}
-  if(gp>=2&&!H.l&&!A.l){v+=14;add('unb2',100,{});}
-  else if(gp>=3&&(!H.l||!A.l)&&gwPct(!H.l?A:H)>=.6){v+=5;add('unb1',62,{t:!H.l?H.id:A.id});}
+  /* unbeaten: the fewer teams left without a loss, the bigger it is (2-0 against 2-0 in Week 3 is common; the last two unbeatens in Week 9 is not) */
+  const nU=C.unb;
+  if(gp>=2&&!H.l&&!A.l){const w=nU<=2?104:nU<=4?96:gp>=5?88:66;v+=nU<=4||gp>=5?14:6;add('unb2',w,{n:nU});}
+  else if(gp>=3&&(!H.l||!A.l)&&gwPct(!H.l?A:H)>=.6){v+=5;add('unb1',nU<=2?78:62,{t:!H.l?H.id:A.id,n:nU});}
+  /* the two best records (not just the two highest-rated teams) */
+  if(gp>=4&&!has0('unb2')&&C.best2&&C.best2.includes(g.h)&&C.best2.includes(g.a)){v+=7;add('bestrec',90,{});}
+  /* the race for the conference's No. 1 seed (the bye) */
+  if(gp>=7&&H.conf===A.conf&&C.seedTop[H.conf]&&C.seedTop[H.conf].includes(g.h)&&C.seedTop[H.conf].includes(g.a)){v+=6+gp*.3;add('seed1',84+gp*.6,{c:H.conf});}
   if(Math.min(rH,rA)===1&&Math.max(rH,rA)===2){v+=9;add('top2',92,{});}
   else if(rH<=5&&rA<=5){v+=6;add('top5',70,{});}
   const sameDiv=H.conf===A.conf&&H.div===A.div;
@@ -10042,6 +10074,17 @@ function gotwRate(g,wk,C){
     if(Math.min(u[0],u[1])>.12){v+=un*6*(wk/8);add('bubble',55+wk*2.5,{});}}
   const lb=C.bowl;if(lb&&[lb.champ,lb.ru].includes(g.h)&&[lb.champ,lb.ru].includes(g.a)&&!C.seenRematch){v+=wk===1?12:7;add('rematch',97,{no:C.bowlNo,sc:lb.sc,champ:lb.champ,ru:lb.ru});}
   else if(lb&&(g.h===lb.champ||g.a===lb.champ)){v+=wk===1?6:1;add('champ',wk===1?75:28,{t:lb.champ});}
+  /* history from the archive: last season's playoff meeting (a conference title game is nearly as big as a Bowl rematch), last season's
+     regular-season meetings, one side's run of wins in the series, and a long playoff history */
+  const M=glMeets(g.h,g.a),seen=Object.values(C.S.t).some(tt=>tt.includes(g.h)&&tt.includes(g.a));
+  {const po=M.filter(m=>m.po>=0&&m.po<3&&m.y===G.year-1).slice(-1)[0];
+    if(po&&!seen){v+=[4,6,10][po.po]*(wk<=3?1.4:1);add('porematch',[70,82,95][po.po],{rd:po.po,c:H.conf,win:po.w?g.h:g.a,los:po.w?g.a:g.h,sc:`${Math.max(po.pf,po.pa)}–${Math.min(po.pf,po.pa)}`});}}
+  {const ly=M.filter(m=>m.y===G.year-1&&m.po<0);if(ly.length&&!has0('porematch')&&!has0('rematch')&&!wxMeets(g.h,g.a).length){const hw=ly.filter(m=>m.w).length;v+=ly.length>=2&&(hw===0||hw===ly.length)?2:1;add('lastyr',40+(ly.length>=2&&(hw===0||hw===ly.length)?8:0),{n:ly.length,hw,m:ly});}}
+  {const all=M.concat(wxMeets(g.h,g.a).map(x=>({y:G.year,po:-1,w:x.w,pf:x.pf,pa:x.pa}))),last=all.length?all[all.length-1].w:null;let n=0;for(let i=all.length-1;i>=0&&all[i].w===last;i--)n++;
+    if(n>=4)add('series',44+Math.min(10,n*1.5),{t:last?g.h:g.a,o:last?g.a:g.h,n});
+    const nPo=M.filter(m=>m.po>=0).length;if(nPo>=2&&!has0('porematch')&&!has0('rematch')){v+=2;add('pohist',56+nPo*3,{n:nPo,yrs:G.year-Math.min(...M.filter(m=>m.po>=0).map(m=>m.y))});}}
+  /* a star facing the team he played for last season */
+  {const ru=C.reun[g.h+'|'+g.a]||C.reun[g.a+'|'+g.h];if(ru){v+=2;add('reunion',58+Math.max(0,ru.ovr-82),{pid:ru.id,t:ru.tid,o:ru.from});}}
   const qh=C.stars[g.h].qb,qa=C.stars[g.a].qb;if(qh&&qa&&qh.ovr>=86&&qa.ovr>=86){v+=4+(qh.ovr+qa.ovr-172)*.3;add('qbduel',58+(qh.ovr+qa.ovr-172),{});}
   [H,A].forEach(t=>{const s=gwStreak(t.id),o=t===H?A:H;if(s>=4&&gwPct(o)>=.55&&!(!t.l&&has0('unb1')))add('streak',50+s*3,{t:t.id,n:s,best:s>=C.maxStreak});});
   if(gp>=3){const ro=C.rk.o,rd=C.rk.d;if(ro(g.a)<=3&&rd(g.h)<=3)add('offdef',57,{o:g.a,d:g.h});else if(ro(g.h)<=3&&rd(g.a)<=3)add('offdef',57,{o:g.h,d:g.a});}
@@ -10065,6 +10108,12 @@ function gotwPickWeek(wk){
   const lb=(G.history||[]).find(x=>x.year===G.year-1),stars={};G.teams.forEach(t=>stars[t.id]=fxStars(t.id));
   const C={maxStreak:Math.max(0,...G.teams.map(t=>gwStreak(t.id))),Rt,mean,rank,od,rk:fxRanks(),bowl:lb,bowlNo:(G.history||[]).filter(x=>x.year<G.year).length,stars,S,r:seeded(G.year*733+wk*97+11),
     seenRematch:lb&&Object.values(S.t).some(tt=>tt.includes(lb.champ)&&tt.includes(lb.ru))};
+  C.unb=G.teams.filter(t=>t.w>0&&!t.l).length;
+  {const byRec=G.teams.slice().sort((a,b)=>gwPct(b)-gwPct(a)||(b.pf-b.pa)-(a.pf-a.pa));const p2=gwPct(byRec[1]);C.best2=gwPct(byRec[2])<p2?[byRec[0].id,byRec[1].id]:null;}
+  C.seedTop={};[0,1].forEach(c=>{try{const o=seedOrder(c);if(o.length>=3&&gwPct(o[2])<gwPct(o[1]))C.seedTop[c]=[o[0].id,o[1].id];}catch(e){}});
+  C.reun={};{const st=new Set();G.teams.forEach(t=>starterIds(t.id).forEach(id=>st.add(id)));
+    G.players.forEach(p=>{if(p.tid==null||p.ovr<80||!st.has(p.id))return;const h=(p.hist||[]).filter(x=>x.y===G.year-1).slice(-1)[0];if(!h)return;const ab=(h.tm||h.t||'').split('/').pop(),from=G.teams.find(t=>t.abbr===ab);
+      if(from&&from.id!==p.tid){const k=p.tid+'|'+from.id,o=C.reun[k];if(!o||o.ovr<p.ovr)C.reun[k]={id:p.id,ovr:p.ovr,tid:p.tid,from:from.id};}});}
   const all=games.map(g=>gotwRate(g,wk,C)).sort((a,b)=>b.v-a.v);
   const best=all[0];S.g[wk]=best.g.id;S.t[wk]=[best.g.a,best.g.h];(S.u=S.u||[]).push([best.hooks[0].k,best.hooks[0].t!=null?best.hooks[0].t:null]);
   return {...best,C,runner:all[1]||null};
@@ -10112,12 +10161,19 @@ function gotwStory(wk,P){
     coin:()=>[`Pick a side: ${cn(A)} at ${cn(H)} is a coin flip`,`Nobody can split ${cn(A)} and ${cn(H)}. Good.`],
     again:()=>[`Round two: ${cn(A)} and ${cn(H)} meet again`,`${cn(A)} and ${cn(H)}, the rematch`],
     turn:()=>[`${possT(T(top.t))} turnaround meets its biggest test`,`${cap1(cn(T(top.t)))} won ${nWord(top.lw||0)} game${(top.lw||0)===1?'':'s'} last year. ${vb(T(top.t),'Is it','Are they')} for real?`,`From ${plz(top.lw,'win')} to ${recStr(T(top.t))}: ${cn(T(top.t))} ${vb(T(top.t),'gets','get')} a real test`],
-    class:()=>[`${cn(A)} at ${cn(H)} is the game to watch`,`The best matchup on the board: ${cn(A)} at ${cn(H)}`]};
+    class:()=>[`${cn(A)} at ${cn(H)} is the game to watch`,`The best matchup on the board: ${cn(A)} at ${cn(H)}`],
+    porematch:()=>{const W=T(top.win),Lt=T(top.los),rn=poRoundName(top.rd,top.c);return [`${cap1(rn)} rematch: ${cn(A)} at ${cn(H)}`,`${cn(Lt)} ${vb(Lt,'gets','get')} another shot at ${cn(W)}`,`${cn(W)} ended ${possT(Lt)} season last year. ${cn(Lt)} ${vb(Lt,'hasn\'t','haven\'t')} forgotten`,top.rd===2?`A rematch of last year's ${rn}`:`${cn(Lt)} ${vb(Lt,'wants','want')} payback for the ${rn}`];},
+    bestrec:()=>[`The two best records in football meet in ${H.city}`,`${recStr(A)} vs. ${recStr(H)}: the league's best, head to head`,`Best against best: ${cn(A)} at ${cn(H)}`],
+    seed1:()=>[`The ${CONF_S[top.c]}'s No. 1 seed runs through this game`,`${cn(A)} at ${cn(H)}: the race for the ${CONF_S[top.c]} bye`,`Home field on the line: ${cn(A)} at ${cn(H)}`],
+    series:()=>{const W=T(top.t),O=T(top.o);return [`${cn(W)} ${vb(W,'has','have')} won ${nWord(top.n)} straight against ${cn(O)}. ${cap1(vb(O,'Can it','Can they'))} finally end it?`,`${cap1(nWord(top.n))} in a row: ${cn(O)} ${vb(O,'tries','try')} again against ${cn(W)}`];},
+    pohist:()=>[`${cn(A)} and ${cn(H)}: a rivalry built in January`,`${cap1(nWord(top.n))} playoff meetings in ${top.yrs} years. Here they go again`],
+    reunion:()=>{const p=anyP(top.pid),O=T(top.o);return p?[`${fname(p)} faces ${cn(O)}, the team he left`,`${p.l} returns to face ${cn(O)}`,`${fname(p)} against his old team: ${cn(A)} at ${cn(H)}`]:[];},
+    lastyr:()=>{const W=top.hw===top.n?H:top.hw===0?A:null,O=W===H?A:H;return W?[`${cn(O)} ${vb(O,'gets','get')} another crack at ${cn(W)}`,`${cn(W)} ${vb(W,'owned','owned')} this matchup last year. ${cn(O)} ${vb(O,'wants','want')} it back`]:[`${cn(A)} and ${cn(H)} split last year. Time to break the tie`];}};
   const S0=gotwStore(),hp0=((Hd[top.k]||Hd.class)()||[]).filter(Boolean),hp=hp0.length?hp0:Hd.class(),fresh=hp.filter(x=>!(S0.hl||[]).includes(x)),h=Pk(fresh.length?fresh:hp);(S0.hl=S0.hl||[]).push(h);
   /* ---- reasons: the tiles under the hero ---- */
   const why=P.hooks.slice(0,5).map(x=>{const t=x.t!=null?T(x.t):null;
     switch(x.k){
-      case 'unb2':return ['unb','Unbeaten vs. unbeaten',`${recStr(A)} against ${recStr(H)}. One perfect start ends.`];
+      case 'unb2':return ['unb','Unbeaten vs. unbeaten',`${recStr(A)} against ${recStr(H)}${x.n<=2?': the last two unbeaten teams in football':x.n<=4?`, two of the last ${nWord(x.n)} unbeaten teams`:''}. One perfect start ends.`];
       case 'unb1':return ['unb','A perfect record on the line',`${cn(t)} ${vb(t,'is','are')} ${recStr(t)}.`];
       case 'top2':return ['rank','No. 1 vs. No. 2',wk1?`The top two teams in our preseason rankings.`:`The top two teams in the power rankings.`];
       case 'top5':return ['rank','Top-five showdown',`No. ${C.rank[g.a]} ${A.abbr} vs. No. ${C.rank[g.h]} ${H.abbr} in the power rankings.`];
@@ -10132,7 +10188,14 @@ function gotwStory(wk,P){
       case 'coin':return ['coin','A true coin flip',`Our model: ${fxPct(1-wpH)} to ${fxPct(wpH)}.`];
       case 'again':{const m=x.m,wn=m.w?H:A;return ['again','Round two',`${cn(wn)} won the first meeting ${Math.max(m.pf,m.pa)}–${Math.min(m.pf,m.pa)} in Week ${m.wk}.`];}
       case 'turn':return ['up','From bottom to top',`${cn(t)}: ${x.lw}–${x.ll} last year, ${recStr(t)} now.`];
-      default:return ['star','The best on the board',`The highest-rated matchup of Week ${wk}.`];}}).filter(x=>x&&x[2]).filter((x,i,a)=>!(x[1]==='The best on the board'&&a.length>2)).slice(0,3);
+      case 'porematch':return ['cup',`${cap1(poRoundName(x.rd,x.c))} rematch`,`${cn(T(x.win))} beat ${cn(T(x.los))} ${x.sc} in last season's ${poRoundName(x.rd,x.c)}.`];
+      case 'bestrec':return ['rank','The two best records',`${recStr(A)} and ${recStr(H)}: nobody in the league has done better.`];
+      case 'seed1':return ['stakes',`The ${CONF_S[x.c]}'s No. 1 seed`,`The top two teams in the ${CONF_S[x.c]}. The winner leads the race for the bye.`];
+      case 'series':return ['again',`${cap1(nWord(x.n))} straight in the series`,`${cn(T(x.t))} ${vb(T(x.t),'has','have')} won the last ${nWord(x.n)} meetings with ${cn(T(x.o))}.`];
+      case 'pohist':return ['cup','Playoff history',`${cap1(nWord(x.n))} playoff meetings in the last ${x.yrs} years.`];
+      case 'reunion':{const p=anyP(x.pid);return p?['up','Facing his old team',`${fname(p)} (${p.ovr}) played for ${cn(T(x.o))} last season.`]:null;}
+      case 'lastyr':{const W=x.hw===x.n?H:x.hw===0?A:null;return ['again','Last year',W?`${cn(W)} won ${x.n>=2?`both meetings`:'the only meeting'} last season.`:`They split the season series last year.`];}
+      default:return ['star','The best on the board',`The highest-rated matchup of Week ${wk}.`];}}).filter(x=>x&&x[2]).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).filter((x,i,a)=>!(x[1]==='The best on the board'&&a.length>2)).slice(0,3);
   /* ---- stakes ---- */
   let odds=null;if(wk>=5)try{odds=gotwOdds(g,wk);}catch(e){odds=null;}
   const now=C.od||(wk>=5?(()=>{try{return playoffOdds();}catch(e){return null;}})():null);
@@ -10151,8 +10214,17 @@ function gotwStory(wk,P){
   let pkT=fpv<.57&&r()<.3?dog:fav,sh=Math.round(mid+d/2+(r()-.5)*6),sa=Math.round(mid-d/2+(r()-.5)*6);
   {let hi=Math.max(sh,sa,17),lo=Math.max(6,Math.min(sh,sa));if(hi-lo<1)hi=lo+3;if(hi-lo===1)hi+=2;sh=pkT===H?hi:lo;sa=pkT===H?lo:hi;}
   /* ---- the writing ---- */
-  const lede={unb2:()=>[`Only a handful of teams are still unbeaten, and two of them meet in ${H.city} ${day}. ${cn(A)} ${vb(A,'comes','come')} in ${recStr(A)}. ${cn(H)} ${vb(H,'is','are')} ${recStr(H)}. By Monday, one of them will know what losing feels like.`,
-      `${recStr(A)} at ${recStr(H)}. It does not get cleaner than that. ${cn(A)} and ${cn(H)} have not lost a game between them, and something has to give.`],
+  const nU=C.unb,unbS=nU<=2?`They are the last two unbeaten teams in football, and they meet in ${H.city} ${day}.`:nU<=4?`Only ${nWord(nU)} teams are still unbeaten, and two of them meet in ${H.city} ${day}.`:`${cap1(nWord(nU))} teams are still unbeaten through Week ${gp}. Two of them meet in ${H.city} ${day}.`;
+  const lede={unb2:()=>[`${unbS} ${cn(A)} ${vb(A,'comes','come')} in ${recStr(A)}. ${cn(H)} ${vb(H,'is','are')} ${recStr(H)}. By Monday, one of them will know what losing feels like.`,
+      `${recStr(A)} at ${recStr(H)}. ${cn(A)} and ${cn(H)} have not lost a game between them, and something has to give.${nU<=2?' Whoever wins is the last unbeaten team standing.':''}`],
+    porematch:()=>{const W=T(top.win),Lt=T(top.los),rn=poRoundName(top.rd,top.c);return [`The last time these two met, it was the ${rn}, and ${cn(W)} won it ${top.sc} to end ${possT(Lt)} season. ${wxMeets(g.h,g.a).length?`${cn(Lt)} already got one crack at revenge this season. ${cap1(day==='Sunday'?'on Sunday':day)} ${vb(Lt,'it gets','they get')} another.`:`${cn(Lt)} ${vb(Lt,'has','have')} had a full offseason to think about that game. ${cap1(day==='Sunday'?'on Sunday':day)}, ${vb(Lt,'it gets','they get')} another shot.`}`,
+      `${cap1(cn(Lt))} ${vb(Lt,'was','were')} one step from ${top.rd===2?`the ${CUP}`:'the next round'} last season when ${cn(W)} beat ${vb(Lt,'it','them')} ${top.sc} in the ${rn}. ${wxMeets(g.h,g.a).length?'They have already met once this season. This is the rematch that counts.':'This is the first time they have seen each other since.'}`];},
+    bestrec:()=>[`Nobody in football has a better record than ${cn(A)} (${recStr(A)}) or ${cn(H)} (${recStr(H)}). ${cap1(day==='Sunday'?'on Sunday':day)} only one of them can keep it.`],
+    seed1:()=>[`The ${CONF_S[top.c]} has two teams above the rest, and the bye that goes with the No. 1 seed is likely to belong to the winner of this game. ${cn(A)} ${vb(A,'is','are')} ${recStr(A)}. ${cn(H)} ${vb(H,'is','are')} ${recStr(H)}.`],
+    series:()=>{const W=T(top.t),O=T(top.o);return [`${cn(W)} ${vb(W,'has','have')} beaten ${cn(O)} ${nWord(top.n)} straight times. At some point a streak like that stops being a coincidence. ${cn(O)} would like to make it stop being a streak.`];},
+    pohist:()=>[`These two keep finding each other in January: ${nWord(top.n)} playoff meetings in the last ${top.yrs} years. Every regular-season game between them feels like a preview.`],
+    reunion:()=>{const p=anyP(top.pid),O=T(top.o),N=T(top.t);return p?[`A year ago, ${fname(p)} was playing for ${cn(O)}. ${cap1(day==='Sunday'?'on Sunday':day)} he lines up against them for ${cn(N)}, and everyone in both buildings knows it.`]:[];},
+    lastyr:()=>[`${cn(A)} and ${cn(H)} know each other. ${(()=>{const x=top,W=x.hw===x.n?H:x.hw===0?A:null;return W?`${cn(W)} won ${x.n>=2?'both meetings':'their meeting'} last season.`:'They split their two games last season.';})()} This is the first chance to settle the score.`],
     top2:()=>wk1?[`Our preseason rankings put ${cn(T(pr1(C)))} first and ${cn(T(pr2(C)))} second. The schedule makers put them on the same field in Week 1. Somebody has a sense of humor.`]:[`The power rankings have had ${cn(T(pr1(C)))} and ${cn(T(pr2(C)))} at the top for a reason. ${day==='Sunday'?'On Sunday':'This weekend'} they settle it on the field.`,`If you only watch one game this week, it is this one: the No. 1 and No. 2 teams in the league, in ${H.city}.`],
     divlead:()=>[`Nobody in the ${divName(H)} has been able to separate. That changes ${day}. ${cn(A)} (${recStr(A)}) visits ${cn(H)} (${recStr(H)}) with first place in the division on the line.`,`The ${divName(H)} race has been a two-team fight all year, and the two teams in it meet in ${H.city}.`],
     bubble:()=>[`It is Week ${wk}, and the margin for error is gone. ${cn(A)} and ${cn(H)} are both on the playoff bubble, and only one of them can win this game.`,`There is still football left after Week ${wk}, but not much. For ${cn(A)} and ${cn(H)}, this is as close to a playoff game as the regular season gets.`],
@@ -10169,8 +10241,31 @@ function gotwStory(wk,P){
   function pr1(C){return Object.keys(C.rank).find(id=>C.rank[id]===1);} function pr2(C){return Object.keys(C.rank).find(id=>C.rank[id]===2);}
   const av=gvPick(G.year,wk);
   L.b('hero');
-  {const lp=(lede[top.k]||lede.class)();L.p(Pk(lp&&lp.length?lp:lede.class()));}
+  /* the lede comes from the main reason; any other big storyline gets its own sentence right after it, so nothing important goes unsaid */
+  const also=k=>{const x=P.hooks.find(h=>h.k===k);if(!x||x===top)return '';switch(k){
+    case 'rematch':return `It is also a rematch of ${CUP} ${roman(Math.max(1,x.no||1))}, which ${cn(T(x.champ))} won ${x.sc||''}.`;
+    case 'porematch':return `It is also a rematch of last season's ${poRoundName(x.rd,x.c)}, which ${cn(T(x.win))} won ${x.sc}.`;
+    case 'unb2':return x.n<=4?`Neither team has lost yet${x.n<=2?': they are the last two unbeatens in the league':''}.`:'';
+    case 'divlead':return `First place in the ${divName(H)} is on the line, too.`;
+    case 'seed1':return `The ${CONF_S[x.c]}'s No. 1 seed is at stake as well.`;
+    case 'bestrec':return `They also have the two best records in football.`;
+    case 'top2':return `They are No. 1 and No. 2 in our power rankings.`;
+    case 'reunion':{const p=anyP(x.pid);return p?`And ${fname(p)} gets his first shot at ${cn(T(x.o))}, the team he played for last season.`:'';}
+    default:return '';}};
+  {const lp=(lede[top.k]||lede.class)();const extra=['rematch','porematch','unb2','seed1','divlead','bestrec','top2','reunion'].map(also).filter(Boolean).slice(0,2).join(' ');
+    L.p(Pk(lp&&lp.length?lp:lede.class())+(extra?' '+extra:''));}
   L.b('why');
+  /* the history between them: last season's playoff meeting, the season series, streaks, playoff meetings, reunions */
+  {const M=glMeets(g.h,g.a),Hs=[],ly=M.filter(m=>m.y===G.year-1),po=M.filter(m=>m.po>=0),cur=wxMeets(g.h,g.a);
+    const fs=m=>`${cn(m.w?H:A)} won ${Math.max(m.pf,m.pa)}–${Math.min(m.pf,m.pa)}`;
+    const lyPo=ly.filter(m=>m.po>=0).slice(-1)[0];if(lyPo)Hs.push(`Last season they met in the ${poRoundName(lyPo.po,H.conf)}: ${fs(lyPo)}.`);
+    const lyR=ly.filter(m=>m.po<0);if(lyR.length)Hs.push(lyR.length===1?`In the regular season last year, ${fs(lyR[0])} in Week ${lyR[0].wk}.`:`They met ${nWord(lyR.length)} times in the regular season last year: ${lyR.map(m=>`${cn(m.w?H:A)} ${Math.max(m.pf,m.pa)}–${Math.min(m.pf,m.pa)} in Week ${m.wk}`).join(', ')}.`);
+    if(cur.length){const m=cur[cur.length-1];Hs.push(`They already played this season: ${cn(m.w?H:A)} won ${Math.max(m.pf,m.pa)}–${Math.min(m.pf,m.pa)} in Week ${m.wk}.`);}
+    const older=po.filter(m=>m.y<G.year-1);if(older.length)Hs.push(`Their playoff history goes back further: ${older.slice(-3).map(m=>`${m.y} ${poRoundShort(m.po,H.conf)} (${cn(m.w?H:A)})`).join(', ')}.`);
+    const sr=P.hooks.find(x=>x.k==='series');if(sr)Hs.push(`${cn(T(sr.t))} ${vb(T(sr.t),'has','have')} won the last ${nWord(sr.n)} meetings.`);
+    else if(M.length+cur.length>=3){const all=M.concat(cur.map(x=>({w:x.w}))),hw=all.filter(m=>m.w).length;Hs.push(`Over the last ${G.year-Math.min(...M.map(m=>m.y),G.year)+1} seasons, ${hw===all.length-hw?`the series is even at ${hw}–${hw}`:`${cn(hw>all.length-hw?H:A)} ${vb(hw>all.length-hw?H:A,'leads','lead')} the series ${Math.max(hw,all.length-hw)}–${Math.min(hw,all.length-hw)}`}.`);}
+    const ru=P.hooks.find(x=>x.k==='reunion');if(ru){const p=anyP(ru.pid);if(p)Hs.push(`${fname(p)} spent last season with ${cn(T(ru.o))}. Now he is on the other side.`);}
+    if(Hs.length&&!(Hs.length===1&&(top.k==='porematch'||top.k==='lastyr'||top.k==='again'))){L.h(rot('hh',[`The history`,`Between these two`,`The backstory`]));L.p(Hs.slice(0,4).join(' '));}}
   /* the two teams, in a sentence or two each */
   const blurb=t=>{const s=C.stars[t.id],ls=gwLast(t),sk=gwStreak(t.id),lastG=wxRes(t.id).slice(-1)[0];
     if(wk1){const r0=C.rank[t.id],tr=teamRatings(t.id);return `${cn(t)} ${ls?`went ${ls.w}–${ls.l} last season${ls.seed?` and made the playoffs as the No. ${ls.seed} seed`:ls.w<=5?', and nobody in the building wants to talk about it':''}. ${vb(t,'It opens','They open')}`:vb(t,'opens','open')} the year ${r0<=8?`at No. ${r0} in our preseason rankings`:r0>=25?`at No. ${r0} in our rankings, with a lot to prove`:`at No. ${r0} in our preseason rankings`}, with ${tr.off>=tr.def+3?`an offense (${Math.round(tr.off)}) that should carry ${vb(t,'it','them')}`:tr.def>=tr.off+3?`a defense (${Math.round(tr.def)}) that should carry ${vb(t,'it','them')}`:`a balanced roster: ${Math.round(tr.off)} on offense, ${Math.round(tr.def)} on defense`}.${s.qb?` ${fname(s.qb)} (${s.qb.ovr}) is the quarterback.`:''}`;}
@@ -11412,10 +11507,10 @@ function axDepth(p,t,tag,ttl){
     return `<button data-act="player" data-v="${q.id}" class="${me?'me':''}${o?' out':''}">${ph(q,'sm')}<span>${fname(q)}<small>Age ${q.age}</small></span><span class="fx-bar"><i style="width:${clamp((q.ovr-40)/59*100,4,100).toFixed(0)}%;background:${axOvrC(q.ovr)}"></i></span><b>${q.ovr}</b>${lab?`<em class="${o?'o':'n'}">${lab}</em>`:'<em></em>'}</button>`;}).join('')}</div>`);
 }
 function axCareer(p){
-  const Hh=(p.hist||[]).slice(-12),c=p.car||{};if(!Hh.length)return '';
+  const Hh=(p.hist||[]).slice(),c=p.car||{};if(!Hh.length)return '';   /* every season he played, however long the career */
   if(Hh.length<2&&(c.gp||0)<=((Hh[0].s||{}).gp||0)+(p.s.gp||0))return '';   /* one tracked season: the career card would only repeat the season card */
   const col=ab=>{const t=G.teams.find(q=>q.abbr===ab);return t?fxCol(t):'#5B6B7F';},mn=Math.min(...Hh.map(h=>h.o))-6,mx=Math.max(...Hh.map(h=>h.o),mn+10);
-  const bars=Hh.length<3?'':`<div class="ax-arc">${Hh.map(h=>`<div><b>${h.o}</b><i style="height:${((h.o-mn)/(mx-mn)*100).toFixed(0)}%;background:${col(h.t)}"></i><span>'${String(h.y).slice(2)}</span><small>${h.t}</small></div>`).join('')}</div>`;
+  const bars=Hh.length<3?'':`<div class="ax-arc${Hh.length>16?' xl':Hh.length>12?' lg':''}">${Hh.map(h=>`<div><b>${h.o}</b><i style="height:${((h.o-mn)/(mx-mn)*100).toFixed(0)}%;background:${col(h.t)}"></i><span>'${String(h.y).slice(2)}</span><small>${h.t}</small></div>`).join('')}</div>`;
   const tot=axKeys(p.pos).filter(([,k])=>c[k]!=null&&k!=='gp').map(([l,k])=>[l,wxNum(c[k]||0)]);
   const teams=wxPast(p,true).sort((a,b)=>a.last-b.last).map(x=>x.t.id);
   if(!bars&&!tot.length)return '';
@@ -12314,7 +12409,7 @@ function renderHistory(){
       <div class="tt-t">${a.titles?`<b>${a.titles}</b><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v3M8 21h8M9 17h6"/></svg>`:'<span class="muted">—</span>'}</div></button>`;}).join('')}</div>`;
 }
 function needsHTML(key){
-  return `<div class="needs"><span class="eyebrow">${key==='rosterPos'?'Positions of need':'Your biggest needs'}</span><div class="needs-r">${winNeeds(G.user).slice(0,4).map(n=>`<button class="need ${UI[key]===n.pos?'on':''}" data-act="chip" data-k="${key}" data-v="${n.pos}"><b>${n.pos}</b><span class="${n.short?'loss':''}">${n.short?`+${n.short} needed`:n.low==null?'no starter':`${n.low} OVR<br>${n.w>=.05?`+${n.w.toFixed(1)} wins`:'set'}`}</span></button>`).join('')}</div></div>`;
+  return `<div class="needs"><span class="eyebrow">${key==='rosterPos'?'Positions of need':'Your biggest needs'}</span><div class="needs-r">${winNeeds(G.user).slice(0,4).map(n=>`<button class="need ${UI[key]===n.pos?'on':''}" data-act="chip" data-k="${key}" data-v="${n.pos}"><b>${n.pos}</b><span class="${n.short?'loss':''}">${n.short?`+${n.short} needed`:n.low==null?'no starter':`${n.low} OVR<br>${n.w>=.05?`+${n.w.toFixed(1)} wins`:'No need'}`}</span></button>`).join('')}</div></div>`;
 }
 const offNews=()=>(offseasonStories()||'<div class="card"><div class="empty">No major news yet this offseason.</div></div>');
 function faTabs(first){if(UI.faTab!=='news')UI.faTab=first[1];return `<div class="seg">${[first,['Offseason news','news']].map(([l,k])=>`<button class="${UI.faTab===k?'on':''}" data-act="faTab" data-v="${k}">${l}</button>`).join('')}</div>`;}
@@ -12920,7 +13015,7 @@ function hlPlan(g,base,fd){
   return b;}
 /* total watch time of a plan, in ms */
 function tickLive(){
-  const L=UI.live,g=liveGame();if(FV.cv&&FV.cv.style.opacity==='0'&&!(L&&L.ph==='jmp'))FV.cv.style.opacity='1';if(!L||!g||!L.playing)return;
+  const L=UI.live,g=liveGame();if(FV.cv&&FV.cv.style.opacity==='0'&&!(L&&L.ph==='jmp')){FV.cv.style.opacity='1';if(FV.wcv)FV.wcv.style.opacity='0';}if(!L||!g||!L.playing)return;
   const P=g.plays,n=L.idx;if(n>=P.length){L.playing=false;L.ph=null;renderLive(true);return;}
   const pl=livePlan(g,L),s=pl[n],p=P[n];
   /* the Gridiron Bowl stops for its halftime show: after the second quarter, before the second-half kickoff, once */
@@ -12931,8 +13026,8 @@ function tickLive(){
   {const pa=patPend(g,L);
     if(pa&&!L.ph){L.ph='pat';const ms0=pl[pa.i].pat||1500,ms=fvRun(g,pa.i,2,ms0);schedLive(ms+(pa.two?120:380)/(L.speed===2?3:1));return;}
     if(L.ph==='pat'){const pa0=patOf(g,n-1);L.patDone=n-1;L.ph=null;renderLive(true);patTag(pa0);schedLive(L.speed===1?950:L.speed===2?330:600);return;}}
-  if(s.jump!=null&&!L.ph&&L.speed===3&&FV.cv&&!L.fadeDone){L.ph='jmp';FV.cv.style.transition='opacity .35s ease';FV.cv.style.opacity='0';schedLive(380);return;}
-  if(s.jump!=null&&(!L.ph||L.ph==='jmp')){L.ph=null;L.fadeDone=0;if(FV.cv){FV.cv.style.transition='opacity .5s ease';setTimeout(()=>{if(FV.cv)FV.cv.style.opacity='1';},120);}L.idx=s.jump;L.shown=L.idx-1;L.sum={at:L.idx,txt:s.sum};if(L.idx>=P.length)L.playing=false;renderLive(true);if(L.playing)schedLive(s.hold);return;}
+  if(s.jump!=null&&!L.ph&&L.speed===3&&FV.cv&&!L.fadeDone){L.ph='jmp';FV.cv.style.transition='opacity .35s ease';FV.cv.style.opacity='0';if(FV.wcv){FV.wcv.style.transition='opacity .35s ease';FV.wcv.style.opacity='1';}schedLive(380);return;}
+  if(s.jump!=null&&(!L.ph||L.ph==='jmp')){L.ph=null;L.fadeDone=0;if(FV.cv){FV.cv.style.transition='opacity .5s ease';setTimeout(()=>{if(FV.cv)FV.cv.style.opacity='1';if(FV.wcv){FV.wcv.style.transition='opacity .5s ease';FV.wcv.style.opacity='0';}},120);}L.idx=s.jump;L.shown=L.idx-1;L.sum={at:L.idx,txt:s.sum};if(L.idx>=P.length)L.playing=false;renderLive(true);if(L.playing)schedLive(s.hold);return;}
   if(!L.ph&&s.ko>0&&L.koDone!==n&&!liveCalm()){L.ph='ko';const kms=fvRun(g,n,1,s.ko);schedLive(kms+80);return;}
   if(s.ko>0&&L.koDone!==n){const was=L.ph==='ko';L.koDone=n;L.ph=null;renderLive(false);if(was&&!(s.pre>0)){L.ph='pre';schedLive(L.speed===1?700:L.speed===2?240:420);return;}}
   if(!L.ph&&s.pre>0){L.ph='pre';if(s.card||(p.type==='note'&&(p.pen||p.decl)&&p.pos!=null&&!p.kor&&!p.inj))liveCard(s.card,p);FV.idle=performance.now()+s.pre;fvKick();schedLive(s.pre);return;}
@@ -13448,7 +13543,7 @@ function fvPursue(S,g,i,ko){
   /* a change of possession (an interception or a fumble taken the other way) turns the play into a return: the man with the
      ball is now a runner reading the field, the team that lost it is now chasing, the team that took it now blocks */
   const tov=car.tm!==S.ot,steer=ret||tov,lanes=ret||tov,E=cp0(tB),tC=seg.t0,carP=fvActPl(S,car),cV=fvTop(carP)*FV_RTK/1000*.95,cA=fvAcc(carP)*.6*FV_RTK*FV_RTK/1e6;
-  const C={pos:cp0(tC),vel:[0,0],on:false},cpts=[];const freeY=steer&&!/out of bounds|safety/i.test((g.plays[i]||{}).txt||'');
+  const C={pos:cp0(tC),vel:[0,0],on:false},cpts=[];const freeY=steer&&!S.oobRet&&!/out of bounds|safety/i.test((g.plays[i]||{}).txt||'');
   const cp=t=>steer&&C.on&&t>=tC?C.pos:cp0(t);
   const role=a=>{const k=a.key.slice(1);return /^(oL|dL|fL|pL)/.test(k)?'big':/^(dB|qM|qJ|qR|gE|oTE)/.test(k)?'mid':'fast';};
   const ag=S.act.filter(a=>a!==car&&!hitters.has(a)&&!(/^oQB/.test(a.key.slice(1))&&a.tm===car.tm)).map(a=>{   /* (a quarterback whose pass was picked off chases too) */const def=a.tm!==car.tm,rl=role(a);
@@ -13469,9 +13564,12 @@ function fvPursue(S,g,i,ko){
       if(freeY){/* the engine has fixed only how FAR he gets, not where across the field: he runs as fast as he can, with
          the forward speed that gets him to that yard line, north and south unless a man takes his lane away, then cutting to wherever the field is open, reading
          every chaser (where he is and where he's heading), staying off the sideline, not flip-flopping */
-        const vf=clamp((E[0]-C.pos[0])/rem*1.04,-cV*.35,cV),lat=Math.sqrt(Math.max(0,cV*cV-vf*vf));let best=0,bc=1e9;
+        /* (after a turnover) the script's end point E is the lane he was sent to: the open side, usually the sideline. He bends toward
+           it and runs it out rather than cutting back into the middle, and he never spends his speed going sideways to kill time */
+        const vf=clamp((E[0]-C.pos[0])/rem*1.04,-cV*.35,cV),lat=Math.min(Math.sqrt(Math.max(0,cV*cV-vf*vf)),tov?cV*.6:cV),laneY=tov?E[1]:null,sm=tov?1.4:2.2;let best=0,bc=1e9;
         for(let q=-4;q<=4;q++){const vy=lat*q/4;let cost=.06*Math.abs(q)/4+.18*Math.abs(vy-C.vel[1])/(cV||1);
-          for(const h of [160,360,620]){const px=C.pos[0]+vf*h,py=C.pos[1]+vy*h;if(py<2.2)cost+=(2.2-py)*.5;if(py>FV_FW-2.2)cost+=(py-FV_FW+2.2)*.5;
+          for(const h of [160,360,620]){const px=C.pos[0]+vf*h,py=C.pos[1]+vy*h;if(py<sm)cost+=(sm-py)*.5;if(py>FV_FW-sm)cost+=(py-FV_FW+sm)*.5;
+            if(laneY!=null&&h===620)cost+=.45*Math.min(1.5,Math.abs(py-laneY)/8);
             for(const o of dfs){if(!o.on||o.dive!=null&&t-o.dive<600)continue;const blocked=o.eng&&o.shed<=0,ox=o.pos[0]+o.vel[0]*h*.6,oy=o.pos[1]+o.vel[1]*h*.6,
               reach=o.vmax*h*.3,d=Math.max(0,Math.hypot(px-ox,py-oy)-reach);cost+=(blocked?.25:1)*Math.exp(-d/1.8)*(h===160?1.4:h===360?1:.6);}}
           if(cost<bc){bc=cost;best=vy;}}
@@ -15572,8 +15670,10 @@ function fvBuild(g,i,ko,pp){
        it exactly where the posts are drawn, so a make is seen to pass between the uprights (well inside them) and a miss
        to pass clearly outside one; past the posts the ball carries on and fades out of the stadium. From long range a
        miss may instead drop short of the crossbar and bounce in the end zone */
-    const mid=26.67-by,k0=[S.X(cu(-6.3)),S.Y(.7)],uC=toGoal+GP_U,uE=toGoal+16,tC=tk+tf*(uC+6.3)/(uE+6.3);
-    const thru=(off,h,drift)=>{const C=[S.X(uC),S.Y(mid+off)];air(S,tk,tC,k0,C,h,'boot');air(S,tC,tk+tf,C,[S.X(uE),S.Y(mid+off*drift)],0,'boot',{fade:.01});};
+    /* the ball is still well in the air as it crosses the posts (its shadow passes under the crossbar), and it keeps going at
+       the same speed for another GP_CARRY yards, out past the end of the stadium, fading only over the last part of that */
+    const GP_CARRY=14,mid=26.67-by,k0=[S.X(cu(-6.3)),S.Y(.7)],uC=toGoal+GP_U,uE=uC+GP_CARRY,tC=tk+tf*(uC+6.3)/(toGoal+16+6.3),tE=tC+(tC-tk)*GP_CARRY/(uC+6.3);
+    const thru=(off,h,drift)=>{const C=[S.X(uC),S.Y(mid+off)],hc=Math.min(5.5,h*.14);   /* (height is drawn straight up the screen, so only a little of it: the ball stays between the uprights) */air(S,tk,tC,k0,C,h*.85,'boot',{h1:hc});air(S,tC,tE,C,[S.X(uE),S.Y(mid+off*drift*1.6)],0,'boot',{h0:hc,h1:hc*.45,fade:.45});S.dur=Math.max(S.dur||0,tE);};
     if(kind==='fg')thru(rr(-1,1)*GP_HW*Math.min(.55,.62*kaF),40/kpF,1.15);
     else if(dist>=47&&R()<.5){const uS=toGoal+rr(1,GP_U-3.6),vS=mid+rr(-4,4);
       air(S,tk,tk+tf*.9,k0,[S.X(uS),S.Y(vS)],34,'boot');air(S,tk+tf*.9,tk+tf+260,[S.X(uS),S.Y(vS)],[S.X(uS+rr(.8,1.6)),S.Y(vS+rr(-1,1))],6,'boot');S.dur=tk+tf+260;}
@@ -16057,28 +16157,32 @@ function fvBuild(g,i,ko,pp){
       go(S,T0,tc+300,cu(a0-.4),vc+.8,1);stopAll(tc+420,[...offs,...defs]);S.dur=tc+650;S.leadEnd=[tc,0];return S;}
     let vE=clamp(vc+sg()*rr(4,14),3-by,FV_FW-3-by);const tr=RT?Math.min(240+Math.hypot(ret,vE-vc)*52,2800):Math.min(240+ret*88,2400+ret*9);let te=tc+tr;
     /* the man who brings him down is the man who can actually get there: each chaser's own speed, his reaction and the ground
-       he has to cover decide who arrives first, and the return takes as long as that man needs (the runner cuts back toward
-       him, jukes, waits on a block), so nobody is ever tackled by a man who could not have been there */
+       he has to cover decide who arrives first, so nobody is ever tackled by a man who could not have been there */
     const chase=[T0,...others,O.QB,...O.OL],cands=chase.filter(a=>!O.OL.includes(a)&&a);
     const reach=(a,u,v)=>{const t1=tc+rr(40,120),q=rel(S,a,t1),pl=fvActPl(S,a),vm=Math.max(.001,fvTop(pl)*FV_RTK/1000*.9),rd=fvRead(pl)*1000/FV_RTK*.45;return {a,t0:t1,t:t1+rd+Math.hypot(u-q[0],(v-q[1]))/vm,q};};
-    let tk=null;
+    let tk=null,oob=false;
     if(!scored&&cands.length){
-      /* the game decided who made the stop (the return is run out in the simulation); otherwise the man who can get there first */
-      const who=m.ti!=null?cands.find(a=>{const q=fvActPl(S,a);return q&&q.id===m.ti;}):null,pick=()=>who?reach(who,uE,vE):cands.map(a=>reach(a,uE,vE)).sort((x,y)=>x.t-y.t)[0];
-      let R0=pick();
-      const qv=R0.q[1];vE=clamp(vE+(qv-vE)*.5,3-by,FV_FW-3-by);   /* he cuts back toward the man closing on him */
-      R0=pick();tk=R0.a;
-      te=Math.max(te,Math.min(R0.t+rr(60,140),tc+tr*2.4+700));}
+      /* he runs to daylight: of the lanes he can reach, the one the pursuit gets to last, at full speed, and the man who can
+         get there (the game's tackler when it names one) brings him down there. If nobody can get there in time he is run
+         out of bounds at the sideline on that side instead. Never a cut back into traffic, never slowing down to be caught */
+      const who=m.ti!=null?cands.find(a=>{const q=fvActPl(S,a);return q&&q.id===m.ti;}):null;
+      const trOf=v=>RT?Math.min(240+Math.hypot(ret,v-vc)*52,2800):Math.min(240+ret*88,2400+ret*9);
+      const lo=3-by,hi=FV_FW-3-by,lanes=[];for(let i=0;i<=12;i++){const v=lo+(hi-lo)*i/12;if(Math.abs(v-vc)<=ret*.8+5)lanes.push(v);}if(!lanes.length)lanes.push(clamp(vc,lo,hi));
+      const opts=lanes.map(v=>{const trv=trOf(v),f=(who?[reach(who,uE,v)]:cands.map(a=>reach(a,uE,v))).sort((x,y)=>x.t-y.t)[0];return {v,trv,f,room:(f.t-tc)/trv};});
+      const fits=o=>o.f.t<=tc+o.trv*1.1+100,b=opts.slice().sort((x,y)=>(y.room-.006*Math.abs(y.v-vc))-(x.room-.006*Math.abs(x.v-vc)))[0];
+      if(fits(b)){vE=b.v;tk=b.f.a;te=tc+Math.max(b.trv,b.f.t-tc+rr(40,110));}
+      else{/* the open lane is open enough that nobody catches him in it: the return ends at the sideline on that side */
+        const side=Math.abs(b.v-vc)<2?(vc>FV_FW/2-by?1:-1):Math.sign(b.v-vc);vE=side>0?FV_FW-by+.6:-by-.6;oob=true;S.oobRet=1;tk=b.f.a;te=tc+trOf(vE);}}
     const trE=te-tc;
     /* everyone starts his chase from where his own route has him at the interception: whatever he was still scripted to do
        afterward is dropped, so each man runs from where he really is */
     [...chase,...defs].forEach(a=>{if(a===it||!a.k||!a.k.length)return;const tcut=tc+rr(40,120),q=fvAt(a.k,tcut);a.k=a.k.filter(k=>k.t<tcut-8);a.k.push({t:tcut,x:q[0],y:q[1],s:0});});
-    if(ret>14||trE>tr*1.4)go(S,it,tc+trE*.5,a0-ret*.5,(vc+vE)/2+rr(-3,3));
+    if(ret>10)go(S,it,tc+trE*.5,a0-ret*.5,vc+(vE-vc)*.72+rr(-1.2,1.2));   /* he bends toward his lane early, the way a returner gets to the sideline */
     go(S,it,te,uE,vE,!scored);
     held(S,tc,te,it,{name:nm(iId),gold:1,yd:[S.X(a0),-dir]});
-    chase.forEach(a=>{const t0=Math.max(tc+rr(40,160),a.k[a.k.length-1].t);if(a===tk)rally(S,a,t0,te,uE-.6,vE+rr(-.4,.4),1,1);else rally(S,a,t0,te,uE,vE,scored?rr(.4,.75):rr(.3,.7),1);});
+    chase.forEach(a=>{const t0=Math.max(tc+rr(40,160),a.k[a.k.length-1].t);if(a===tk)rally(S,a,t0,te,uE-.6,oob?clamp(vE,-by+.4,FV_FW-by-.4):vE+rr(-.4,.4),1,1);else rally(S,a,t0,te,uE,vE,scored?rr(.4,.75):rr(.3,.7),1);});
     defs.forEach(a=>{if(a!==it){const t0=Math.max(tc+rr(60,200),a.k[a.k.length-1].t);rally(S,a,t0,te,uE+3,vE,rr(.25,.55),1);}});
-    if(tk)hit(S,te,tk);
+    if(tk&&!oob)hit(S,te,tk);
     if(scored){go(S,it,te+300,uE-1.4,vE,1);held(S,te,te+520,it,{name:nm(iId),gold:1});S.dur=te+520;}
     else{held(S,te,te+320,it,{down:1});S.dur=te+320;}
     S.leadEnd=[tc,0];return S;
@@ -16217,12 +16321,15 @@ function fvMount(){
   const fld=document.querySelector('#live .fld');if(!fld)return null;
   if(!FV.cv){FV.cv=document.createElement('canvas');FV.cv.className='fl-cv';FV.cv.setAttribute('aria-hidden','true');FV.ctx=FV.cv.getContext('2d');}
   if(FV.cv.parentNode!==fld)fld.appendChild(FV.cv);
+  /* the weather's own layer: while Highlights fades the field out and back in between cuts, the rain or snow stays on screen */
+  if(!FV.wcv){FV.wcv=document.createElement('canvas');FV.wcv.className='fl-cv fl-wxcv';FV.wcv.setAttribute('aria-hidden','true');FV.wctx=FV.wcv.getContext('2d');}
+  if(FV.wcv.parentNode!==fld)fld.appendChild(FV.wcv);
   /* the canvas's pixels always match its box exactly: any change in the field's size re-measures at once (a stale size
      would stretch the whole picture, every player with it, out of round) */
   if(FV.roF!==fld&&typeof ResizeObserver!=='undefined'){try{if(FV.ro)FV.ro.disconnect();FV.ro=new ResizeObserver(()=>{FV.mT=0;});FV.ro.observe(fld);FV.roF=fld;}catch(e){}}
   const nowM=performance.now();if(FV.W&&FV.mF===fld&&nowM-(FV.mT||0)<500&&fld.clientWidth===FV.W&&fld.clientHeight===FV.H)return fld;FV.mF=fld;FV.mT=nowM;
   const w=fld.clientWidth,h=fld.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
-  if(w&&h&&(w!==FV.W||h!==FV.H||dpr!==FV.dpr)){FV.W=w;FV.H=h;FV.dpr=dpr;FV.cv.width=Math.round(w*dpr);FV.cv.height=Math.round(h*dpr);}
+  if(w&&h&&(w!==FV.W||h!==FV.H||dpr!==FV.dpr)){FV.W=w;FV.H=h;FV.dpr=dpr;FV.cv.width=Math.round(w*dpr);FV.cv.height=Math.round(h*dpr);if(FV.wcv){FV.wcv.width=FV.cv.width;FV.wcv.height=FV.cv.height;}}
   return fld;
 }
 /* the ball at script time t: {x,y,h (height, px),ang,holder,seg} */
@@ -16232,7 +16339,7 @@ function fvBall(S,t,te){
   if(s.k==='h'){const q=fvAt(s.a.k,t);return {x:q[0],y:q[1],h:0,seg:s,a:s.a};}
   const A=s.A||(s.from?fvAt(s.from.k,s.t0):[S.X(0),S.Y(0)]),Bp=s.B||(s.to?fvAt(s.to.k,s.t1):A);
   const f=s.t1>s.t0?clamp((t-s.t0)/(s.t1-s.t0),0,1):1,e=f;
-  const x=A[0]+(Bp[0]-A[0])*e,y=A[1]+(Bp[1]-A[1])*e,h=s.h?s.h*4*f*(1-f):0;
+  const x=A[0]+(Bp[0]-A[0])*e,y=A[1]+(Bp[1]-A[1])*e,h=(s.h?s.h*4*f*(1-f):0)+(s.h0||0)*(1-f)+(s.h1||0)*f;   /* h0/h1: a flight that starts or ends in the air (a kick passing over the crossbar) */
   return {x,y,h,seg:s,f,ang:Math.atan2((Bp[1]-A[1])*.45,(Bp[0]-A[0])),spin:s.sp==='boot'?(S.rt?S.fwd(te||t)*.0283*clamp(Math.hypot(Bp[0]-A[0],Bp[1]-A[1])/Math.max(.2,S.fwd(s.t1)-S.fwd(s.t0))*1000/16,.85,1.25):(te||t)/90):0,alpha:s.fade?clamp((1-f)/(s.fade<1?1-s.fade:.22),0,1):1};
 }
 function fvDraw(now){
@@ -16308,6 +16415,8 @@ function fvDraw(now){
   if(FV.wxG!==L.gid){FV.wxG=L.gid;try{FV.wx=wxOf(liveGame()).k;}catch(e){FV.wx='clear';}}
   /* weather stops at the final whistle */
   const _lg=liveGame(),wxk=FV.show||(_lg&&_lg.plays&&L.idx>=_lg.plays.length)?'clear':FV.wx;if(wxk&&wxk!=='clear')fvWeather(ctx,W,H,now,wxk,0);
+  if(FV.wctx){const wc=FV.wctx,on=wxk&&wxk!=='clear'&&FV.wcv.style.opacity&&FV.wcv.style.opacity!=='0'||(L.ph==='jmp');wc.setTransform(dpr,0,0,dpr,0,0);
+    if(on&&wxk&&wxk!=='clear'){wc.clearRect(0,0,W,H);fvWeather(wc,W,H,now,wxk,0);fvWeather(wc,W,H,now,wxk,1);FV.wOn=1;more=true;}else if(FV.wOn){wc.clearRect(0,0,W,H);FV.wOn=0;}}
   const r=clamp(sc2*.66,3.6,4.9);   /* a man is about a yard and a half across, whatever the zoom */
   const dot=(x,y,tm,al)=>{const c=FV.col[tm];ctx.globalAlpha=al*.26;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x+.5,y+1.3,r*.92,0,6.283);ctx.fill();   /* a round shadow: nothing about a player is ever drawn out of round */
     ctx.globalAlpha=al;ctx.fillStyle=c.fill;ctx.beginPath();ctx.arc(x,y,r-c.lw/2,0,6.283);ctx.fill();ctx.lineWidth=c.lw;ctx.strokeStyle=c.ring;ctx.stroke();
@@ -17349,6 +17458,8 @@ function migrateSave(){
   /* seasons that ended in a Gridiron Bowl loss get the runner-up cup: match the season's team to that year's loser */
   if(G.ruV!==1){G.ruV=1;const ru={};(G.history||[]).forEach(x=>{if(G.teams[x.ru])ru[x.year]=T(x.ru).abbr;});
     const mark=p=>(p.hist||[]).forEach(h=>{if(!h.ch&&!h.tm&&ru[h.y]&&ru[h.y]===h.t)h.ru=1;});G.players.forEach(mark);(G.hof||[]).forEach(x=>{if(x.p)mark(x.p);});}
+  /* the head-to-head archive (Game of the Week history): a save from before it starts from the season it still holds */
+  if(!G.gl){G.gl=[];try{const done=G.phase==='done'||['resign','fa','draft','final'].includes(G.phase);if(done&&G.po&&G.po.rounds&&G.po.rounds[3]&&G.po.rounds[3][0]&&G.po.rounds[3][0].played)glArchive(G.phase==='done'?G.year:G.year-1);}catch(e){}}
   /* Icons are gone: a player who was one keeps his ratings and history and develops like anyone else from here (his ceiling comes back
      to a normal elite one if he is still growing) */
   {const un=p=>{if(!p||!p.gx)return;delete p.gx;if(p.age<=p.pk)p.pot=Math.max(p.ovr,Math.min(p.pot||p.ovr,94));};
