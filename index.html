@@ -268,6 +268,10 @@ html:has(.st-splash),html:has(.st-splash) body{overflow:hidden;overscroll-behavi
 .st-logo svg{width:100%;height:100%}
 .st-eb{position:relative;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);animation:rise .6s .5s both}
 .st-h{position:relative;font-size:clamp(34px,10vw,46px);line-height:.98;font-weight:800;text-transform:uppercase;margin:4px 0 0;max-width:340px;text-wrap:balance;animation:rise .6s .6s both}
+.btn.st-go.st-press{animation:stPress .52s cubic-bezier(.3,.7,.3,1) forwards;pointer-events:none}
+@keyframes stPress{0%{transform:scale(1)}18%{transform:scale(.93);box-shadow:0 4px 14px -6px #C1272D}52%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(255,255,255,.18),0 16px 44px -8px #E0393F;filter:brightness(1.18)}100%{transform:scale(1.02);box-shadow:0 0 0 14px rgba(255,255,255,0),0 16px 44px -8px #E0393F;filter:brightness(1.1)}}
+.st-splash.st-leave>:not(.st-go){animation:stLeave .4s ease .12s both}
+@keyframes stLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-14px)}}
 .btn.st-go{width:min(330px,86vw);min-height:64px!important;justify-content:center}.btn.st-go.st-cont{justify-content:flex-start}
 .btn.st-go{position:relative;flex:none;margin-top:18px;min-height:56px;padding:0 34px;font-size:18px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#C1272D;color:#FFFFFF;border-color:transparent;box-shadow:0 10px 30px -10px #C1272D;animation:rise .6s .8s both}
 .dl-tag{border:0;background:#D7322A;color:#FFFFFF;font:800 11px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;line-height:1.2}
@@ -280,6 +284,10 @@ html:has(.st-splash),html:has(.st-splash) body{overflow:hidden;overscroll-behavi
 
 /* ---- start: GM credential ---- */
 .gmx{padding-bottom:28px}
+/* the two setup screens (Your GM, First assignment) never scroll: they sit below the notch and shrink to fit a short screen */
+body.fitpg{overflow:hidden}
+body.fitpg #main>.wrap{padding-top:env(safe-area-inset-top,0px);transform-origin:50% 0}
+.fit-probe{position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
 .gmx-hd{padding:22px 0 4px}.gmx-hd h1{font-size:36px;line-height:1;margin-top:4px}
 .gmx-id{--su:#1F2A44;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:16px 0 12px;padding:16px;border-radius:20px;color:var(--ink);
   background:var(--surface);border:1px solid var(--line)}
@@ -9353,6 +9361,7 @@ function render(){
   MAIN_NEW=false;
   renderInner();if(MAIN_NEW&&document.querySelector('.nw-tk')){fitTickerSoon();tkSetup();}if(sgp){const w2=document.querySelector('.sg-wrap');if(w2){w2.scrollTop=sgp[0];w2.scrollLeft=sgp[1];}}if(UI.toBracket){UI.toBracket=0;const bx=document.querySelector('.bz');if(bx)window.scrollTo(0,bx.getBoundingClientRect().top+document.body.scrollTop-56);else window.scrollTo(0,0);}document.body.classList.toggle('dnight',!!(G&&G.user!=null&&G.user>=0&&G.phase==='draft'&&UI.tab==='home'&&!UI.live));
   document.querySelectorAll('.chips[data-key]').forEach(el=>{if(keepX[el.dataset.key]!=null)el.scrollLeft=keepX[el.dataset.key];});
+  if(document.body.classList.contains('fitpg')&&!document.querySelector('#main>.wrap.gmx,#main>.wrap.slx'))document.body.classList.remove('fitpg');
   bodyLockSync();
 }
 /* the page scrolls only when nothing covers it: one rule, worked out from what is actually open, instead of each overlay setting and clearing it */
@@ -9462,7 +9471,7 @@ function renderStart(){cached(()=>{
         <div class="gmx-lh"><h3>Look</h3><button class="gmx-dice" data-act="gmRand" aria-label="Shuffle look">Shuffle</button></div>
         ${sw('si','Skin',SKIN)}${sw('hc','Hair color',HAIRC)}${sw('su','Suit',GM_SUITS)}
         <div class="gmx-sts">${st('hair','Hair',L.hair+1)}${st('beard','Beard',L.beard?L.beard:'None')}${st('age','Age',age)}</div></div>
-      <button class="btn primary st-go gmx-go" style="${UI.gmShown?'animation:none':''}" data-act="gmDone">Continue</button></div>`;UI.gmShown=true;return;}
+      <button class="btn primary st-go gmx-go" style="${UI.gmShown?'animation:none':''}" data-act="gmDone">Continue</button></div>`;UI.gmShown=true;fitSetupSoon();return;}
   if(!UI.jobPool)UI.jobPool=G.teams.slice().sort((a,b)=>teamRatings(a.id).ovr-teamRatings(b.id).ovr).slice(0,8).map(t=>t.id);
   {const pool=UI.jobPool,offers=Array.isArray(UI.slotWin)&&UI.slotWin.every(id=>pool.includes(id))?UI.slotWin.map(T):null,win=offers,seedT=k=>T(pool[(k*3+1)%pool.length]),sel=offers&&offers.some(t=>t.id===UI.slotSel)?UI.slotSel:null;
     const col=k=>{const t=offers?offers[k]:null;return `<div class="slm-col${t?' pick':''}${t&&sel===t.id?' chosen':''}${t&&sel!=null&&sel!==t.id?' faded':''}" id="slC${k}"${t?` data-act="slotSel" data-v="${t.id}" role="button" aria-label="${t.city} ${t.name}, ${Math.round(teamRatings(t.id).ovr)} overall"`:''}><div class="slm-reel"><div class="slm-strip" id="slR${k}">${slCell(t||seedT(k))}</div></div><div class="slm-tag" id="slT${k}">${t?slTag(t):''}</div></div>`;};
@@ -9472,8 +9481,16 @@ function renderStart(){cached(()=>{
         <div class="slm-body"><div class="slm-win">${col(0)}${col(1)}${col(2)}</div>
           <button class="slm-lev" id="slLev" data-act="randTeam" aria-label="Pull the lever" ${win?'disabled':''}><i class="slm-rod"></i><i class="slm-knob"></i><i class="slm-hub"></i></button></div>
         <div class="slm-pay${offers?'':' go'}" id="slPay">${offers?slPayout(offers,sel):`<button class="slm-go" data-act="randTeam" ${UI.spinning?'disabled':''}>Pull the lever</button>`}</div></div>
-      <div class="slx-list"><div class="slx-lh">On the reels</div><div class="slx-ops" id="stList">${chips}</div></div></div>`;slWire();return;}
+      <div class="slx-list"><div class="slx-lh">On the reels</div><div class="slx-ops" id="stList">${chips}</div></div></div>`;slWire();fitSetupSoon();return;}
 });}
+/* scale a setup screen down (never up) so all of it fits between the notch and the home bar; skipped while the keyboard is up */
+function fitSetup(){const w=document.querySelector('#main>.wrap.gmx,#main>.wrap.slx');document.body.classList.toggle('fitpg',!!w);if(!w)return;
+  const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&w.dataset.fit)return;
+  let pr=document.querySelector('.fit-probe');if(!pr){pr=document.createElement('div');pr.className='fit-probe';document.body.appendChild(pr);}
+  document.body.scrollTop=0;w.style.transform='';const r=w.getBoundingClientRect(),room=innerHeight-pr.offsetHeight-8-r.top,k=r.height>room?Math.max(.6,room/r.height):1;
+  w.style.transform=k<1?`scale(${k.toFixed(4)})`:'';w.dataset.fit=k.toFixed(3);}
+let fitSetupBound=false;function fitSetupSoon(){requestAnimationFrame(()=>{try{fitSetup();}catch(e){}});try{document.fonts&&document.fonts.ready.then(()=>{try{fitSetup();}catch(e){}});}catch(e){}
+  if(!fitSetupBound){fitSetupBound=true;addEventListener('resize',()=>{try{fitSetup();}catch(e){}});}}
 const slCell=t=>`<div class="slm-c" data-tid="${t.id}"><span>${logoSVG(t)}</span></div>`;
 const slTag=t=>`<b>${t.name}</b><em class="${ovrCls(teamRatings(t.id).ovr)}">${Math.round(teamRatings(t.id).ovr)}</em>`;
 const slPayout=(O,sel)=>{const t=sel!=null?T(sel):null;return t?`<span class="slm-jp2">${t.city} ${t.name}</span><b>Tap again to sign</b>`:`<span class="slm-jp">Three offers</span><b>Tap a reel to choose</b>`;};
@@ -13164,7 +13181,7 @@ function fvScript(g,i,ko,rt=fvRT()){
 function fvRunOne(g,i,ko,rt,cast){
   let S=null;FV.cast=cast||null;try{
     if(rt){let B0=null;FV.rtB=true;try{B0=fvBuild(g,i,ko);if(B0){fvThrows(B0,g,i,ko);fvReceivers(B0,g,i,ko);fvRush(B0,g,i,ko);fvManCover(B0,g,i,ko);try{fvHelp(B0,g,i,ko);}catch(e){console.warn(e);}fvCover(B0,g,i,ko);fvFlow(B0,g,i,ko);fvLine(B0,g,i,ko);fvRunBlocks(B0,g,i,ko);fvSpecial(B0,g,i,ko);fvPursue(B0,g,i,ko);fvMoves(B0,g,i,ko);try{fvGaze(B0,g,i,ko);}catch(e){console.warn(e);}}}catch(e){console.warn(e);B0=null;}FV.rtB=false;S=B0||fvRunOne(g,i,ko,false,cast);try{S=fvWarp(S,g,i,ko);if(B0)fvSmooth(S);if(B0)try{fvContinue(S,g,i,ko);fvSeparate(S);}catch(e){console.warn(e);}if(S.kret)for(let k=0;k<3;k++)fvRepel(S);else fvGuard(S,g,i);if(B0)try{fvLeash(S);fvAlignHits(S);}catch(e){console.warn(e);}if(B0)try{fvPace(S);}catch(e){console.warn(e);}if(B0)try{fvLife(S,g,i,ko);fvEscape(S,g,i,ko);}catch(e){console.warn(e);}if(B0)try{fvPursuitFix(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvReach(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvTackle(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvBallAware(S,g,i);}catch(e){console.warn(e);}if(B0)try{fvExchange(S);}catch(e){console.warn(e);}if(B0)try{fvNoFlee(S);}catch(e){console.warn(e);}if(B0)try{fvHitClose(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);}catch(e){console.warn(e);}if(B0)try{fvSpeedCap(S);}catch(e){console.warn(e);}if(B0)try{fvSeparateLocal(S);fvSpeedCap(S);}catch(e){console.warn(e);}   /* (the speed solver evens out the linemen's fighting, which can close the gap the first pass made: once more, then the solver again so the small shifts are still a path a man can run) */if(!ko)try{fvFlag(S,g,i);}catch(e){console.warn(e);}}catch(e){console.warn(e);}}
-    else{try{S=fvBuild(g,i,ko);}catch(e){S=null;}if(!S)S={dur:600,act:[],ball:[],fx:[],P0:50,dir:1,by:26.67,ot:0,z0:1,lead:0,bad:1};}
+    else{try{S=fvBuild(g,i,ko);}catch(e){S=null;try{console.error('fvBuild failed on play '+i,e);}catch(_){}}if(!S)S={dur:600,act:[],ball:[],fx:[],P0:50,dir:1,by:26.67,ot:0,z0:1,lead:0,bad:1};}
     if(!ko)try{fvKickFoulPose(S,g,i);}catch(e){}   /* (a kickoff or a try is staged from the play that follows it: that play's principals are not on this field) */
     if(!cast)try{fvDedupe(S,g,i,ko);if(!ko){fvCvIdentity(S,g,i);fvTkIdentity(S,g,i);fvDedupe(S,g,i);}}catch(e){}
   }finally{FV.cast=null;}
@@ -15673,7 +15690,7 @@ function fvBuild(g,i,ko,pp){
     /* the ball is still well in the air as it crosses the posts (its shadow passes under the crossbar), and it keeps going at
        the same speed for another GP_CARRY yards, out past the end of the stadium, fading only over the last part of that */
     const GP_CARRY=14,mid=26.67-by,k0=[S.X(cu(-6.3)),S.Y(.7)],uC=toGoal+GP_U,uE=uC+GP_CARRY,tC=tk+tf*(uC+6.3)/(toGoal+16+6.3),tE=tC+(tC-tk)*GP_CARRY/(uC+6.3);
-    const thru=(off,h,drift)=>{const C=[S.X(uC),S.Y(mid+off)],hc=Math.min(5.5,h*.14);   /* (height is drawn straight up the screen, so only a little of it: the ball stays between the uprights) */air(S,tk,tC,k0,C,h*.85,'boot',{h1:hc});air(S,tC,tE,C,[S.X(uE),S.Y(mid+off*drift*1.6)],0,'boot',{h0:hc,h1:hc*.45,fade:.45});S.dur=Math.max(S.dur||0,tE);};
+    const thru=(off,h,drift)=>{const C=[S.X(uC),S.Y(mid+off)],hc=Math.min(5.5,h*.14);   /* (height is drawn straight up the screen, so only a little of it: the ball stays between the uprights) */air(S,tk,tC,k0,C,h*.85,'boot',{h1:hc});air(S,tC,tE,C,[S.X(uE),S.Y(mid+off*drift*1.6)],0,'boot',{h0:hc,h1:hc*.45,fade:.62});S.dur=Math.max(S.dur||0,tE);};
     if(kind==='fg')thru(rr(-1,1)*GP_HW*Math.min(.55,.62*kaF),40/kpF,1.15);
     else if(dist>=47&&R()<.5){const uS=toGoal+rr(1,GP_U-3.6),vS=mid+rr(-4,4);
       air(S,tk,tk+tf*.9,k0,[S.X(uS),S.Y(vS)],34,'boot');air(S,tk+tf*.9,tk+tf+260,[S.X(uS),S.Y(vS)],[S.X(uS+rr(.8,1.6)),S.Y(vS+rr(-1,1))],6,'boot');S.dur=tk+tf+260;}
@@ -16160,7 +16177,7 @@ function fvBuild(g,i,ko,pp){
        he has to cover decide who arrives first, so nobody is ever tackled by a man who could not have been there */
     const chase=[T0,...others,O.QB,...O.OL],cands=chase.filter(a=>!O.OL.includes(a)&&a);
     const reach=(a,u,v)=>{const t1=tc+rr(40,120),q=rel(S,a,t1),pl=fvActPl(S,a),vm=Math.max(.001,fvTop(pl)*FV_RTK/1000*.9),rd=fvRead(pl)*1000/FV_RTK*.45;return {a,t0:t1,t:t1+rd+Math.hypot(u-q[0],(v-q[1]))/vm,q};};
-    let tk=null,oob=false;
+    let tk=null,oobR=false;
     if(!scored&&cands.length){
       /* he runs to daylight: of the lanes he can reach, the one the pursuit gets to last, at full speed, and the man who can
          get there (the game's tackler when it names one) brings him down there. If nobody can get there in time he is run
@@ -16172,7 +16189,7 @@ function fvBuild(g,i,ko,pp){
       const fits=o=>o.f.t<=tc+o.trv*1.1+100,b=opts.slice().sort((x,y)=>(y.room-.006*Math.abs(y.v-vc))-(x.room-.006*Math.abs(x.v-vc)))[0];
       if(fits(b)){vE=b.v;tk=b.f.a;te=tc+Math.max(b.trv,b.f.t-tc+rr(40,110));}
       else{/* the open lane is open enough that nobody catches him in it: the return ends at the sideline on that side */
-        const side=Math.abs(b.v-vc)<2?(vc>FV_FW/2-by?1:-1):Math.sign(b.v-vc);vE=side>0?FV_FW-by+.6:-by-.6;oob=true;S.oobRet=1;tk=b.f.a;te=tc+trOf(vE);}}
+        const side=Math.abs(b.v-vc)<2?(vc>FV_FW/2-by?1:-1):Math.sign(b.v-vc);vE=side>0?FV_FW-by+.6:-by-.6;oobR=true;S.oobRet=1;tk=b.f.a;te=tc+trOf(vE);}}
     const trE=te-tc;
     /* everyone starts his chase from where his own route has him at the interception: whatever he was still scripted to do
        afterward is dropped, so each man runs from where he really is */
@@ -16180,9 +16197,9 @@ function fvBuild(g,i,ko,pp){
     if(ret>10)go(S,it,tc+trE*.5,a0-ret*.5,vc+(vE-vc)*.72+rr(-1.2,1.2));   /* he bends toward his lane early, the way a returner gets to the sideline */
     go(S,it,te,uE,vE,!scored);
     held(S,tc,te,it,{name:nm(iId),gold:1,yd:[S.X(a0),-dir]});
-    chase.forEach(a=>{const t0=Math.max(tc+rr(40,160),a.k[a.k.length-1].t);if(a===tk)rally(S,a,t0,te,uE-.6,oob?clamp(vE,-by+.4,FV_FW-by-.4):vE+rr(-.4,.4),1,1);else rally(S,a,t0,te,uE,vE,scored?rr(.4,.75):rr(.3,.7),1);});
+    chase.forEach(a=>{const t0=Math.max(tc+rr(40,160),a.k[a.k.length-1].t);if(a===tk)rally(S,a,t0,te,uE-.6,oobR?clamp(vE,-by+.4,FV_FW-by-.4):vE+rr(-.4,.4),1,1);else rally(S,a,t0,te,uE,vE,scored?rr(.4,.75):rr(.3,.7),1);});
     defs.forEach(a=>{if(a!==it){const t0=Math.max(tc+rr(60,200),a.k[a.k.length-1].t);rally(S,a,t0,te,uE+3,vE,rr(.25,.55),1);}});
-    if(tk&&!oob)hit(S,te,tk);
+    if(tk&&!oobR)hit(S,te,tk);
     if(scored){go(S,it,te+300,uE-1.4,vE,1);held(S,te,te+520,it,{name:nm(iId),gold:1});S.dur=te+520;}
     else{held(S,te,te+320,it,{down:1});S.dur=te+320;}
     S.leadEnd=[tc,0];return S;
@@ -16370,6 +16387,7 @@ function fvDraw(now){
     const lead=S.leadEnd&&t>=S.leadEnd[0]?S.leadEnd[1]:S.lead;
     tx=(ball?ball.x:S.P0)+lead;
     tz=S.zw&&t>=S.zw[0]&&t<=S.zw[1]?FV_ZW:S.z0;
+    if(S.bad&&cam.ok){tx=cam.x;tz=cam.z;}   /* a play that could not be built: hold the camera where it is, never cut to the whole field */
     /* a kickoff: the kicking team keeps possession on the score bug until a returner has the ball in his hands */
     if(!sc.set&&FV.runKey&&/:ko$/.test(FV.runKey)&&ball&&ball.a){const kk=S.act.find(a=>/kK$/.test(a.key));if(kk&&ball.a.tm!==kk.tm&&L&&L.koCaught!==L.idx){L.koCaught=L.idx;setTimeout(()=>{if(UI.live===L)renderLive(false);},0);}}
     /* the kick verdict waits on the scoreboard, not the camera */
@@ -16393,13 +16411,16 @@ function fvDraw(now){
      a pan or a zoom is as smooth as the display allows */
   const sMin=Math.max(W/120,(H-14)/FV_FW),sT=Math.max(sMin,(H-14)/FV_VY),sc2=clamp(sT*cam.z/FV_Z,sMin,sT*1.25),sR=Math.round(sT*100)/100,k=sc2/sR,m=7*k,
     IW=120*sc2,FH=2*m+FV_FW*sc2;
-  const EM=GP_M*sc2;let left=clamp((cam.x+10)*sc2-W/2,-EM,Math.max(0,IW-W)+EM),top=clamp(m+cam.y*sc2-H/2,0,Math.max(0,FH-H));
+  /* FV.emX: extra yards the frame may show behind an end line, while a kick sails on past the posts; it eases back to none after */
+  {const out=ball&&ball.seg&&ball.seg.sp==='boot'&&ball.seg.h0>0;FV.emX=out?11:Math.max(0,(FV.emX||0)-dtF*.022);if(FV.emX>0)more=true;}
+  const EM=(GP_M+(FV.emX||0))*sc2;let left=clamp((cam.x+10)*sc2-W/2,-EM,Math.max(0,IW-W)+EM),top=clamp(m+cam.y*sc2-H/2,0,Math.max(0,FH-H));
   /* the ball is never out of frame: wherever the easing has got to, if the ball (and a lofted ball's height) is nearer an edge
      than a margin, the frame is pushed just far enough to bring it back, and the camera takes that position as its own */
   if(ball){const mx=Math.min(34,W*.12),my=Math.min(26,H*.2),bx=(ball.x+10)*sc2-left,by2=m+ball.y*sc2-top-(ball.h||0),L2=left,T2=top;
     if(bx<mx)left-=mx-bx;else if(bx>W-mx)left+=bx-(W-mx);
     if(by2<my)top-=my-by2;else if(by2>H-my)top+=by2-(H-my);
     /* the frame never leaves the field: nothing past the sidelines, and only the few yards behind each end line where the posts stand, is ever shown */
+    /* (a kick through the posts: the frame follows the ball out over the grass behind them, so it is seen carrying on past the crossbar) */
     left=clamp(left,-EM,Math.max(0,IW-W)+EM);top=clamp(top,0,Math.max(0,FH-H));
     if(left!==L2)cam.x=(left+W/2)/sc2-10;if(top!==T2)cam.y=(top+H/2-m)/sc2;}
   const px=x=>(x+10)*sc2-left,py=y=>m+y*sc2-top;
@@ -16669,7 +16690,7 @@ function fvSync(g,L,done,half){
     if(!S){const now=performance.now();FV.ghost=[];FV.drawn.forEach(v=>FV.ghost.push({...v,t0:now}));FV.drawn.clear();FV.scene=null;FV.ballD=null;FV.trail=[];}
     else{
       const nb=FV.nb||0,old=FV.scene&&FV.scene.S,far=liveCalm()||!old||old.kick||S.kick||old.pat||S.pat||old.ot!==S.ot||Math.abs(old.P0-S.P0)>24||!FV.drawn.size;
-      let far2=far;if(!far2){const dl0=Math.min(300,nb*.3),bl0=clamp(nb-dl0-70,260,1200);let mx=0;S.act.forEach(a=>{const v=FV.drawn.get(a.key);if(v)mx=Math.max(mx,Math.hypot(a.k[0].x-v.x,a.k[0].y-v.y));});if(mx>8.5*(bl0/1000)+1.2)far2=true;}
+      let far2=far;if(!far2){const dl0=Math.min(300,nb*.3),bl0=clamp(nb-dl0-70,260,1200);let mx=0;S.act.forEach(a=>{const v=FV.drawn.get(a.key);if(v)mx=Math.max(mx,Math.hypot(a.k[0].x-v.x,a.k[0].y-v.y));});if(mx>8.5*(bl0/1000)+1.2)far2=true;}   /* (Fast: they jog back at its 3x pace, like everything else) */
       const delay=far2?0:Math.min(300,nb*.3),blend=far2?0:clamp(nb-delay-70,260,1200);
       fvStart(S,1,true,blend,delay,far2);
     }
@@ -17236,6 +17257,9 @@ const VIEW_ACTS=new Set([...SHEET_ACTS,'close','hofMore','awView','tab','homeTab
 /* heavy taps (simulating a week, a round, a whole season): show the press first, then do the work, so the button never feels dead */
 const BUSY_ACTS=new Set(['play','watch','playRound','watchRound','simToPick','kickoff','startOff','faDone','autoDraft']);
 function act(a,v,k,el){
+  /* Start your dynasty: the button presses in and flares, the menu lifts away, then the GM screen */
+  if(a==='startGo'&&G.user==null&&el&&el.isConnected){if(el.__go)return;el.__go=1;el.classList.add('st-press');const sp=el.closest('.st-splash');if(sp)sp.classList.add('st-leave');
+    setTimeout(()=>act('startGo',v,k,null),520);return;}
   if(el&&BUSY_ACTS.has(a)&&el.isConnected){if(el.__busy)return;el.__busy=1;el.classList.add('is-busy');
     let ov=null;if(a==='watch')try{const wk=G.sched&&G.sched[G.week],ug=wk&&wk.find(g=>g.h===G.user||g.a===G.user);if(ug){const A=T(ug.a),H=T(ug.h);ov=document.createElement('div');ov.className='pg-ov';ov.setAttribute('role','status');
       ov.innerHTML=`<div class="pg-c"><div class="pg-k">Week ${G.week+1} · ${H.city}</div><div class="pg-m"><span class="pg-t" style="--c:${A.color}">${A.abbr}<b></b></span><i>at</i><span class="pg-t" style="--c:${H.color}">${H.abbr}<b></b></span></div><div class="pg-l"></div><div class="pg-k">Heading to kickoff</div></div>`;document.body.appendChild(ov);}}catch(e){ov=null;}
